@@ -1,0 +1,155 @@
+import React from 'react';
+import { useOutletContext, useNavigate } from 'react-router-dom';
+
+// Icons (Using SVGs)
+const BellIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>;
+const CheckIcon = () => <svg width="40" height="40" viewBox="0 0 24 24" fill="white" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>;
+
+const ClientDashboard = () => {
+    // User context is passed from ClientLayout
+    const { user } = useOutletContext();
+    const navigate = useNavigate();
+
+    return (
+        <div>
+            <header style={{ marginBottom: '2.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div>
+                    <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginBottom: '0.5rem' }}>Welcome back, {user.fullName ? user.fullName.split(' ')[0] : 'Client'}! 👋</h1>
+                    <p style={{ color: '#64748b' }}>Here's what's happening with your cooling systems today.</p>
+                </div>
+                <button
+                    onClick={() => navigate('/client/services')}
+                    className="btn-shine"
+                    style={{
+                        padding: '0.75rem 1.5rem',
+                        backgroundColor: '#2563eb',
+                        color: 'white',
+                        border: 'none',
+                        borderRadius: '8px',
+                        fontWeight: '600',
+                        cursor: 'pointer',
+                        boxShadow: '0 4px 6px -1px rgba(37, 99, 235, 0.3)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.5rem'
+                    }}>
+                    + Request Support
+                </button>
+            </header>
+
+            {/* Top Cards Row */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
+
+                {/* Green Card - My Services */}
+                <div style={{
+                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                    borderRadius: '16px',
+                    padding: '2rem',
+                    color: 'white',
+                    boxShadow: '0 10px 15px -3px rgba(16, 185, 129, 0.3)',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    cursor: 'pointer'
+                }} onClick={() => navigate('/client/bookings')}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
+                        <div style={{ padding: '0.5rem', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: '8px' }}><CheckIcon /></div>
+                        <span style={{ fontSize: '1.1rem', fontWeight: '500' }}>My Services</span>
+                    </div>
+                    <h2 style={{ fontSize: '3rem', fontWeight: '800', margin: 0, letterSpacing: '-0.02em' }}>3 Active</h2>
+                    <span style={{ fontSize: '0.9rem', opacity: 0.9 }}>View service status</span>
+                </div>
+
+                {/* Blue Card - Notifications */}
+                <div style={{
+                    background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+                    borderRadius: '16px',
+                    padding: '2rem',
+                    color: 'white',
+                    boxShadow: '0 10px 15px -3px rgba(59, 130, 246, 0.3)',
+                    position: 'relative'
+                }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
+                        <div style={{ padding: '0.5rem', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: '8px' }}><BellIcon /></div>
+                        <span style={{ fontSize: '1.1rem', fontWeight: '500' }}>Notifications</span>
+                    </div>
+                    <h2 style={{ fontSize: '2.5rem', fontWeight: '800', margin: 0 }}>3 New</h2>
+                    <div style={{ marginTop: '0.5rem', fontSize: '0.9rem', opacity: 0.9, backgroundColor: 'rgba(0,0,0,0.1)', padding: '0.5rem', borderRadius: '6px' }}>
+                        • Annual Maintenance request accepted<br />
+                        • Tech arriving for Unit B-2<br />
+                        • Invoice INV-2024-001 paid
+                    </div>
+                </div>
+            </div>
+
+            {/* Chart Section */}
+            <div style={{ backgroundColor: 'white', borderRadius: '16px', padding: '2rem', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)', border: '1px solid #f1f5f9' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#1e293b', margin: 0 }}>
+                        Equipment Performance
+                    </h3>
+                    <select style={{ padding: '0.5rem', borderRadius: '6px', border: '1px solid #e2e8f0', color: '#64748b' }}>
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                    </select>
+                </div>
+
+                {/* Chart Container - Added Position Relative to fix overlap bug */}
+                <div style={{ height: '350px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-around', paddingBottom: '2rem', position: 'relative', marginLeft: '3rem' }}>
+
+                    {/* Y Axis Labels */}
+                    <div style={{ position: 'absolute', left: '-40px', bottom: '32px', top: '0', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', color: '#94a3b8', fontSize: '0.8rem', textAlign: 'right', width: '30px' }}>
+                        <span>100%</span>
+                        <span>75%</span>
+                        <span>50%</span>
+                        <span>25%</span>
+                        <span>0%</span>
+                    </div>
+
+                    {/* Grid Lines */}
+                    <div style={{ position: 'absolute', left: '0', right: '0', top: '0', bottom: '32px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', pointerEvents: 'none' }}>
+                        {[1, 2, 3, 4, 5].map(i => <div key={i} style={{ borderBottom: '1px dashed #e2e8f0', width: '100%', height: '1px' }}></div>)}
+                    </div>
+
+                    {/* Bars with Gradients */}
+                    <Bar label="Unit A-01" val1={80} val2={60} />
+                    <Bar label="Unit A-02" val1={95} val2={40} />
+                    <Bar label="Unit B-01" val1={50} val2={75} highlight />
+                    <Bar label="Unit B-02" val1={85} val2={65} />
+                    <Bar label="Cooling Twr" val1={70} val2={80} />
+
+                </div>
+            </div>
+        </div>
+    );
+};
+
+const Bar = ({ label, val1, val2, highlight }) => (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', height: '100%', justifyContent: 'flex-end', zIndex: 1, cursor: 'pointer', transition: 'transform 0.2s' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '4px', height: '100%' }}>
+
+            {/* Bar 1 - Efficiency */}
+            <div style={{
+                width: '24px',
+                height: `${val1}%`,
+                background: highlight ? 'linear-gradient(to top, #3b82f6, #60a5fa)' : '#cbd5e1',
+                borderRadius: '4px 4px 0 0',
+                transition: 'height 0.5s ease-out',
+                position: 'relative'
+            }}>
+                {highlight && <div style={{ position: 'absolute', top: '-35px', left: '50%', transform: 'translateX(-50%)', background: '#1e293b', color: 'white', padding: '4px 8px', borderRadius: '4px', fontSize: '0.75rem', whiteSpace: 'nowrap' }}>Eff: {val1}%</div>}
+            </div>
+
+            {/* Bar 2 - Load */}
+            <div style={{
+                width: '24px',
+                height: `${val2}%`,
+                background: highlight ? 'linear-gradient(to top, #8b5cf6, #a78bfa)' : '#e2e8f0',
+                borderRadius: '4px 4px 0 0',
+                transition: 'height 0.5s ease-out 0.1s'
+            }}></div>
+        </div>
+        <span style={{ fontSize: '0.85rem', color: highlight ? '#1e293b' : '#94a3b8', fontWeight: highlight ? '600' : '400' }}>{label}</span>
+    </div>
+);
+
+export default ClientDashboard;

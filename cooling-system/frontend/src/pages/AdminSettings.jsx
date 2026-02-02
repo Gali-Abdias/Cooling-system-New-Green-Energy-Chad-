@@ -1,0 +1,117 @@
+import React, { useState } from 'react';
+
+const AdminSettings = () => {
+    const [settings, setSettings] = useState({
+        systemName: 'New Green Energy Chad',
+        maintenanceMode: false,
+        emailNotifications: true,
+        autoBackup: true,
+        sessionTimeout: 30
+    });
+
+    const handleChange = (e) => {
+        const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+        setSettings({ ...settings, [e.target.name]: value });
+    };
+
+    const handleSave = () => {
+        alert("Settings saved successfully!");
+        // API call would go here
+    };
+
+    return (
+        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+                <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>System Settings</h2>
+                <button
+                    onClick={handleSave}
+                    className="btn btn-primary"
+                >
+                    Save Changes
+                </button>
+            </div>
+
+            <div style={{ display: 'grid', gap: '2rem' }}>
+
+                {/* General Settings */}
+                <div className="card">
+                    <h3 style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem', marginBottom: '1.5rem' }}>General Configuration</h3>
+
+                    <div style={{ marginBottom: '1.5rem' }}>
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>System Name</label>
+                        <input
+                            type="text"
+                            name="systemName"
+                            value={settings.systemName}
+                            onChange={handleChange}
+                        />
+                        <small style={{ color: '#64748b', display: 'block', marginTop: '0.25rem' }}>The name displayed in the header and emails.</small>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <div>
+                            <label style={{ display: 'block', fontWeight: '500' }}>Maintenance Mode</label>
+                            <small style={{ color: '#64748b' }}>Prevents non-admin users from logging in.</small>
+                        </div>
+                        <label className="switch">
+                            <input
+                                type="checkbox"
+                                name="maintenanceMode"
+                                checked={settings.maintenanceMode}
+                                onChange={handleChange}
+                            />
+                            <span style={{ marginLeft: '0.5rem' }}>{settings.maintenanceMode ? 'On' : 'Off'}</span>
+                        </label>
+                    </div>
+                </div>
+
+                {/* Notifications & Automation */}
+                <div className="card">
+                    <h3 style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem', marginBottom: '1.5rem' }}>Automation & Notifications</h3>
+
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+                        <div>
+                            <label style={{ display: 'block', fontWeight: '500' }}>Email Notifications</label>
+                            <small style={{ color: '#64748b' }}>Send system alerts to admins.</small>
+                        </div>
+                        <input
+                            type="checkbox"
+                            name="emailNotifications"
+                            checked={settings.emailNotifications}
+                            onChange={handleChange}
+                            style={{ width: 'auto' }}
+                        />
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+                        <div>
+                            <label style={{ display: 'block', fontWeight: '500' }}>Daily Auto-Backup</label>
+                            <small style={{ color: '#64748b' }}>Backup database every night at 00:00.</small>
+                        </div>
+                        <input
+                            type="checkbox"
+                            name="autoBackup"
+                            checked={settings.autoBackup}
+                            onChange={handleChange}
+                            style={{ width: 'auto' }}
+                        />
+                    </div>
+
+                    <div>
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Session Timeout (minutes)</label>
+                        <input
+                            type="number"
+                            name="sessionTimeout"
+                            value={settings.sessionTimeout}
+                            onChange={handleChange}
+                            style={{ maxWidth: '150px' }}
+                        />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    );
+};
+
+export default AdminSettings;

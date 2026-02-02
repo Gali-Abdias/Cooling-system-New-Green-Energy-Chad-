@@ -1,0 +1,240 @@
+import React, { useMemo, useState } from 'react';
+import { useServices } from '../context/ServiceContext';
+
+const TechnicianJob = () => {
+    const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    const { bookings } = useServices();
+    const [selectedJob, setSelectedJob] = useState(null);
+
+    // Get current user from localStorage
+    const user = JSON.parse(localStorage.getItem('user')) || {};
+    const currentTechId = user.id; // Use real ID
+
+    // Filter jobs assigned to this technician
+    const myJobs = useMemo(() => {
+        return bookings.filter(b => b.technicianId === currentTechId && b.status !== 'COMPLETED');
+    }, [bookings]);
+
+    const currentJob = myJobs.length > 0 ? myJobs[0] : null;
+    const upcomingJobs = myJobs.length > 1 ? myJobs.slice(1) : [];
+
+    const handleViewDetails = (job) => {
+        setSelectedJob(job);
+    };
+
+    const closeModal = () => {
+        setSelectedJob(null);
+    };
+
+    return (
+        <div style={{ maxWidth: '1200px', margin: '0 auto', fontFamily: "'Inter', sans-serif" }}>
+
+            <header style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div>
+                    <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginBottom: '0.25rem' }}>Current Assignment</h1>
+                    <p style={{ color: '#64748b' }}>Manage your active tasks and schedule.</p>
+                </div>
+            </header>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
+
+                {/* Left Column: Active Job */}
+                <div style={{ flex: 2 }}>
+                    {currentJob ? (
+                        <div style={{
+                            backgroundColor: 'white',
+                            padding: '2rem',
+                            borderRadius: '16px',
+                            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)',
+                            border: '1px solid #e2e8f0'
+                        }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
+                                <span style={{
+                                    backgroundColor: '#dbeafe', color: '#1e40af',
+                                    padding: '0.5rem 1rem', borderRadius: '20px',
+                                    fontSize: '0.85rem', fontWeight: '700', letterSpacing: '0.05em'
+                                }}>
+                                    {currentJob.status}
+                                </span>
+                                <span style={{ color: '#94a3b8', fontWeight: '500' }}>#{currentJob.id || 'JOB-123'}</span>
+                            </div>
+
+                            <h2 style={{ fontSize: '1.75rem', fontWeight: 'bold', color: '#1e293b', marginBottom: '0.5rem' }}>{currentJob.serviceName}</h2>
+                            <div style={{ display: 'flex', gap: '0.5rem', color: '#64748b', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+                                <span>📍 {currentJob.address || 'Downtown Branch'}</span>
+                                <span>•</span>
+                                <span>📅 {currentJob.date}</span>
+                            </div>
+
+                            <div style={{ backgroundColor: '#f8fafc', padding: '1.25rem', borderRadius: '8px', marginBottom: '2rem' }}>
+                                <h4 style={{ margin: '0 0 0.5rem 0', color: '#475569', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Client Notes</h4>
+                                <p style={{ margin: 0, color: '#334155', lineHeight: '1.6' }}>{currentJob.notes || 'No notes provided by the client.'}</p>
+                            </div>
+
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                                <button
+                                    onClick={() => handleViewDetails(currentJob)}
+                                    style={{
+                                        borderRadius: '8px', padding: '1rem',
+                                        backgroundColor: '#3b82f6', color: 'white',
+                                        border: 'none', fontWeight: '600', cursor: 'pointer',
+                                        fontSize: '1rem', boxShadow: '0 4px 6px -1px rgba(59, 130, 246, 0.4)'
+                                    }}>
+                                    View Full Details
+                                </button>
+                                <button style={{
+                                    borderRadius: '8px', padding: '1rem',
+                                    border: '1px solid #cbd5e1', backgroundColor: 'white',
+                                    color: '#475569', fontWeight: '600', cursor: 'pointer',
+                                    fontSize: '1rem'
+                                }}>
+                                    Navigate 🗺️
+                                </button>
+                            </div>
+                        </div>
+                    ) : (
+                        <div style={{ padding: '3rem', textAlign: 'center', color: '#94a3b8', backgroundColor: 'white', borderRadius: '16px', border: '1px dashed #cbd5e1' }}>
+                            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>☕</div>
+                            <h3 style={{ color: '#475569' }}>No Active Jobs</h3>
+                            <p>You're all caught up! Check your schedule for upcoming work.</p>
+                        </div>
+                    )}
+                </div>
+
+                {/* Right Column: Up Next */}
+                <div style={{ flex: 1 }}>
+                    <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: '#334155', marginBottom: '1rem' }}>Up Next</h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                        {upcomingJobs.length > 0 ? (
+                            upcomingJobs.map(job => (
+                                <JobCard key={job.id} job={job} onClick={() => handleViewDetails(job)} />
+                            ))
+                        ) : (
+                            <div style={{
+                                padding: '1.5rem', backgroundColor: '#f1f5f9', borderRadius: '12px',
+                                color: '#64748b', textAlign: 'center', fontSize: '0.9rem'
+                            }}>
+                                No upcoming jobs scheduled.
+                            </div>
+                        )}
+
+                        {/* Quick Actions Panel */}
+                        <div style={{ marginTop: '1rem', backgroundColor: 'white', padding: '1.5rem', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
+                            <h4 style={{ margin: '0 0 1rem 0', color: '#1e293b' }}>Quick Actions</h4>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                                <button style={{ padding: '0.75rem', borderRadius: '8px', border: '1px solid #e2e8f0', background: 'white', textAlign: 'left', cursor: 'pointer', color: '#475569' }}>📸 Upload Receipt</button>
+                                <button style={{ padding: '0.75rem', borderRadius: '8px', border: '1px solid #e2e8f0', background: 'white', textAlign: 'left', cursor: 'pointer', color: '#475569' }}>📞 Call Support</button>
+                                <button style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: '#fee2e2', border: '1px solid #fecaca', color: '#ef4444', fontWeight: '600', cursor: 'pointer' }}>🚨 Emergency</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Job Details Modal */}
+            {selectedJob && (
+                <div style={{
+                    position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+                    backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1000,
+                    display: 'flex', justifyContent: 'center', alignItems: 'center',
+                    padding: '1rem'
+                }} onClick={closeModal}>
+                    <div style={{
+                        backgroundColor: 'white', borderRadius: '16px',
+                        maxWidth: '600px', width: '100%', maxHeight: '90vh', overflowY: 'auto',
+                        padding: '2rem', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
+                        position: 'relative'
+                    }} onClick={e => e.stopPropagation()}>
+
+                        {/* Close Button */}
+                        <button
+                            onClick={closeModal}
+                            style={{
+                                position: 'absolute', top: '1rem', right: '1rem',
+                                background: 'transparent', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#64748b'
+                            }}
+                        >
+                            &times;
+                        </button>
+
+                        <div style={{ marginBottom: '1.5rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem' }}>
+                            <span style={{
+                                backgroundColor: '#dbeafe', color: '#1e40af',
+                                padding: '0.25rem 0.75rem', borderRadius: '20px',
+                                fontSize: '0.8rem', fontWeight: '700', letterSpacing: '0.05em'
+                            }}>
+                                {selectedJob.status}
+                            </span>
+                            <h2 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginTop: '0.5rem', marginBottom: '0.25rem' }}>
+                                {selectedJob.serviceName}
+                            </h2>
+                            <div style={{ color: '#64748b' }}>Reference ID: #{selectedJob.id}</div>
+                        </div>
+
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '2rem' }}>
+                            <div>
+                                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: '#64748b', marginBottom: '0.25rem' }}>CLIENT</label>
+                                <div style={{ fontSize: '1.1rem', fontWeight: '600', color: '#1e293b' }}>{selectedJob.clientName || 'Unknown Client'}</div>
+                            </div>
+                            <div>
+                                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: '#64748b', marginBottom: '0.25rem' }}>DATE</label>
+                                <div style={{ fontSize: '1.1rem', fontWeight: '600', color: '#1e293b' }}>{selectedJob.date}</div>
+                            </div>
+                            <div style={{ gridColumn: 'span 2' }}>
+                                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: '#64748b', marginBottom: '0.25rem' }}>ADDRESS</label>
+                                <div style={{ fontSize: '1.1rem', fontWeight: '600', color: '#1e293b' }}>{selectedJob.address || 'No address provided'}</div>
+                            </div>
+                        </div>
+
+                        <div style={{ backgroundColor: '#f8fafc', padding: '1.5rem', borderRadius: '12px', marginBottom: '2rem' }}>
+                            <h3 style={{ fontSize: '1.1rem', fontWeight: 'bold', color: '#1e293b', marginBottom: '1rem' }}>Description & Notes</h3>
+                            <p style={{ margin: '0 0 1rem 0', color: '#334155', lineHeight: '1.6' }}>
+                                <strong>Description:</strong> {selectedJob.description || 'No detailed description available.'}
+                            </p>
+                            <p style={{ margin: 0, color: '#334155', lineHeight: '1.6' }}>
+                                <strong>Client Note:</strong> {selectedJob.notes || 'N/A'}
+                            </p>
+                        </div>
+
+                        <div style={{ display: 'flex', gap: '1rem' }}>
+                            <button style={{
+                                flex: 1, padding: '1rem', borderRadius: '8px',
+                                backgroundColor: '#1e293b', color: 'white', border: 'none',
+                                fontWeight: 'bold', cursor: 'pointer'
+                            }}>
+                                Start Job
+                            </button>
+                            <button style={{
+                                flex: 1, padding: '1rem', borderRadius: '8px',
+                                border: '1px solid #cbd5e1', backgroundColor: 'white',
+                                color: '#475569', fontWeight: 'bold', cursor: 'pointer'
+                            }}>
+                                Report Issue
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+};
+
+const JobCard = ({ job, onClick }) => (
+    <div onClick={onClick} style={{
+        backgroundColor: 'white', padding: '1rem', borderRadius: '12px',
+        border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '1rem',
+        cursor: 'pointer', transition: 'background-color 0.2s'
+    }}
+        onMouseOver={e => e.currentTarget.style.backgroundColor = '#f8fafc'}
+        onMouseOut={e => e.currentTarget.style.backgroundColor = 'white'}
+    >
+        <div style={{ fontWeight: 'bold', minWidth: '80px', fontSize: '0.9rem', color: '#3b82f6' }}>{job.date}</div>
+        <div style={{ height: '30px', width: '2px', backgroundColor: '#f1f5f9' }}></div>
+        <div>
+            <div style={{ fontWeight: '600', color: '#1e293b' }}>{job.serviceName}</div>
+            <div style={{ fontSize: '0.85rem', color: '#64748b' }}>{job.address ? job.address.split(',')[0] : 'Pending Assignment'}</div>
+        </div>
+    </div>
+);
+
+export default TechnicianJob;

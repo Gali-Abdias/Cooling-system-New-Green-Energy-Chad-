@@ -1,0 +1,94 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Layout from './components/Layout';
+import AdminLayout from './components/AdminLayout';
+import ManagerLayout from './components/ManagerLayout';
+import ClientLayout from './components/ClientLayout'; // Import ClientLayout
+import Services from './pages/Services';
+import ClientServices from './pages/ClientServices'; // Import ClientServices
+import ClientBookings from './pages/ClientBookings';
+import ClientBilling from './pages/ClientBilling';
+import ClientProfile from './pages/ClientProfile';
+import LandingPage from './pages/LandingPage';
+import LoginPage from './pages/LoginPage';
+import ClientSignupPage from './pages/ClientSignupPage';
+import ClientContracts from './pages/ClientContracts';
+import ClientDashboard from './pages/ClientDashboard';
+import Dashboard from './pages/Dashboard';
+import Clients from './pages/Clients';
+import Interventions from './pages/Interventions';
+import Inventory from './pages/Inventory';
+import Contracts from './pages/Contracts';
+import Technicians from './pages/Technicians';
+import Billing from './pages/Billing';
+import Admin from './pages/Admin';
+import ManagerDashboard from './pages/ManagerDashboard';
+import ManagerProfile from './pages/ManagerProfile';
+import TechnicianLayout from './components/TechnicianLayout';
+import TechnicianNotifications from './pages/TechnicianNotifications';
+import TechnicianJob from './pages/TechnicianJob';
+import TechnicianProfile from './pages/TechnicianProfile';
+
+import AdminSettings from './pages/AdminSettings';
+
+import AdminLogs from './pages/AdminLogs';
+import AdminProfile from './pages/AdminProfile';
+
+import { BillingProvider } from './context/BillingContext';
+
+function App() {
+  return (
+    <BillingProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/client-signup" element={<ClientSignupPage />} />
+          {/* Client Portal Routes */}
+          <Route path="/client" element={<ClientLayout />}>
+            <Route index element={<ClientDashboard />} />
+            <Route path="services" element={<ClientServices />} />
+            <Route path="booking" element={<ClientBookings />} />
+            <Route path="bookings" element={<ClientBookings />} />
+            <Route path="billing" element={<ClientBilling />} />
+            <Route path="contracts" element={<ClientContracts />} />
+            <Route path="profile" element={<ClientProfile />} />
+          </Route>
+
+          {/* Admin Portal Routes */}
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="services" element={<Services />} />
+            <Route path="clients" element={<Clients />} />
+            <Route path="technicians" element={<Technicians />} />
+            <Route path="contracts" element={<Contracts />} />
+            <Route path="management" element={<Admin />} />
+            <Route path="settings" element={<AdminSettings />} />
+            <Route path="logs" element={<AdminLogs />} />
+            <Route path="profile" element={<AdminProfile />} />
+          </Route>
+
+          {/* Manager Portal Routes */}
+          <Route path="/manager" element={<ManagerLayout />}>
+            <Route index element={<ManagerDashboard />} />
+            <Route path="clients" element={<Clients />} />
+            <Route path="interventions" element={<Interventions />} />
+            <Route path="inventory" element={<Inventory />} />
+            <Route path="contracts" element={<Contracts />} />
+            <Route path="technicians" element={<Technicians />} />
+            <Route path="billing" element={<Billing />} />
+            <Route path="profile" element={<ManagerProfile />} />
+          </Route>
+
+          <Route path="/technician" element={<TechnicianLayout />}>
+            <Route index element={<TechnicianNotifications />} />
+            <Route path="job" element={<TechnicianJob />} />
+            <Route path="profile" element={<TechnicianProfile />} />
+          </Route>
+        </Routes>
+      </Router>
+    </BillingProvider>
+  );
+}
+
+export default App;

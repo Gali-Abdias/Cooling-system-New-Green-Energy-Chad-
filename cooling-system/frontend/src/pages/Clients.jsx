@@ -1,0 +1,243 @@
+import React, { useState, useEffect } from 'react';
+import api from '../services/api';
+
+const Clients = () => {
+    const [clients, setClients] = useState([]);
+    const [selectedClient, setSelectedClient] = useState(null);
+    const [showModal, setShowModal] = useState(false);
+
+    useEffect(() => {
+        fetchClients();
+    }, []);
+
+    const fetchClients = async () => {
+        try {
+            const response = await api.get('/users');
+            // Filter only users with role 'CLIENT'
+            const clientUsers = response.data.filter(user => user.role === 'CLIENT');
+            setClients(clientUsers);
+        } catch (error) {
+            console.error('Error fetching clients:', error);
+        }
+    };
+
+    const handleViewDetails = (client) => {
+        // Generate mock data for the selected client on the fly
+        const mockServices = [
+            { id: 1, name: 'AC Installation', date: '2024-12-10', status: 'COMPLETED' },
+            { id: 2, name: 'Annual Maintenance', date: '2025-01-15', status: 'ACCEPTED' }
+        ];
+        const mockPayments = [
+            { id: 'INV-001', date: '2024-12-12', amount: '$450.00', status: 'PAID' },
+            { id: 'INV-002', date: '2025-01-16', amount: '$120.00', status: 'UNPAID' }
+        ];
+
+        setSelectedClient({ ...client, services: mockServices, payments: mockPayments });
+        setShowModal(true);
+    };
+
+    const closeModal = () => {
+        setShowModal(false);
+        setSelectedClient(null);
+    };
+
+    return (
+        <div style={{ padding: '2rem', fontFamily: "'Segoe UI', sans-serif" }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+                <div>
+                    <h2 style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#1e293b', margin: 0 }}>Client Management</h2>
+                    <p style={{ color: '#64748b' }}>View registered clients and their details.</p>
+                </div>
+            </div>
+
+            <div className="card" style={{ backgroundColor: 'white', borderRadius: '12px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', overflow: 'hidden' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                    <thead style={{ backgroundColor: '#f8fafc' }}>
+                        <tr style={{ textAlign: 'left', color: '#64748b', fontSize: '0.9rem' }}>
+                            <th style={{ padding: '1rem' }}>Name / Company</th>
+                            <th style={{ padding: '1rem' }}>Type</th>
+                            <th style={{ padding: '1rem' }}>Contact Info</th>
+                            <th style={{ padding: '1rem' }}>Address</th>
+                            <th style={{ padding: '1rem' }}>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {clients.map(client => (
+                            <tr key={client.id} style={{ borderBottom: '1px solid #e2e8f0' }}>
+                                <td style={{ padding: '1rem', fontWeight: '600', color: '#334155' }}>
+                                    {client.fullName || client.username}
+                                    <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 'normal' }}>@{client.username}</div>
+                                </td>
+                                <td style={{ padding: '1rem' }}>
+                                    <span style={{
+                                        padding: '0.25rem 0.75rem',
+                                        borderRadius: '20px',
+                                        fontSize: '0.75rem',
+                                        fontWeight: '600',
+                                        backgroundColor: '#dbeafe',
+                                        color: '#1e40af'
+                                    }}>
+                                        REGISTERED USER
+                                    </span>
+                                </td>
+                                <td style={{ padding: '1rem' }}>
+                                    <div style={{ color: '#475569' }}>{client.email}</div>
+                                    <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>{client.phone || '-'}</div>
+                                </td>
+                                <td style={{ padding: '1rem', color: '#64748b' }}>
+                                    {client.address || '-'}
+                                </td>
+                                <td style={{ padding: '1rem' }}>
+                                    <button
+                                        onClick={() => handleViewDetails(client)}
+                                        style={{
+                                            padding: '0.5rem 1rem',
+                                            borderRadius: '6px',
+                                            border: '1px solid #e2e8f0',
+                                            backgroundColor: 'white',
+                                            color: '#475569',
+                                            cursor: 'pointer',
+                                            fontSize: '0.85rem',
+                                            fontWeight: '500',
+                                            transition: 'background-color 0.2s'
+                                        }}
+                                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f1f5f9'}
+                                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'white'}
+                                    >
+                                        View Details
+                                    </button>
+                                </td>
+                            </tr>
+                        ))}
+                        {clients.length === 0 && (
+                            <tr>
+                                <td colSpan="5" style={{ padding: '3rem', textAlign: 'center', color: '#94a3b8' }}>
+                                    No clients found.
+                                </td>
+                            </tr>
+                        )}
+                    </tbody>
+                </table>
+            </div>
+
+            {/* Client Details Modal */}
+            {showModal && selectedClient && (
+                <div style={{
+                    position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+                    backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 100
+                }} onClick={closeModal}>
+                    <div style={{
+                        backgroundColor: 'white', borderRadius: '12px', width: '700px', maxWidth: '95%',
+                        maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)'
+                    }} onClick={e => e.stopPropagation()}>
+
+                        {/* Modal Header */}
+                        <div style={{ padding: '1.5rem', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <h3 style={{ margin: 0, fontSize: '1.5rem', color: '#1e293b' }}>{selectedClient.fullName || selectedClient.username}</h3>
+                            <button onClick={closeModal} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#94a3b8' }}>&times;</button>
+                        </div>
+
+                        <div style={{ padding: '2rem' }}>
+                            {/* Section 1: Profile Info */}
+                            <div style={{ marginBottom: '2rem' }}>
+                                <h4 style={{ fontSize: '1.1rem', color: '#334155', marginBottom: '1rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '0.5rem' }}>Profile Information</h4>
+                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                                    <div>
+                                        <label style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.25rem' }}>Email</label>
+                                        <div style={{ color: '#1e293b', fontWeight: '500' }}>{selectedClient.email}</div>
+                                    </div>
+                                    <div>
+                                        <label style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.25rem' }}>Phone</label>
+                                        <div style={{ color: '#1e293b', fontWeight: '500' }}>{selectedClient.phone || 'N/A'}</div>
+                                    </div>
+                                    <div style={{ gridColumn: 'span 2' }}>
+                                        <label style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.25rem' }}>Address</label>
+                                        <div style={{ color: '#1e293b', fontWeight: '500' }}>{selectedClient.address || '-'}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Section 2: Service History */}
+                            <div style={{ marginBottom: '2rem' }}>
+                                <h4 style={{ fontSize: '1.1rem', color: '#334155', marginBottom: '1rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '0.5rem' }}>Service History</h4>
+                                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
+                                    <thead>
+                                        <tr style={{ textAlign: 'left', color: '#64748b', borderBottom: '1px solid #e2e8f0' }}>
+                                            <th style={{ padding: '0.75rem 0' }}>Service Name</th>
+                                            <th style={{ padding: '0.75rem 0' }}>Date</th>
+                                            <th style={{ padding: '0.75rem 0' }}>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {selectedClient.services.map(service => (
+                                            <tr key={service.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                                                <td style={{ padding: '0.75rem 0', fontWeight: '500', color: '#334155' }}>{service.name}</td>
+                                                <td style={{ padding: '0.75rem 0', color: '#64748b' }}>{service.date}</td>
+                                                <td style={{ padding: '0.75rem 0' }}>
+                                                    <span style={{
+                                                        padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '600',
+                                                        backgroundColor: service.status === 'COMPLETED' ? '#dcfce7' : '#dbeafe',
+                                                        color: service.status === 'COMPLETED' ? '#166534' : '#1e40af'
+                                                    }}>
+                                                        {service.status}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            {/* Section 3: Payment History */}
+                            <div>
+                                <h4 style={{ fontSize: '1.1rem', color: '#334155', marginBottom: '1rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '0.5rem' }}>Payment History</h4>
+                                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
+                                    <thead>
+                                        <tr style={{ textAlign: 'left', color: '#64748b', borderBottom: '1px solid #e2e8f0' }}>
+                                            <th style={{ padding: '0.75rem 0' }}>Invoice #</th>
+                                            <th style={{ padding: '0.75rem 0' }}>Date</th>
+                                            <th style={{ padding: '0.75rem 0' }}>Amount</th>
+                                            <th style={{ padding: '0.75rem 0' }}>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {selectedClient.payments.map(payment => (
+                                            <tr key={payment.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                                                <td style={{ padding: '0.75rem 0', fontFamily: 'monospace', color: '#64748b' }}>{payment.id}</td>
+                                                <td style={{ padding: '0.75rem 0', color: '#64748b' }}>{payment.date}</td>
+                                                <td style={{ padding: '0.75rem 0', fontWeight: '600', color: '#334155' }}>{payment.amount}</td>
+                                                <td style={{ padding: '0.75rem 0' }}>
+                                                    <span style={{
+                                                        padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '600',
+                                                        backgroundColor: payment.status === 'PAID' ? '#dcfce7' : '#fee2e2',
+                                                        color: payment.status === 'PAID' ? '#166534' : '#991b1b'
+                                                    }}>
+                                                        {payment.status}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div style={{ padding: '1.5rem', borderTop: '1px solid #e2e8f0', display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
+                            <button
+                                onClick={closeModal}
+                                style={{
+                                    padding: '0.75rem 1.5rem', borderRadius: '8px', border: '1px solid #cbd5e1',
+                                    backgroundColor: 'white', color: '#475569', cursor: 'pointer', fontWeight: '600'
+                                }}
+                            >
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default Clients;

@@ -1,0 +1,345 @@
+import React, { useState, useEffect } from 'react';
+import api from '../services/api';
+
+const Admin = () => {
+    const [users, setUsers] = useState([]);
+    const [showModal, setShowModal] = useState(false);
+    const [activeTab, setActiveTab] = useState('staff'); // 'staff' or 'clients'
+    const [newUser, setNewUser] = useState({
+        fullName: '',
+        email: '',
+        username: '',
+        role: 'TECHNICIAN', // Default
+        password: '', // Will be auto-generated if empty
+    });
+    const [generatedCreds, setGeneratedCreds] = useState(null);
+
+    const [editingUser, setEditingUser] = useState(null);
+
+    useEffect(() => {
+        fetchUsers();
+    }, []);
+
+    const fetchUsers = async () => {
+        try {
+            const response = await api.get('/users');
+            setUsers(response.data);
+        } catch (error) {
+            console.error('Error fetching users:', error);
+        }
+    };
+
+    const handleCreateUser = async (e) => {
+        e.preventDefault();
+        const tempPassword = newUser.password || Math.random().toString(36).slice(-8);
+
+        try {
+            const payload = { ...newUser, password: tempPassword, active: true };
+            await api.post('/auth/signup', payload); // Reusing signup endpoint for simplicity
+
+            setGeneratedCreds({ username: newUser.username, password: tempPassword, role: newUser.role });
+            setNewUser({ fullName: '', email: '', username: '', role: 'TECHNICIAN', password: '' });
+            fetchUsers();
+            // Don't close modal immediately, show creds first
+        } catch (error) {
+            console.error('Error creating user:', error);
+            alert('Failed to create user');
+        }
+    };
+
+    const handleEditClick = (user) => {
+        if (user.role === 'CLIENT') {
+            alert('Cannot edit client accounts.');
+            return;
+        }
+        setEditingUser(user);
+    };
+
+    const handleUpdateUser = async (e) => {
+        e.preventDefault();
+        if (editingUser.role === 'CLIENT') {
+            alert('Cannot update client accounts.');
+            return;
+        }
+        // Safety check: Prevent blocking admins
+        if (editingUser.role === 'ADMIN' && !editingUser.active) {
+            alert('Safeguard: You cannot block an Administrator account.');
+            return;
+        }
+        try {
+            await api.put(`/users/${editingUser.id}`, editingUser);
+            alert('User updated successfully');
+            setEditingUser(null);
+            fetchUsers();
+        } catch (error) {
+            console.error('Error updating user:', error);
+            alert('Failed to update user');
+        }
+    };
+
+    // Filter users
+    const staffMembers = users.filter(u => u.role !== 'CLIENT');
+    const clients = users.filter(u => u.role === 'CLIENT');
+
+    return (
+        <div style={{ padding: '2rem', fontFamily: "'Segoe UI', sans-serif" }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+                <div>
+                    <h2 style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#1e293b', margin: 0 }}>System Administration</h2>
+                    <p style={{ color: '#64748b' }}>Manage internal staff and view client base.</p>
+                </div>
+                {activeTab === 'staff' && (
+                    <button
+                        onClick={() => { setShowModal(true); setGeneratedCreds(null); }}
+                        className="btn btn-primary"
+                        style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', cursor: 'pointer' }}
+                    >
+                        + Add New Staff
+                    </button>
+                )}
+            </div>
+
+            {/* KPI Cards */}
+            <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '2rem' }}>
+                <KpiCard title="Total Clients" value={clients.length} color="#3b82f6" />
+                <KpiCard title="Internal Staff" value={staffMembers.length} color="#10b981" />
+                <KpiCard title="System Health" value="98%" color="#8b5cf6" />
+            </div>
+
+            {/* Tabs */}
+            <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid #e2e8f0', marginBottom: '1.5rem' }}>
+                <TabButton label="Staff Management" active={activeTab === 'staff'} onClick={() => setActiveTab('staff')} />
+                <TabButton label="Client Overview" active={activeTab === 'clients'} onClick={() => setActiveTab('clients')} />
+            </div>
+
+            {/* Tables */}
+            <div className="card" style={{ backgroundColor: 'white', borderRadius: '12px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', overflow: 'hidden' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                    <thead style={{ backgroundColor: '#f8fafc' }}>
+                        <tr style={{ textAlign: 'left', color: '#64748b', fontSize: '0.9rem' }}>
+                            <th style={{ padding: '1rem' }}>User / Company</th>
+                            <th style={{ padding: '1rem' }}>Role</th>
+                            <th style={{ padding: '1rem' }}>Email / Contact</th>
+                            <th style={{ padding: '1rem' }}>Status</th>
+                            {activeTab === 'staff' && <th style={{ padding: '1rem' }}>Actions</th>}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {(activeTab === 'staff' ? staffMembers : clients).map(user => (
+                            <tr key={user.id} style={{ borderBottom: '1px solid #e2e8f0' }}>
+                                <td style={{ padding: '1rem' }}>
+                                    <div style={{ fontWeight: '600', color: '#334155' }}>{user.fullName || user.username}</div>
+                                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>@{user.username}</div>
+                                </td>
+                                <td style={{ padding: '1rem' }}>
+                                    <span style={{
+                                        padding: '0.25rem 0.75rem',
+                                        borderRadius: '20px',
+                                        fontSize: '0.75rem',
+                                        fontWeight: '600',
+                                        backgroundColor: getRoleColor(user.role),
+                                        color: 'white'
+                                    }}>
+                                        {user.role}
+                                    </span>
+                                </td>
+                                <td style={{ padding: '1rem', color: '#475569' }}>{user.email}</td>
+                                <td style={{ padding: '1rem' }}>
+                                    <span style={{ color: user.active ? '#10b981' : '#ef4444', fontWeight: '500', fontSize: '0.9rem' }}>
+                                        {user.active ? '● Active' : '● Inactive'}
+                                    </span>
+                                </td>
+                                {activeTab === 'staff' && (
+                                    <td style={{ padding: '1rem' }}>
+                                        <button
+                                            onClick={() => handleEditClick(user)}
+                                            style={{
+                                                border: '1px solid #e2e8f0',
+                                                background: 'white',
+                                                color: '#334155',
+                                                cursor: 'pointer',
+                                                padding: '0.4rem 0.8rem',
+                                                borderRadius: '6px',
+                                                fontSize: '0.85rem'
+                                            }}
+                                        >
+                                            Edit
+                                        </button>
+                                    </td>
+                                )}
+                            </tr>
+                        ))}
+                        {(activeTab === 'staff' ? staffMembers : clients).length === 0 && (
+                            <tr><td colSpan="5" style={{ padding: '2rem', textAlign: 'center', color: '#94a3b8' }}>No users found.</td></tr>
+                        )}
+                    </tbody>
+                </table>
+            </div>
+
+            {/* Add User Modal */}
+            {showModal && (
+                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 100 }}>
+                    <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '12px', width: '450px', maxWidth: '90%' }}>
+                        {!generatedCreds ? (
+                            <form onSubmit={handleCreateUser}>
+                                <h3 style={{ marginTop: 0, marginBottom: '1.5rem', color: '#1e293b' }}>Create New Staff Member</h3>
+
+                                <div style={{ marginBottom: '1rem' }}>
+                                    <label style={labelStyle}>Full Name</label>
+                                    <input
+                                        type="text" required style={inputStyle} placeholder="John Manager"
+                                        value={newUser.fullName} onChange={e => setNewUser({ ...newUser, fullName: e.target.value })}
+                                    />
+                                </div>
+                                <div style={{ marginBottom: '1rem' }}>
+                                    <label style={labelStyle}>Email</label>
+                                    <input
+                                        type="email" required style={inputStyle} placeholder="john@company.com"
+                                        value={newUser.email} onChange={e => setNewUser({ ...newUser, email: e.target.value })}
+                                    />
+                                </div>
+                                <div style={{ marginBottom: '1rem' }}>
+                                    <label style={labelStyle}>Username</label>
+                                    <input
+                                        type="text" required style={inputStyle} placeholder="jmanager"
+                                        value={newUser.username} onChange={e => setNewUser({ ...newUser, username: e.target.value })}
+                                    />
+                                </div>
+                                <div style={{ marginBottom: '1.5rem' }}>
+                                    <label style={labelStyle}>Role</label>
+                                    <select
+                                        style={inputStyle}
+                                        value={newUser.role}
+                                        onChange={e => setNewUser({ ...newUser, role: e.target.value })}
+                                    >
+                                        <option value="MANAGER">Manager</option>
+                                        <option value="TECHNICIAN">Technician</option>
+                                        <option value="ADMIN">Admin</option>
+                                    </select>
+                                </div>
+
+                                <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
+                                    <button type="button" onClick={() => setShowModal(false)} style={{ ...btnStyle, backgroundColor: '#cbd5e1', color: '#334155' }}>Cancel</button>
+                                    <button type="submit" style={{ ...btnStyle, backgroundColor: '#3b82f6', color: 'white' }}>Create User</button>
+                                </div>
+                            </form>
+                        ) : (
+                            <div style={{ textAlign: 'center' }}>
+                                <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
+                                <h3 style={{ color: '#10b981', margin: 0 }}>User Created!</h3>
+                                <p style={{ color: '#64748b' }}>Please share these temporary credentials:</p>
+
+                                <div style={{ backgroundColor: '#f1f5f9', padding: '1.5rem', borderRadius: '8px', textAlign: 'left', marginBottom: '1.5rem' }}>
+                                    <div style={{ marginBottom: '0.5rem' }}><strong>Role:</strong> {generatedCreds.role}</div>
+                                    <div style={{ marginBottom: '0.5rem' }}><strong>Username:</strong> {generatedCreds.username}</div>
+                                    <div><strong>Password:</strong> <span style={{ fontFamily: 'monospace', backgroundColor: '#e2e8f0', padding: '2px 4px', borderRadius: '4px' }}>{generatedCreds.password}</span></div>
+                                </div>
+
+                                <button
+                                    onClick={() => { setShowModal(false); setGeneratedCreds(null); }}
+                                    style={{ ...btnStyle, backgroundColor: '#3b82f6', color: 'white', width: '100%' }}
+                                >
+                                    Done
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            )}
+
+            {/* Edit User Modal */}
+            {editingUser && (
+                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 100 }}>
+                    <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '12px', width: '450px', maxWidth: '90%' }}>
+                        <form onSubmit={handleUpdateUser}>
+                            <h3 style={{ marginTop: 0, marginBottom: '1.5rem', color: '#1e293b' }}>Edit Staff Member</h3>
+
+                            <div style={{ marginBottom: '1rem' }}>
+                                <label style={labelStyle}>Full Name</label>
+                                <input
+                                    type="text"
+                                    style={inputStyle}
+                                    value={editingUser.fullName || ''}
+                                    onChange={e => setEditingUser({ ...editingUser, fullName: e.target.value })}
+                                />
+                            </div>
+
+                            <div style={{ marginBottom: '1rem' }}>
+                                <label style={labelStyle}>Role</label>
+                                <input
+                                    type="text"
+                                    style={{ ...inputStyle, backgroundColor: '#f1f5f9', color: '#64748b' }}
+                                    value={editingUser.role}
+                                    readOnly
+                                />
+                            </div>
+
+                            <div style={{ marginBottom: '1.5rem', padding: '1rem', border: '1px solid #e2e8f0', borderRadius: '8px', backgroundColor: '#f8fafc' }}>
+                                <label style={{ display: 'flex', alignItems: 'center', cursor: editingUser.role === 'ADMIN' ? 'not-allowed' : 'pointer', gap: '0.5rem', opacity: editingUser.role === 'ADMIN' ? 0.6 : 1 }}>
+                                    <input
+                                        type="checkbox"
+                                        checked={!editingUser.active}
+                                        onChange={e => setEditingUser({ ...editingUser, active: !e.target.checked })}
+                                        style={{ width: '1.2rem', height: '1.2rem' }}
+                                        disabled={editingUser.role === 'ADMIN'}
+                                    />
+                                    <span style={{ fontWeight: '600', color: '#ef4444' }}>Block Account</span>
+                                </label>
+                                <p style={{ margin: '0.5rem 0 0', fontSize: '0.85rem', color: '#64748b' }}>
+                                    {editingUser.role === 'ADMIN'
+                                        ? "Administrators cannot be blocked."
+                                        : "Blocked users will not be able to log in to the system."}
+                                </p>
+                            </div>
+
+                            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
+                                <button type="button" onClick={() => setEditingUser(null)} style={{ ...btnStyle, backgroundColor: '#cbd5e1', color: '#334155' }}>Cancel</button>
+                                <button type="submit" style={{ ...btnStyle, backgroundColor: '#3b82f6', color: 'white' }}>Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+};
+
+// Sub-components & Styles
+const KpiCard = ({ title, value, color }) => (
+    <div style={{ flex: 1, backgroundColor: 'white', padding: '1.5rem', borderRadius: '12px', borderTop: `4px solid ${color}`, boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
+        <div style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '0.5rem' }}>{title}</div>
+        <div style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1e293b' }}>{value}</div>
+    </div>
+);
+
+const TabButton = ({ label, active, onClick }) => (
+    <div
+        onClick={onClick}
+        style={{
+            padding: '1rem 1.5rem',
+            cursor: 'pointer',
+            borderBottom: active ? '2px solid #3b82f6' : '2px solid transparent',
+            color: active ? '#3b82f6' : '#64748b',
+            fontWeight: active ? '600' : '400'
+        }}
+    >
+        {label}
+    </div>
+);
+
+const getRoleColor = (role) => {
+    switch (role) {
+        case 'ADMIN': return '#ef4444';
+        case 'MANAGER': return '#8b5cf6';
+        case 'TECHNICIAN': return '#f59e0b';
+
+        case 'CLIENT': return '#3b82f6';
+        default: return '#64748b';
+    }
+};
+
+const labelStyle = { display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' };
+const inputStyle = { width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', boxSizing: 'border-box' };
+const btnStyle = { padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: '600' };
+
+export default Admin;

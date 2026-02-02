@@ -1,0 +1,297 @@
+import React, { useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
+import api from '../services/api';
+
+const ClientProfile = () => {
+    const { user } = useOutletContext();
+    const [profileImage, setProfileImage] = useState(null);
+    const [previewUrl, setPreviewUrl] = useState(null);
+
+    // Personal Info state
+    const [personalInfo, setPersonalInfo] = useState({
+        fullName: user.fullName || user.username || '',
+        phone: user.phone || '',
+        address: user.address || ''
+    });
+
+    // Password state
+    const [passwords, setPasswords] = useState({
+        current: '',
+        new: '',
+        confirm: ''
+    });
+
+    const handleImageChange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            setProfileImage(file);
+            setPreviewUrl(URL.createObjectURL(file));
+        }
+    };
+
+    const handlePersonalInfoChange = (e) => {
+        setPersonalInfo({ ...personalInfo, [e.target.name]: e.target.value });
+    };
+
+    const handleUpdateProfile = async (e) => {
+        e.preventDefault();
+        try {
+            const updatedData = {
+                ...user,
+                fullName: personalInfo.fullName,
+                phone: personalInfo.phone,
+                address: personalInfo.address
+            };
+
+            // Use user.id if available, otherwise fallback might be needed but ID is standard
+            await api.put(`/users/${user.id}`, updatedData);
+            alert("Profile details updated successfully! Please re-login to see changes.");
+        } catch (error) {
+            console.error('Error updating profile:', error);
+            alert("Failed to update profile.");
+        }
+    };
+
+    const handlePasswordChange = (e) => {
+        setPasswords({ ...passwords, [e.target.name]: e.target.value });
+    };
+
+    const handleUpdatePassword = (e) => {
+        e.preventDefault();
+        if (passwords.new !== passwords.confirm) {
+            alert("New passwords don't match!");
+            return;
+        }
+        // Mock API call
+        alert("Password updated successfully!");
+        setPasswords({ current: '', new: '', confirm: '' });
+    };
+
+    const getInitials = (name) => {
+        return name
+            ? name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2)
+            : 'JD';
+    };
+
+    return (
+        <div>
+            <header style={{ marginBottom: '2.5rem' }}>
+                <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginBottom: '0.5rem' }}>Profile Settings</h1>
+                <p style={{ color: '#64748b' }}>Manage your account details and security.</p>
+            </header>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem' }}>
+
+                {/* Left Column */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+                    {/* Profile Picture Card */}
+                    <div className="card" style={{
+                        backgroundColor: 'white',
+                        borderRadius: '16px',
+                        padding: '2rem',
+                        boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
+                        border: '1px solid #f1f5f9',
+                        textAlign: 'center',
+                        height: 'fit-content'
+                    }}>
+                        <div style={{
+                            width: '120px',
+                            height: '120px',
+                            borderRadius: '50%',
+                            background: previewUrl ? `url(${previewUrl})` : 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            margin: '0 auto 1.5rem',
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            color: 'white',
+                            fontWeight: 'bold',
+                            fontSize: '3rem',
+                            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
+                            border: '4px solid white'
+                        }}>
+                            {!previewUrl && getInitials(user.fullName || user.username)}
+                        </div>
+
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#1e293b', marginBottom: '0.25rem' }}>{user.fullName || user.username}</h3>
+                        <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '1.5rem' }}>Premium Client</p>
+
+                        <label className="btn-shine" style={{
+                            display: 'inline-block',
+                            padding: '0.75rem 1.5rem',
+                            backgroundColor: '#e2e8f0',
+                            color: '#475569',
+                            borderRadius: '8px',
+                            fontWeight: '600',
+                            cursor: 'pointer',
+                            fontSize: '0.9rem',
+                            transition: 'all 0.2s'
+                        }}>
+                            Change Photo
+                            <input type="file" accept="image/*" onChange={handleImageChange} style={{ display: 'none' }} />
+                        </label>
+                    </div>
+                </div>
+
+                {/* Right Column */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+
+                    {/* Personal Information Card */}
+                    <div className="card" style={{
+                        backgroundColor: 'white',
+                        borderRadius: '16px',
+                        padding: '2rem',
+                        boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
+                        border: '1px solid #f1f5f9'
+                    }}>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#1e293b', marginBottom: '1.5rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem' }}>
+                            Personal Information
+                        </h3>
+
+                        <form onSubmit={handleUpdateProfile}>
+                            <div style={{ marginBottom: '1rem' }}>
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Full Name</label>
+                                <input
+                                    type="text"
+                                    name="fullName"
+                                    value={personalInfo.fullName}
+                                    onChange={handlePersonalInfoChange}
+                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#f8fafc' }}
+                                />
+                            </div>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+                                <div>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Phone Number</label>
+                                    <input
+                                        type="tel"
+                                        name="phone"
+                                        value={personalInfo.phone}
+                                        onChange={handlePersonalInfoChange}
+                                        style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#f8fafc' }}
+                                    />
+                                </div>
+                                <div>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Address</label>
+                                    <input
+                                        type="text"
+                                        name="address"
+                                        value={personalInfo.address}
+                                        onChange={handlePersonalInfoChange}
+                                        placeholder="e.g. 123 Main St"
+                                        style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#f8fafc' }}
+                                    />
+                                </div>
+                            </div>
+                            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                                <button
+                                    type="submit"
+                                    className="btn-shine"
+                                    style={{
+                                        padding: '0.75rem 2rem', backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '8px', fontWeight: '600', cursor: 'pointer'
+                                    }}
+                                >
+                                    Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    {/* Security Settings Card (Existing) */}
+
+                    {/* Security Settings Card */}
+                    <div className="card" style={{
+                        backgroundColor: 'white',
+                        borderRadius: '16px',
+                        padding: '2rem',
+                        boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
+                        border: '1px solid #f1f5f9'
+                    }}>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#1e293b', marginBottom: '1.5rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem' }}>
+                            Security Settings
+                        </h3>
+
+                        <form onSubmit={handleUpdatePassword}>
+                            <div style={{ marginBottom: '1.5rem' }}>
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Current Password</label>
+                                <input
+                                    type="password"
+                                    name="current"
+                                    value={passwords.current}
+                                    onChange={handlePasswordChange}
+                                    style={{
+                                        width: '100%',
+                                        padding: '0.75rem',
+                                        borderRadius: '8px',
+                                        border: '1px solid #cbd5e1',
+                                        backgroundColor: '#f8fafc',
+                                        outline: 'none'
+                                    }}
+                                />
+                            </div>
+
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '2rem' }}>
+                                <div>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>New Password</label>
+                                    <input
+                                        type="password"
+                                        name="new"
+                                        value={passwords.new}
+                                        onChange={handlePasswordChange}
+                                        style={{
+                                            width: '100%',
+                                            padding: '0.75rem',
+                                            borderRadius: '8px',
+                                            border: '1px solid #cbd5e1',
+                                            backgroundColor: '#f8fafc',
+                                            outline: 'none'
+                                        }}
+                                    />
+                                </div>
+                                <div>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Confirm Password</label>
+                                    <input
+                                        type="password"
+                                        name="confirm"
+                                        value={passwords.confirm}
+                                        onChange={handlePasswordChange}
+                                        style={{
+                                            width: '100%',
+                                            padding: '0.75rem',
+                                            borderRadius: '8px',
+                                            border: '1px solid #cbd5e1',
+                                            backgroundColor: '#f8fafc',
+                                            outline: 'none'
+                                        }}
+                                    />
+                                </div>
+                            </div>
+
+                            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                                <button
+                                    type="submit"
+                                    className="btn-shine"
+                                    style={{
+                                        padding: '0.75rem 2rem',
+                                        backgroundColor: '#2563eb',
+                                        color: 'white',
+                                        border: 'none',
+                                        borderRadius: '8px',
+                                        fontWeight: '600',
+                                        cursor: 'pointer',
+                                        boxShadow: '0 4px 6px -1px rgba(37, 99, 235, 0.3)'
+                                    }}
+                                >
+                                    Update Password
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default ClientProfile;

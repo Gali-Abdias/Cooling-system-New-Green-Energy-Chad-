@@ -1,0 +1,226 @@
+import React, { useState, useEffect } from 'react';
+import { Outlet, Link, useLocation } from 'react-router-dom';
+
+// Icons (Using simple emojis for now, can upgrade to SVGs like ClientDashboard later)
+const DashboardIcon = () => <span style={{ fontSize: '1.2rem' }}>🔔</span>;
+const JobIcon = () => <span style={{ fontSize: '1.2rem' }}>🔧</span>;
+const LogoutIcon = () => <span style={{ fontSize: '1.2rem' }}>🚪</span>;
+
+const TechnicianLayout = () => {
+    const location = useLocation();
+    const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+    useEffect(() => {
+        const handleResize = () => setIsMobile(window.innerWidth < 768);
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    const UserIcon = () => <span style={{ fontSize: '1.2rem' }}>👤</span>;
+
+    const navItems = [
+        { path: '/technician', label: 'Dashboard', icon: <DashboardIcon /> },
+        { path: '/technician/job', label: 'My Job', icon: <JobIcon /> },
+        { path: '/technician/profile', label: 'Profile', icon: <UserIcon /> },
+    ];
+
+    const [user, setUser] = useState(JSON.parse(localStorage.getItem('user')) || { fullName: 'Technician', username: 'Tech' });
+
+    useEffect(() => {
+        const handleUserUpdate = () => {
+            setUser(JSON.parse(localStorage.getItem('user')) || { fullName: 'Technician', username: 'Tech' });
+        };
+        window.addEventListener('user-updated', handleUserUpdate);
+        return () => window.removeEventListener('user-updated', handleUserUpdate);
+    }, []);
+
+    const getInitials = (name) => name ? name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2) : 'T';
+
+    return (
+        <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', minHeight: '100vh', backgroundColor: '#f8fafc' }}>
+
+            {/* Desktop Sidebar */}
+            {!isMobile && (
+                <aside style={{
+                    width: '250px',
+                    backgroundColor: '#0f172a',
+                    color: 'white',
+                    padding: '1.5rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    position: 'sticky',
+                    top: 0,
+                    height: '100vh',
+                    boxShadow: '4px 0 24px rgba(0,0,0,0.1)'
+                }}>
+                    {/* Profile Section */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid #1e293b' }}>
+                        {user.avatar ? (
+                            <div style={{
+                                width: '46px',
+                                height: '46px',
+                                borderRadius: '50%',
+                                overflow: 'hidden',
+                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+                                border: '2px solid #f59e0b'
+                            }}>
+                                <img src={user.avatar} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            </div>
+                        ) : (
+                            <div style={{
+                                width: '42px',
+                                height: '42px',
+                                borderRadius: '50%',
+                                background: 'linear-gradient(135deg, #f59e0b, #d97706)', // Amber for Tech
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                color: 'white',
+                                fontWeight: 'bold',
+                                fontSize: '1rem',
+                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                            }}>
+                                {getInitials(user.fullName || user.username)}
+                            </div>
+                        )}
+                        <div>
+                            <div style={{ fontWeight: '600', color: 'white', fontSize: '0.95rem' }}>{user.fullName || user.username}</div>
+                            <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Technician</div>
+                        </div>
+                    </div>
+
+                    <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1 }}>
+                        {navItems.map(item => {
+                            const isActive = item.path === '/technician'
+                                ? location.pathname === '/technician'
+                                : location.pathname.startsWith(item.path);
+                            return (
+                                <Link
+                                    key={item.path}
+                                    to={item.path}
+                                    style={{
+                                        padding: '0.75rem 1rem',
+                                        borderRadius: '0.5rem',
+                                        backgroundColor: isActive ? 'rgba(255,255,255,0.15)' : 'transparent',
+                                        color: 'white',
+                                        textDecoration: 'none',
+                                        fontWeight: isActive ? 600 : 400,
+                                        borderLeft: isActive ? '4px solid #f59e0b' : '4px solid transparent',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '0.75rem',
+                                        transition: 'all 0.2s'
+                                    }}
+                                >
+                                    {item.icon}
+                                    <span>{item.label}</span>
+                                </Link>
+                            );
+                        })}
+                    </nav>
+
+                    <button
+                        onClick={() => window.location.href = '/login'}
+                        style={{
+                            background: '#dc2626',
+                            border: 'none',
+                            color: 'white',
+                            padding: '0.75rem',
+                            borderRadius: '0.5rem',
+                            fontSize: '0.9rem',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '0.5rem',
+                            marginTop: 'auto'
+                        }}
+                    >
+                        <LogoutIcon /> Sign Out
+                    </button>
+                </aside>
+            )}
+
+            {/* Mobile Top Bar */}
+            {isMobile && (
+                <header style={{
+                    backgroundColor: '#0f172a',
+                    color: 'white',
+                    padding: '1rem',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    position: 'sticky',
+                    top: 0,
+                    zIndex: 50
+                }}>
+                    <div style={{ fontWeight: 'bold', fontSize: '1.2rem' }}>TechPortal</div>
+                    <button
+                        onClick={() => window.location.href = '/login'}
+                        style={{
+                            background: 'transparent',
+                            border: '1px solid rgba(255,255,255,0.3)',
+                            color: 'white',
+                            padding: '0.25rem 0.75rem',
+                            borderRadius: '4px',
+                            fontSize: '0.8rem',
+                            cursor: 'pointer'
+                        }}
+                    >
+                        Logout
+                    </button>
+                </header>
+            )}
+
+            {/* Main Content */}
+            <main style={{ flex: 1, padding: isMobile ? '1rem' : '2rem', paddingBottom: isMobile ? '80px' : '2rem' }}>
+                <Outlet />
+            </main>
+
+            {/* Mobile Bottom Nav */}
+            {isMobile && (
+                <nav style={{
+                    position: 'fixed',
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    backgroundColor: 'white',
+                    borderTop: '1px solid #e2e8f0',
+                    display: 'flex',
+                    justifyContent: 'space-around',
+                    padding: '0.75rem 0',
+                    boxShadow: '0 -4px 6px -1px rgba(0, 0, 0, 0.05)',
+                    zIndex: 50
+                }}>
+                    {navItems.map(item => {
+                        const isActive = item.path === '/technician'
+                            ? location.pathname === '/technician'
+                            : location.pathname.startsWith(item.path);
+
+                        return (
+                            <Link
+                                key={item.path}
+                                to={item.path}
+                                style={{
+                                    textDecoration: 'none',
+                                    color: isActive ? '#3b82f6' : '#64748b',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    gap: '0.25rem',
+                                    fontSize: '0.8rem',
+                                    fontWeight: isActive ? '600' : '400'
+                                }}
+                            >
+                                <span style={{ fontSize: '1.5rem', lineHeight: 1 }}>{item.icon}</span>
+                                <span>{item.label}</span>
+                            </Link>
+                        );
+                    })}
+                </nav>
+            )}
+        </div>
+    );
+};
+
+export default TechnicianLayout;

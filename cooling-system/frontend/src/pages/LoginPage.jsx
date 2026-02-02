@@ -1,0 +1,184 @@
+import React, { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { auth } from '../services/api';
+import loginBg from '../assets/login-bg-v2.jpg';
+import logo from '../assets/logo.png';
+
+const LoginPage = () => {
+    const navigate = useNavigate();
+    const [formData, setFormData] = useState({
+        email: '',
+        password: ''
+    });
+
+    const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+
+    const [error, setError] = useState('');
+    const [success, setSuccess] = useState('');
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setError('');
+        setSuccess('');
+
+        try {
+            const response = await auth.login({ username: formData.email, password: formData.password });
+            const user = response.data;
+
+            // Check if account is active
+            if (user.active === false) {
+                setError('Account blocked contact the CEO');
+                return;
+            }
+
+            // Save user to localStorage for persistence
+            localStorage.setItem('user', JSON.stringify(user));
+
+            // Show success message
+            setSuccess('Login successful! Redirecting...');
+
+            // Delay redirection to show success message
+            setTimeout(() => {
+                if (user.role === 'CLIENT') {
+                    navigate('/client', { state: { user } });
+                } else if (user.role === 'TECHNICIAN') {
+                    navigate('/technician');
+                } else if (user.role === 'MANAGER') {
+                    navigate('/manager');
+                } else {
+                    navigate('/admin'); // Default/Admin
+                }
+            }, 1500);
+
+        } catch (err) {
+            console.error('Login failed:', err);
+            setError('Invalid username or password');
+        }
+    };
+
+    return (
+        <div style={{
+            display: 'flex',
+            height: '100vh',
+            width: '100vw',
+            fontFamily: 'var(--font-sans)',
+            backgroundImage: `url(${loginBg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            alignItems: 'center',
+            justifyContent: 'flex-end',
+            paddingRight: '10vw',
+            position: 'relative'
+        }}>
+
+
+            {/* Centered Form Card */}
+            <div style={{
+                width: '100%',
+                maxWidth: '450px',
+                backgroundColor: 'transparent',
+                padding: '3rem 2rem',
+                borderRadius: '1rem',
+                boxShadow: 'none',
+                zIndex: 2,
+                margin: '1rem'
+            }}>
+                <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+                    <img src={logo} alt="Logo" style={{ height: '70px', marginBottom: '1rem' }} />
+                    <h2 style={{ fontSize: '2rem', fontWeight: '700', color: 'var(--text)', marginBottom: '0.5rem' }}>
+                        Welcome Back
+                    </h2>
+                    <p style={{ color: 'var(--text-scnd)' }}>Please sign in to continue</p>
+                </div>
+
+                {error && <div style={{ color: 'white', backgroundColor: '#ef4444', padding: '0.75rem', borderRadius: '0.5rem', marginBottom: '1.5rem', textAlign: 'center' }}>{error}</div>}
+                {success && <div style={{ color: 'white', backgroundColor: '#10b981', padding: '0.75rem', borderRadius: '0.5rem', marginBottom: '1.5rem', textAlign: 'center' }}>{success}</div>}
+
+                <form onSubmit={handleSubmit} autoComplete="off">
+                    <div style={{ marginBottom: '1.5rem' }}>
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--text)' }}>Email or Username</label>
+                        <div style={{ position: 'relative' }}>
+                            <input
+                                type="text"
+                                name="email"
+                                placeholder="Enter your email or username"
+                                value={formData.email}
+                                onChange={handleChange}
+                                autoComplete="off"
+                                style={{
+                                    width: '100%',
+                                    padding: '0.75rem 1rem 0.75rem 2.5rem',
+                                    borderRadius: 'var(--radius-md)',
+                                    border: '1px solid #e2e8f0',
+                                    backgroundColor: '#f1f5f9', // Light blue-grey background
+                                    outline: 'none',
+                                    fontSize: '1rem',
+                                    transition: 'border-color 0.2s'
+                                }}
+                                required
+                            />
+                            <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-scnd)' }}>
+                                👤
+                            </span>
+                        </div>
+                    </div>
+
+                    <div style={{ marginBottom: '1.5rem' }}>
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--text)' }}>Password</label>
+                        <div style={{ position: 'relative' }}>
+                            <input
+                                type="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                value={formData.password}
+                                onChange={handleChange}
+                                autoComplete="new-password"
+                                style={{
+                                    width: '100%',
+                                    padding: '0.75rem 1rem 0.75rem 2.5rem',
+                                    borderRadius: 'var(--radius-md)',
+                                    border: '1px solid #e2e8f0',
+                                    backgroundColor: '#f1f5f9', // Light blue-grey background
+                                    outline: 'none',
+                                    fontSize: '1rem',
+                                    transition: 'border-color 0.2s'
+                                }}
+                                required
+                            />
+                            <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-scnd)' }}>
+
+                            </span>
+                            <span style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-scnd)', cursor: 'pointer' }}>
+
+                            </span>
+                        </div>
+                    </div>
+
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: 'var(--text-scnd)', fontSize: '0.9rem' }}>
+                            <input type="checkbox" name="remember" style={{ width: 'auto' }} />
+                            Remember me
+                        </label>
+                        <a href="#" style={{ color: 'var(--primary)', fontSize: '0.9rem', fontWeight: '600', textDecoration: 'none' }}>Forgot password?</a>
+                    </div>
+
+                    <button
+                        type="submit"
+                        className="btn btn-primary"
+                        style={{ width: '100%', padding: '0.8rem', fontSize: '1.1rem', borderRadius: 'var(--radius-md)' }}
+                    >
+                        Sign In
+                    </button>
+                </form>
+
+                <div style={{ marginTop: '2rem', textAlign: 'center', fontSize: '0.9rem', color: 'var(--text-scnd)' }}>
+                    Don't have an account? <Link to="/client-signup" style={{ color: 'var(--primary)', fontWeight: '600', textDecoration: 'none' }}>sign up</Link>
+                </div>
+            </div>
+        </div >
+    );
+};
+
+export default LoginPage;

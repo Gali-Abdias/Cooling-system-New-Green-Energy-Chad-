@@ -1,0 +1,72 @@
+package com.newgreenenergy.cooling_system.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.newgreenenergy.cooling_system.model.Expense;
+import com.newgreenenergy.cooling_system.model.Invoice;
+import com.newgreenenergy.cooling_system.service.BillingService;
+
+@RestController
+@RequestMapping("/api/billing")
+@CrossOrigin(origins = "*")
+public class BillingController {
+
+    @Autowired
+    private BillingService billingService;
+
+    // Invoices
+    @GetMapping("/invoices")
+    public List<Invoice> getAllInvoices() {
+        return billingService.getAllInvoices();
+    }
+
+    @GetMapping("/invoices/{id}")
+    public ResponseEntity<Invoice> getInvoiceById(@PathVariable Long id) {
+        return billingService.getInvoiceById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PostMapping("/invoices")
+    public Invoice createInvoice(@RequestBody Invoice invoice) {
+        return billingService.createInvoice(invoice);
+    }
+
+    @PutMapping("/invoices/{id}")
+    public ResponseEntity<Invoice> updateInvoice(@PathVariable Long id, @RequestBody Invoice invoice) {
+        try {
+            return ResponseEntity.ok(billingService.updateInvoice(id, invoice));
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @DeleteMapping("/invoices/{id}")
+    public ResponseEntity<Void> deleteInvoice(@PathVariable Long id) {
+        billingService.deleteInvoice(id);
+        return ResponseEntity.ok().build();
+    }
+
+    // Expenses
+    @GetMapping("/expenses")
+    public List<Expense> getAllExpenses() {
+        return billingService.getAllExpenses();
+    }
+
+    @PostMapping("/expenses")
+    public Expense createExpense(@RequestBody Expense expense) {
+        return billingService.createExpense(expense);
+    }
+}
