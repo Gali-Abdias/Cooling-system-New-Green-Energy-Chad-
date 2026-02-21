@@ -40,16 +40,44 @@ export const ContractProvider = ({ children }) => {
         fetchContracts();
     }, []);
 
-    const updateContract = (updatedContract) => {
-        setContracts(contracts.map(c => c.id === updatedContract.id ? updatedContract : c));
+    const updateContract = async (updatedContract) => {
+        try {
+            const response = await api.put(`/contracts/${updatedContract.id}`, updatedContract);
+            setContracts(contracts.map(c => c.id === updatedContract.id ? { ...c, ...response.data, title: response.data.title || `Contract #${response.data.id}` } : c));
+        } catch (error) {
+            console.error("Error updating contract:", error);
+            throw error;
+        }
     };
 
-    const addContract = (newContract) => {
-        setContracts([...contracts, newContract]);
+    const addContract = async (newContract) => {
+        try {
+            const response = await api.post('/contracts', newContract);
+            const savedContract = {
+                id: response.data.id,
+                title: response.data.title || `Contract #${response.data.id}`,
+                clientName: response.data.client?.name || 'Unknown',
+                type: response.data.type,
+                status: response.data.status,
+                endDate: response.data.endDate ? new Date(response.data.endDate).toLocaleDateString() : 'TBD',
+                price: response.data.price !== null ? response.data.price : '0.00',
+                content: response.data.description || ''
+            };
+            setContracts([...contracts, savedContract]);
+        } catch (error) {
+            console.error("Error creating contract:", error);
+            throw error;
+        }
     };
 
-    const deleteContract = (id) => {
-        setContracts(contracts.filter(c => c.id !== id));
+    const deleteContract = async (id) => {
+        try {
+            await api.delete(`/contracts/${id}`);
+            setContracts(contracts.filter(c => c.id !== id));
+        } catch (error) {
+            console.error("Error deleting contract:", error);
+            throw error;
+        }
     };
 
     return (

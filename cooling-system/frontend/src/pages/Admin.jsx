@@ -103,7 +103,6 @@ const Admin = () => {
             <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '2rem' }}>
                 <KpiCard title="Total Clients" value={clients.length} color="#3b82f6" />
                 <KpiCard title="Internal Staff" value={staffMembers.length} color="#10b981" />
-                <KpiCard title="System Health" value="98%" color="#8b5cf6" />
             </div>
 
             {/* Tabs */}

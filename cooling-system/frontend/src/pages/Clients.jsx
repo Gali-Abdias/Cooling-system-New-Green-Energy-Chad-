@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 import { useServices } from '../context/ServiceContext'; // Import context
+import { useBilling } from '../context/BillingContext';
 
 const Clients = () => {
     const { bookings } = useServices(); // Access real bookings
+    const { invoices } = useBilling(); // Access real billing info
     const [clients, setClients] = useState([]);
     const [selectedClient, setSelectedClient] = useState(null);
     const [showModal, setShowModal] = useState(false);
@@ -31,12 +33,14 @@ const Clients = () => {
             b.clientName === client.username
         );
 
-        const mockPayments = [
-            { id: 'INV-001', date: '2024-12-12', amount: '$450.00', status: 'PAID' },
-            { id: 'INV-002', date: '2025-01-16', amount: '$120.00', status: 'UNPAID' }
-        ];
+        // Map real invoices for this specific client from BillingContext
+        const clientPayments = invoices.filter(inv =>
+            inv.client?.id === client.id ||
+            inv.clientName === (client.fullName || client.username) ||
+            inv.clientName === client.username
+        );
 
-        setSelectedClient({ ...client, services: clientBookings, payments: mockPayments });
+        setSelectedClient({ ...client, services: clientBookings, payments: clientPayments });
         setShowModal(true);
     };
 
@@ -215,11 +219,11 @@ const Clients = () => {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {selectedClient.payments.map(payment => (
+                                        {selectedClient.payments.length > 0 ? selectedClient.payments.map(payment => (
                                             <tr key={payment.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
                                                 <td style={{ padding: '0.75rem 0', fontFamily: 'monospace', color: '#64748b' }}>{payment.id}</td>
-                                                <td style={{ padding: '0.75rem 0', color: '#64748b' }}>{payment.date}</td>
-                                                <td style={{ padding: '0.75rem 0', fontWeight: '600', color: '#334155' }}>{payment.amount}</td>
+                                                <td style={{ padding: '0.75rem 0', color: '#64748b' }}>{payment.date || payment.issueDate || '-'}</td>
+                                                <td style={{ padding: '0.75rem 0', fontWeight: '600', color: '#334155' }}>${parseFloat(payment.amount || 0).toFixed(2)}</td>
                                                 <td style={{ padding: '0.75rem 0' }}>
                                                     <span style={{
                                                         padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '600',
@@ -230,7 +234,11 @@ const Clients = () => {
                                                     </span>
                                                 </td>
                                             </tr>
-                                        ))}
+                                        )) : (
+                                            <tr>
+                                                <td colSpan="4" style={{ padding: '1rem 0', color: '#64748b', fontStyle: 'italic' }}>No payment history found.</td>
+                                            </tr>
+                                        )}
                                     </tbody>
                                 </table>
                             </div>

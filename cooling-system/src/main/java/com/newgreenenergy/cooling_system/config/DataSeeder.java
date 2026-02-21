@@ -14,7 +14,8 @@ public class DataSeeder {
     @Bean
     CommandLineRunner initDatabase(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         return args -> {
-            if (userRepository.findByUsername("admin").isEmpty()) {
+            java.util.Optional<User> adminOpt = userRepository.findByUsername("admin");
+            if (adminOpt.isEmpty()) {
                 User admin = new User();
                 admin.setUsername("admin");
                 admin.setPassword(passwordEncoder.encode("admin123")); // Hash the admin password
@@ -25,6 +26,14 @@ public class DataSeeder {
 
                 userRepository.save(admin);
                 System.out.println("DEBUG: Created default ADMIN user (admin/admin123)");
+            } else {
+                User admin = adminOpt.get();
+                // If it's an old plaintext password, upgrade it to BCrypt
+                if (!admin.getPassword().startsWith("$2a$")) {
+                    admin.setPassword(passwordEncoder.encode("admin123"));
+                    userRepository.save(admin);
+                    System.out.println("DEBUG: Upgraded existing ADMIN user password to BCrypt hash");
+                }
             }
         };
     }

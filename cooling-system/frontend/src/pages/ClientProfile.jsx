@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import api from '../services/api';
+import { useBilling } from '../context/BillingContext';
 
 const ClientProfile = () => {
     const { user } = useOutletContext();
+    const { invoices } = useBilling();
     const [profileImage, setProfileImage] = useState(null);
     const [previewUrl, setPreviewUrl] = useState(null);
+
+    // Get paid invoices for history
+    const paidInvoices = invoices.filter(inv => inv.status === 'PAID');
 
     // Personal Info state
     const [personalInfo, setPersonalInfo] = useState({
@@ -197,7 +202,46 @@ const ClientProfile = () => {
                         </form>
                     </div>
 
-                    {/* Security Settings Card (Existing) */}
+                    {/* Payment History Card */}
+                    <div className="card" style={{
+                        backgroundColor: 'white',
+                        borderRadius: '16px',
+                        padding: '2rem',
+                        boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
+                        border: '1px solid #f1f5f9'
+                    }}>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#1e293b', marginBottom: '1.5rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem' }}>
+                            Payment History
+                        </h3>
+                        {paidInvoices.length > 0 ? (
+                            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                                <thead>
+                                    <tr style={{ textAlign: 'left', color: '#64748b', fontSize: '0.9rem', borderBottom: '1px solid #e2e8f0' }}>
+                                        <th style={{ padding: '0.75rem 0' }}>Invoice/Service</th>
+                                        <th style={{ padding: '0.75rem 0' }}>Date Paid</th>
+                                        <th style={{ padding: '0.75rem 0' }}>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {paidInvoices.map(invoice => (
+                                        <tr key={invoice.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                                            <td style={{ padding: '1rem 0', color: '#1e293b', fontWeight: '500' }}>
+                                                {invoice.serviceName || invoice.details || `Invoice #${invoice.id}`}
+                                            </td>
+                                            <td style={{ padding: '1rem 0', color: '#64748b' }}>
+                                                {invoice.date || 'N/A'}
+                                            </td>
+                                            <td style={{ padding: '1rem 0', color: '#059669', fontWeight: '600' }}>
+                                                ${parseFloat(invoice.amount).toFixed(2)}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        ) : (
+                            <p style={{ color: '#64748b', fontSize: '0.95rem' }}>No past payments found.</p>
+                        )}
+                    </div>
 
                     {/* Security Settings Card */}
                     <div className="card" style={{

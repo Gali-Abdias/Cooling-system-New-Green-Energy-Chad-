@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
+import { useServices } from '../context/ServiceContext';
+import { useBilling } from '../context/BillingContext';
 
 const ManagerDashboard = () => {
     const [technicians, setTechnicians] = useState([]);
+    const { bookings } = useServices();
+    const { invoices } = useBilling();
 
     useEffect(() => {
         const fetchTechnicians = async () => {
@@ -13,8 +17,8 @@ const ManagerDashboard = () => {
                     .map(user => ({
                         id: user.id,
                         name: user.fullName || user.username,
-                        jobsDone: Math.floor(Math.random() * 50) + 10, // Mock data
-                        rating: (Math.random() * (5.0 - 4.0) + 4.0).toFixed(1), // Mock data
+                        jobsDone: 'N/A', // Removed mock randomizer
+                        rating: 'N/A', // Removed mock randomizer
                         status: user.status || 'Active'
                     }));
                 setTechnicians(techUsers);
@@ -25,25 +29,31 @@ const ManagerDashboard = () => {
         fetchTechnicians();
     }, []);
 
+    // Calculate Dynamic KPIs
+    const activeJobsCount = bookings ? bookings.filter(b => b.status === 'PENDING' || b.status === 'SCHEDULED' || b.status === 'IN_PROGRESS').length : 0;
+
+    const totalRevenue = invoices ? invoices
+        .filter(inv => inv.status === 'PAID')
+        .reduce((sum, inv) => sum + parseFloat(inv.amount || 0), 0) : 0;
+
+    // Use recent bookings as alerts/activity
+    const recentAlerts = bookings ? [...bookings].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3) : [];
+
     return (
         <div style={{ padding: '2rem' }}>
             <h1 style={{ marginBottom: '2rem' }}>Manager Overview</h1>
 
             {/* KPI Cards */}
-            <div className="grid grid-cols-3" style={{ gap: '1.5rem', marginBottom: '2rem' }}>
+            <div className="grid grid-cols-2" style={{ gap: '1.5rem', marginBottom: '2rem' }}>
                 <div style={cardStyle}>
                     <h3>Active Jobs</h3>
-                    <p style={{ fontSize: '2.5rem', fontWeight: 'bold', color: 'var(--primary)' }}>24</p>
-                    <small className="text-muted">+4 today</small>
+                    <p style={{ fontSize: '2.5rem', fontWeight: 'bold', color: 'var(--primary)' }}>{activeJobsCount}</p>
+                    <small className="text-muted">Total ongoing tasks</small>
                 </div>
                 <div style={cardStyle}>
-                    <h3>Revenue (Month)</h3>
-                    <p style={{ fontSize: '2.5rem', fontWeight: 'bold', color: 'var(--success)' }}>$45,200</p>
-                    <small className="text-muted">↑ 12% vs last month</small>
-                </div>
-                <div style={cardStyle}>
-                    <h3>Customer Satisfaction</h3>
-                    <p style={{ fontSize: '2.5rem', fontWeight: 'bold', color: 'var(--warning)' }}>4.8/5</p>
+                    <h3>Revenue (Paid)</h3>
+                    <p style={{ fontSize: '2.5rem', fontWeight: 'bold', color: 'var(--success)' }}>${totalRevenue.toFixed(2)}</p>
+                    <small className="text-muted">Collected to date</small>
                 </div>
             </div>
 
@@ -85,18 +95,20 @@ const ManagerDashboard = () => {
                     </table>
                 </div>
 
-                {/* Critical Alerts */}
+                {/* Recent Activity / Alerts */}
                 <div style={cardStyle}>
-                    <h3 style={{ marginBottom: '1rem' }}>Critical Alerts</h3>
+                    <h3 style={{ marginBottom: '1rem' }}>Recent Service Activity</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                        <div style={alertItem}>
-                            <span style={{ fontWeight: 'bold', color: '#dc2626' }}>Urgent</span>
-                            <p style={{ margin: 0, fontSize: '0.9rem' }}>Stock low: Compressor Unit X-200</p>
-                        </div>
-                        <div style={alertItem}>
-                            <span style={{ fontWeight: 'bold', color: '#f59e0b' }}>Warning</span>
-                            <p style={{ margin: 0, fontSize: '0.9rem' }}>Contract expiring: Acme Corp (5 days)</p>
-                        </div>
+                        {recentAlerts.length > 0 ? recentAlerts.map(alert => (
+                            <div key={alert.id} style={alertItem(alert.status)}>
+                                <span style={{ fontWeight: 'bold', color: alert.status === 'PENDING' ? '#f59e0b' : '#2563eb' }}>
+                                    {alert.status}
+                                </span>
+                                <p style={{ margin: 0, fontSize: '0.9rem' }}>{alert.serviceName || alert.description || `Service #${alert.id}`} - {alert.clientName || 'Unknown Client'}</p>
+                            </div>
+                        )) : (
+                            <p style={{ color: '#64748b', fontSize: '0.9rem' }}>No recent activity to display.</p>
+                        )}
                     </div>
                 </div>
             </div>
@@ -128,11 +140,11 @@ const badgeWarning = {
     fontSize: '0.8rem'
 };
 
-const alertItem = {
+const alertItem = (status) => ({
     padding: '0.8rem',
-    backgroundColor: '#fef2f2',
-    borderLeft: '4px solid #dc2626',
+    backgroundColor: status === 'PENDING' ? '#fef3c7' : '#eff6ff',
+    borderLeft: `4px solid ${status === 'PENDING' ? '#f59e0b' : '#3b82f6'}`,
     borderRadius: '4px'
-};
+});
 
 export default ManagerDashboard;

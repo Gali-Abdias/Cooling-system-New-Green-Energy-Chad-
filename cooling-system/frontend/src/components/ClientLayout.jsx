@@ -14,9 +14,17 @@ const ClientLayout = () => {
     const navigate = useNavigate();
     const location = useLocation();
     // In a real app, user might be in context, but here we can try to get it from location state or default
-    // Note: When navigating between child routes, location.state might be lost if we don't persist it. 
-    // Ideally user is in a Context. For now, we default.
-    const user = location.state?.user || { fullName: 'Client User', username: 'Guest' };
+    // Retrieve user from localStorage since location.state is erased on hard reload
+    let parsedUser = { fullName: 'Client User', username: 'Guest' };
+    try {
+        const storedUser = localStorage.getItem('user');
+        if (storedUser) {
+            parsedUser = JSON.parse(storedUser);
+        }
+    } catch (e) {
+        console.error("Failed to parse user from localStorage", e);
+    }
+    const user = parsedUser;
 
     const getInitials = (name) => {
         return name

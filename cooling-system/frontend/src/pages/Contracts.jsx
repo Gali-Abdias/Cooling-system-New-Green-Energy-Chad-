@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useContracts } from '../context/ContractContext';
 import { useLocation } from 'react-router-dom';
+import api from '../services/api';
 
 const Contracts = () => {
     const { contracts, addContract, updateContract, deleteContract } = useContracts();
@@ -11,18 +12,31 @@ const Contracts = () => {
 
     // Check if the current user is a manager based on the URL
     const isManager = location.pathname.startsWith('/manager');
+    const [clients, setClients] = useState([]);
+
+    useEffect(() => {
+        const fetchClients = async () => {
+            try {
+                const response = await api.get('/clients');
+                setClients(response.data);
+            } catch (error) {
+                console.error('Error fetching clients:', error);
+            }
+        };
+        fetchClients();
+    }, []);
 
     const [formData, setFormData] = useState({
         title: '',
-        clientName: '',
-        type: 'Preventive',
+        clientId: '',
+        type: 'ANNUAL_MAINTENANCE',
         price: '',
         endDate: '',
         content: ''
     });
 
     const resetForm = () => {
-        setFormData({ title: '', clientName: '', type: 'Preventive', price: '', endDate: '', content: '' });
+        setFormData({ title: '', clientId: '', type: 'ANNUAL_MAINTENANCE', price: '', endDate: '', content: '' });
         setIsEditMode(false);
         setCurrentContractId(null);
     };
@@ -35,7 +49,7 @@ const Contracts = () => {
     const handleOpenEdit = (contract) => {
         setFormData({
             title: contract.title,
-            clientName: contract.clientName || contract.client?.name || '',
+            clientId: contract.client?.id || '',
             type: contract.type,
             price: contract.price,
             endDate: contract.endDate,
@@ -56,34 +70,55 @@ const Contracts = () => {
         setViewContract(null);
     };
 
-    const handleSaveContract = (e) => {
+    const handleSaveContract = async (e) => {
         e.preventDefault();
+
+        if (!formData.clientId) {
+            alert('Please select a client.');
+            return;
+        }
+
+        const payload = {
+            title: formData.title,
+            type: formData.type,
+            price: formData.price,
+            endDate: formData.endDate,
+            description: formData.content, // backend uses 'description' for content
+            client: { id: formData.clientId }
+        };
 
         if (isEditMode) {
             const updated = {
                 id: currentContractId,
-                ...formData,
+                ...payload,
                 status: 'ACTIVE', // Keep existing status logic or default to ACTIVE/PENDING
-                client: { name: formData.clientName }
             };
             // Preserve original status if possible, for now simplified
             const original = contracts.find(c => c.id === currentContractId);
             if (original) updated.status = original.status;
 
-            updateContract(updated);
-            alert('Contract Updated Successfully!');
+            try {
+                await updateContract(updated);
+                alert('Contract Updated Successfully!');
+                setShowModal(false);
+                resetForm();
+            } catch (error) {
+                alert('Failed to update contract');
+            }
         } else {
             const newContract = {
-                id: Date.now(), // Simple ID
-                ...formData,
+                ...payload,
                 status: 'PENDING',
-                client: { name: formData.clientName }
             };
-            addContract(newContract);
-            alert('Contract Created! Client can now view and accept it.');
+            try {
+                await addContract(newContract);
+                alert('Contract Created! Client can now view and accept it.');
+                setShowModal(false);
+                resetForm();
+            } catch (error) {
+                alert('Failed to create contract');
+            }
         }
-        setShowModal(false);
-        resetForm();
     };
 
     const handleDelete = (id) => {
@@ -128,7 +163,12 @@ const Contracts = () => {
                             <tr key={contract.id} style={{ borderBottom: '1px solid #e2e8f0' }}>
                                 <td style={{ padding: '1rem', fontWeight: '600', color: '#1e293b' }}>{contract.title}</td>
                                 <td style={{ padding: '1rem', color: '#475569' }}>{contract.clientName || contract.client?.name}</td>
-                                <td style={{ padding: '1rem', color: '#64748b' }}>{contract.type}</td>
+                                <td style={{ padding: '1rem', color: '#64748b' }}>
+                                    {contract.type === 'ANNUAL_MAINTENANCE' ? 'Annual Maintenance' :
+                                        contract.type === 'MONTHLY_SUPPORT' ? 'Monthly Support' :
+                                            contract.type === 'ON_CALL' ? 'On Call' :
+                                                contract.type === 'WARRANTY' ? 'Warranty' : contract.type}
+                                </td>
                                 <td style={{ padding: '1rem' }}>
                                     <span style={{
                                         padding: '0.25rem 0.75rem',
@@ -191,7 +231,12 @@ const Contracts = () => {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
                             <div>
                                 <h3 style={{ margin: 0, color: '#1e293b' }}>{viewContract.title}</h3>
-                                <span style={{ fontSize: '0.9rem', color: '#64748b' }}>{viewContract.type} • {viewContract.endDate}</span>
+                                <span style={{ fontSize: '0.9rem', color: '#64748b' }}>
+                                    {viewContract.type === 'ANNUAL_MAINTENANCE' ? 'Annual Maintenance' :
+                                        viewContract.type === 'MONTHLY_SUPPORT' ? 'Monthly Support' :
+                                            viewContract.type === 'ON_CALL' ? 'On Call' :
+                                                viewContract.type === 'WARRANTY' ? 'Warranty' : viewContract.type} • {viewContract.endDate}
+                                </span>
                             </div>
                             <span style={{
                                 padding: '0.25rem 0.75rem', borderRadius: '20px', fontSize: '0.75rem', fontWeight: '600',
@@ -240,18 +285,24 @@ const Contracts = () => {
                                     value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} placeholder="e.g. Gold Service Plan" />
                             </div>
                             <div style={{ marginBottom: '1rem' }}>
-                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Client Name</label>
-                                <input required type="text" style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
-                                    value={formData.clientName} onChange={e => setFormData({ ...formData, clientName: e.target.value })} placeholder="e.g. Client User" />
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Client</label>
+                                <select required style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                                    value={formData.clientId} onChange={e => setFormData({ ...formData, clientId: e.target.value })}>
+                                    <option value="" disabled>Select a client</option>
+                                    {clients.map(client => (
+                                        <option key={client.id} value={client.id}>{client.name}</option>
+                                    ))}
+                                </select>
                             </div>
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Type</label>
                                     <select style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
                                         value={formData.type} onChange={e => setFormData({ ...formData, type: e.target.value })}>
-                                        <option value="Preventive">Preventive</option>
-                                        <option value="Emergency">Emergency</option>
-                                        <option value="Full Service">Full Service</option>
+                                        <option value="ANNUAL_MAINTENANCE">Annual Maintenance</option>
+                                        <option value="MONTHLY_SUPPORT">Monthly Support</option>
+                                        <option value="ON_CALL">On Call</option>
+                                        <option value="WARRANTY">Warranty</option>
                                     </select>
                                 </div>
                                 <div>
