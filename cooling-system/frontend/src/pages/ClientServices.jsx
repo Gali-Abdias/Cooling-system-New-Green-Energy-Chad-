@@ -1,23 +1,109 @@
 import React, { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { useServices } from '../context/ServiceContext';
+import api from '../services/api';
 
 const ClientServices = () => {
     const { user } = useOutletContext();
-    const { services } = useServices(); // Access shared state
+    const { services, addBooking } = useServices();
     const [selectedService, setSelectedService] = useState(null);
+    const [showModal, setShowModal] = useState(false);
+    const [formData, setFormData] = useState({
+        description: '',
+        date: '',
+        address: user?.address || '', // Pre-fill with user address if available
+    });
 
-    const handleBook = (service) => {
+    const handleBook = (service = null) => {
         setSelectedService(service);
-        // In a real app, this would open a modal or navigate to a booking flow
-        alert(`Booking request started for: ${service.name}`);
+        setShowModal(true);
+        // Reset form or pre-fill defaults
+        setFormData({
+            description: '',
+            date: '',
+            address: user?.address || '',
+            serviceId: service ? service.id : '' // enhanced to track selection
+        });
+    };
+
+    const handleCloseModal = () => {
+        setShowModal(false);
+        setSelectedService(null);
+    };
+
+    const handleSubmitRequest = async (e) => {
+        e.preventDefault();
+
+        // If selectedService is null, find it from formData.serviceId
+        let serviceToBook = selectedService;
+        if (!serviceToBook && formData.serviceId) {
+            serviceToBook = services.find(s => s.id === parseInt(formData.serviceId));
+        }
+
+        if (!serviceToBook) {
+            alert("Please select a service.");
+            return;
+        }
+
+        try {
+            const interventionPayload = {
+                title: serviceToBook.name,
+                description: `${formData.description}\n\nService Details: ${serviceToBook.name}`,
+                scheduledStart: formData.date ? new Date(formData.date).toISOString() : null,
+                status: 'PENDING',
+                priority: 'MEDIUM',
+                location: formData.address,
+                client: user.client // Assuming user object now includes client from backend mapping
+            };
+
+            // Call API to create intervention
+            const response = await api.post('/interventions', interventionPayload);
+
+            // Also update local context for immediate UI feedback
+            const newBooking = {
+                id: response.data?.id || Date.now(),
+                serviceName: serviceToBook.name,
+                clientName: user?.fullName || user?.username || 'Client',
+                date: formData.date || 'TBD',
+                status: 'PENDING',
+                price: serviceToBook.price,
+                description: formData.description,
+                address: formData.address,
+                technicianId: null
+            };
+
+            addBooking(newBooking);
+            alert('Service request submitted successfully! Check "My Bookings" for status.');
+            handleCloseModal();
+        } catch (error) {
+            console.error("Failed to submit intervention request", error);
+            alert("Failed to submit the request. Please try again.");
+        }
     };
 
     return (
         <div>
-            <header style={{ marginBottom: '2.5rem' }}>
-                <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginBottom: '0.5rem' }}>Service Catalogue</h1>
-                <p style={{ color: '#64748b' }}>Browse and book professional cooling services.</p>
+            <header style={{ marginBottom: '2.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div>
+                    <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginBottom: '0.5rem' }}>Service Catalogue</h1>
+                    <p style={{ color: '#64748b' }}>Browse and book professional cooling services.</p>
+                </div>
+                <button
+                    onClick={() => handleBook(null)}
+                    className="btn-primary"
+                    style={{
+                        padding: '0.75rem 1.5rem',
+                        backgroundColor: '#2563eb',
+                        color: 'white',
+                        border: 'none',
+                        borderRadius: '8px',
+                        fontWeight: '600',
+                        cursor: 'pointer',
+                        boxShadow: '0 4px 6px -1px rgba(37, 99, 235, 0.2)'
+                    }}
+                >
+                    Request Custom Service
+                </button>
             </header>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
@@ -74,6 +160,77 @@ const ClientServices = () => {
                     </div>
                 ))}
             </div>
+
+            {/* Request Service Modal */}
+            {showModal && (
+                <div style={{
+                    position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+                    backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 100
+                }}>
+                    <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '12px', width: '500px', maxWidth: '90%' }}>
+                        <h3 style={{ marginTop: 0, marginBottom: '1.5rem', color: '#1e293b' }}>
+                            {selectedService ? `Request Service: ${selectedService.name}` : 'Request a Service'}
+                        </h3>
+                        <form onSubmit={handleSubmitRequest}>
+                            {!selectedService && (
+                                <div style={{ marginBottom: '1rem' }}>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Select Service</label>
+                                    <select
+                                        required
+                                        style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                                        value={formData.serviceId}
+                                        onChange={e => setFormData({ ...formData, serviceId: e.target.value })}
+                                    >
+                                        <option value="">-- Choose a Service --</option>
+                                        {services.map(s => (
+                                            <option key={s.id} value={s.id}>{s.name} - {s.price}</option>
+                                        ))}
+                                    </select>
+                                </div>
+                            )}
+
+                            <div style={{ marginBottom: '1rem' }}>
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Preferred Date</label>
+                                <input
+                                    required
+                                    type="date"
+                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                                    value={formData.date}
+                                    onChange={e => setFormData({ ...formData, date: e.target.value })}
+                                />
+                            </div>
+                            <div style={{ marginBottom: '1rem' }}>
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Service Address</label>
+                                <input
+                                    required
+                                    type="text"
+                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                                    value={formData.address}
+                                    onChange={e => setFormData({ ...formData, address: e.target.value })}
+                                    placeholder="Enter your address"
+                                />
+                            </div>
+                            <div style={{ marginBottom: '1.5rem' }}>
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Description / Specific Requirements</label>
+                                <textarea
+                                    required
+                                    rows="4"
+                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', resize: 'vertical' }}
+                                    value={formData.description}
+                                    onChange={e => setFormData({ ...formData, description: e.target.value })}
+                                    placeholder="Please describe the issue or any specific requests..."
+                                />
+                            </div>
+                            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
+                                <button type="button" onClick={handleCloseModal} style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#cbd5e1', cursor: 'pointer' }}>Cancel</button>
+                                <button type="submit" style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#3b82f6', color: 'white', fontWeight: '600', cursor: 'pointer' }}>
+                                    Submit Request
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

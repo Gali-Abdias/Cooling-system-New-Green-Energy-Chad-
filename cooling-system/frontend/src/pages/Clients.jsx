@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
+import { useServices } from '../context/ServiceContext'; // Import context
 
 const Clients = () => {
+    const { bookings } = useServices(); // Access real bookings
     const [clients, setClients] = useState([]);
     const [selectedClient, setSelectedClient] = useState(null);
     const [showModal, setShowModal] = useState(false);
@@ -22,17 +24,19 @@ const Clients = () => {
     };
 
     const handleViewDetails = (client) => {
-        // Generate mock data for the selected client on the fly
-        const mockServices = [
-            { id: 1, name: 'AC Installation', date: '2024-12-10', status: 'COMPLETED' },
-            { id: 2, name: 'Annual Maintenance', date: '2025-01-15', status: 'ACCEPTED' }
-        ];
+        // Filter real bookings for this client
+        // matching by name as we don't have a reliable shared ID in the current mock data structure
+        const clientBookings = bookings.filter(b =>
+            b.clientName === (client.fullName || client.username) ||
+            b.clientName === client.username
+        );
+
         const mockPayments = [
             { id: 'INV-001', date: '2024-12-12', amount: '$450.00', status: 'PAID' },
             { id: 'INV-002', date: '2025-01-16', amount: '$120.00', status: 'UNPAID' }
         ];
 
-        setSelectedClient({ ...client, services: mockServices, payments: mockPayments });
+        setSelectedClient({ ...client, services: clientBookings, payments: mockPayments });
         setShowModal(true);
     };
 
@@ -127,7 +131,7 @@ const Clients = () => {
                     backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 100
                 }} onClick={closeModal}>
                     <div style={{
-                        backgroundColor: 'white', borderRadius: '12px', width: '700px', maxWidth: '95%',
+                        backgroundColor: 'white', borderRadius: '12px', width: '900px', maxWidth: '95%',
                         maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)'
                     }} onClick={e => e.stopPropagation()}>
 
@@ -141,7 +145,7 @@ const Clients = () => {
                             {/* Section 1: Profile Info */}
                             <div style={{ marginBottom: '2rem' }}>
                                 <h4 style={{ fontSize: '1.1rem', color: '#334155', marginBottom: '1rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '0.5rem' }}>Profile Information</h4>
-                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(200px, 1fr) minmax(200px, 1fr)', gap: '1.5rem' }}>
                                     <div>
                                         <label style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.25rem' }}>Email</label>
                                         <div style={{ color: '#1e293b', fontWeight: '500' }}>{selectedClient.email}</div>
@@ -159,33 +163,43 @@ const Clients = () => {
 
                             {/* Section 2: Service History */}
                             <div style={{ marginBottom: '2rem' }}>
-                                <h4 style={{ fontSize: '1.1rem', color: '#334155', marginBottom: '1rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '0.5rem' }}>Service History</h4>
-                                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
-                                    <thead>
-                                        <tr style={{ textAlign: 'left', color: '#64748b', borderBottom: '1px solid #e2e8f0' }}>
-                                            <th style={{ padding: '0.75rem 0' }}>Service Name</th>
-                                            <th style={{ padding: '0.75rem 0' }}>Date</th>
-                                            <th style={{ padding: '0.75rem 0' }}>Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {selectedClient.services.map(service => (
-                                            <tr key={service.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                                                <td style={{ padding: '0.75rem 0', fontWeight: '500', color: '#334155' }}>{service.name}</td>
-                                                <td style={{ padding: '0.75rem 0', color: '#64748b' }}>{service.date}</td>
-                                                <td style={{ padding: '0.75rem 0' }}>
-                                                    <span style={{
-                                                        padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '600',
-                                                        backgroundColor: service.status === 'COMPLETED' ? '#dcfce7' : '#dbeafe',
-                                                        color: service.status === 'COMPLETED' ? '#166534' : '#1e40af'
-                                                    }}>
-                                                        {service.status}
-                                                    </span>
-                                                </td>
+                                <h4 style={{ fontSize: '1.1rem', color: '#334155', marginBottom: '1rem', borderBottom: '2px solid #f1f5f9', paddingBottom: '0.5rem' }}>Service History / Requests</h4>
+                                {selectedClient.services.length > 0 ? (
+                                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
+                                        <thead>
+                                            <tr style={{ textAlign: 'left', color: '#64748b', borderBottom: '1px solid #e2e8f0' }}>
+                                                <th style={{ padding: '0.75rem 0.5rem 0.75rem 0' }}>Service</th>
+                                                <th style={{ padding: '0.75rem 0.5rem' }}>Date</th>
+                                                <th style={{ padding: '0.75rem 0.5rem' }}>Address</th>
+                                                <th style={{ padding: '0.75rem 0.5rem' }}>Description</th>
+                                                <th style={{ padding: '0.75rem 0' }}>Status</th>
                                             </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
+                                        </thead>
+                                        <tbody>
+                                            {selectedClient.services.map(service => (
+                                                <tr key={service.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                                                    <td style={{ padding: '0.75rem 0.5rem 0.75rem 0', fontWeight: '500', color: '#334155' }}>
+                                                        {service.serviceName || service.name}
+                                                    </td>
+                                                    <td style={{ padding: '0.75rem 0.5rem', color: '#64748b', whiteSpace: 'nowrap' }}>{service.date}</td>
+                                                    <td style={{ padding: '0.75rem 0.5rem', color: '#64748b', fontSize: '0.85rem' }}>{service.address || '-'}</td>
+                                                    <td style={{ padding: '0.75rem 0.5rem', color: '#64748b', fontSize: '0.85rem', maxWidth: '200px' }}>{service.description || '-'}</td>
+                                                    <td style={{ padding: '0.75rem 0' }}>
+                                                        <span style={{
+                                                            padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '600',
+                                                            backgroundColor: service.status === 'COMPLETED' ? '#dcfce7' : service.status === 'PENDING' ? '#fef9c3' : '#dbeafe',
+                                                            color: service.status === 'COMPLETED' ? '#166534' : service.status === 'PENDING' ? '#854d0e' : '#1e40af'
+                                                        }}>
+                                                            {service.status}
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                ) : (
+                                    <div style={{ color: '#94a3b8', fontStyle: 'italic', padding: '1rem 0' }}>No service history found.</div>
+                                )}
                             </div>
 
                             {/* Section 3: Payment History */}

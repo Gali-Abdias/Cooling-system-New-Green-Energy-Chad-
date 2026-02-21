@@ -4,9 +4,12 @@ import com.newgreenenergy.cooling_system.model.User;
 import com.newgreenenergy.cooling_system.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
+
+import com.newgreenenergy.cooling_system.model.Client;
+import com.newgreenenergy.cooling_system.model.ClientType;
+import com.newgreenenergy.cooling_system.model.UserRole;
 
 @Service
 public class UserService {
@@ -28,6 +31,20 @@ public class UserService {
 
     public User createUser(User user) {
         // In a real app, hash password here
+
+        // Automatically create a associated Client profile if the user is a client
+        if (UserRole.CLIENT.equals(user.getRole())) {
+            Client newClient = new Client();
+            // Default to the user's name and email
+            newClient.setName(user.getFullName() != null && !user.getFullName().isEmpty() ? user.getFullName()
+                    : user.getUsername());
+            newClient.setEmail(user.getEmail());
+            newClient.setType(ClientType.RESIDENTIAL); // Default to RESIDENTIAL
+            newClient.setUser(user);
+
+            user.setClient(newClient);
+        }
+
         return userRepository.save(user);
     }
 

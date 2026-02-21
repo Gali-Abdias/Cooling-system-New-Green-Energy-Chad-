@@ -21,6 +21,11 @@ public class InterventionController {
         return interventionService.getAllInterventions();
     }
 
+    @GetMapping("/client/{clientId}")
+    public List<Intervention> getInterventionsByClientId(@PathVariable Long clientId) {
+        return interventionService.getInterventionsByClientId(clientId);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Intervention> getInterventionById(@PathVariable Long id) {
         return interventionService.getInterventionById(id)

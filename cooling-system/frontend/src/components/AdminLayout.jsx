@@ -10,9 +10,11 @@ const AdminLayout = () => {
         { path: '/admin/clients', label: 'Clients' },
         { path: '/admin/technicians', label: 'Technicians' },
         { path: '/admin/contracts', label: 'Contracts' },
+        { path: '/admin/finance', label: 'Finance' }, // Added Finance
         { path: '/admin/management', label: 'System Admin' }, // Explicit admin capability
         { path: '/admin/profile', label: 'Profile' },
     ];
+
 
     const [user, setUser] = React.useState(JSON.parse(localStorage.getItem('user')) || { fullName: 'Admin', username: 'Admin' });
 

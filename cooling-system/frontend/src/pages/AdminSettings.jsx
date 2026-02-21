@@ -53,15 +53,20 @@ const AdminSettings = () => {
                             <label style={{ display: 'block', fontWeight: '500' }}>Maintenance Mode</label>
                             <small style={{ color: '#64748b' }}>Prevents non-admin users from logging in.</small>
                         </div>
-                        <label className="switch">
-                            <input
-                                type="checkbox"
-                                name="maintenanceMode"
-                                checked={settings.maintenanceMode}
-                                onChange={handleChange}
-                            />
-                            <span style={{ marginLeft: '0.5rem' }}>{settings.maintenanceMode ? 'On' : 'Off'}</span>
-                        </label>
+                        <div style={{ display: 'flex', alignItems: 'center' }}>
+                            <span style={{ marginRight: '0.75rem', fontSize: '0.9rem', color: settings.maintenanceMode ? 'var(--primary-600)' : 'var(--slate-500)', fontWeight: '600' }}>
+                                {settings.maintenanceMode ? 'Active' : 'Inactive'}
+                            </span>
+                            <label className="switch">
+                                <input
+                                    type="checkbox"
+                                    name="maintenanceMode"
+                                    checked={settings.maintenanceMode}
+                                    onChange={handleChange}
+                                />
+                                <span className="slider"></span>
+                            </label>
+                        </div>
                     </div>
                 </div>
 
@@ -74,13 +79,15 @@ const AdminSettings = () => {
                             <label style={{ display: 'block', fontWeight: '500' }}>Email Notifications</label>
                             <small style={{ color: '#64748b' }}>Send system alerts to admins.</small>
                         </div>
-                        <input
-                            type="checkbox"
-                            name="emailNotifications"
-                            checked={settings.emailNotifications}
-                            onChange={handleChange}
-                            style={{ width: 'auto' }}
-                        />
+                        <label className="switch">
+                            <input
+                                type="checkbox"
+                                name="emailNotifications"
+                                checked={settings.emailNotifications}
+                                onChange={handleChange}
+                            />
+                            <span className="slider"></span>
+                        </label>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
@@ -88,13 +95,15 @@ const AdminSettings = () => {
                             <label style={{ display: 'block', fontWeight: '500' }}>Daily Auto-Backup</label>
                             <small style={{ color: '#64748b' }}>Backup database every night at 00:00.</small>
                         </div>
-                        <input
-                            type="checkbox"
-                            name="autoBackup"
-                            checked={settings.autoBackup}
-                            onChange={handleChange}
-                            style={{ width: 'auto' }}
-                        />
+                        <label className="switch">
+                            <input
+                                type="checkbox"
+                                name="autoBackup"
+                                checked={settings.autoBackup}
+                                onChange={handleChange}
+                            />
+                            <span className="slider"></span>
+                        </label>
                     </div>
 
                     <div>

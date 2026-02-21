@@ -3,7 +3,7 @@ import { useContracts } from '../context/ContractContext';
 import { useLocation } from 'react-router-dom';
 
 const Contracts = () => {
-    const { contracts, addContract, updateContract } = useContracts();
+    const { contracts, addContract, updateContract, deleteContract } = useContracts();
     const [showModal, setShowModal] = useState(false);
     const [isEditMode, setIsEditMode] = useState(false);
     const [currentContractId, setCurrentContractId] = useState(null);
@@ -86,6 +86,12 @@ const Contracts = () => {
         resetForm();
     };
 
+    const handleDelete = (id) => {
+        if (window.confirm('Are you sure you want to delete this contract?')) {
+            deleteContract(id);
+        }
+    };
+
     return (
         <div style={{ padding: '2rem', fontFamily: "'Segoe UI', sans-serif" }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -146,12 +152,20 @@ const Contracts = () => {
                                         View
                                     </button>
                                     {!isManager && (
-                                        <button
-                                            style={{ fontSize: '0.85rem', padding: '0.5rem 1rem', borderRadius: '6px', border: 'none', backgroundColor: '#eff6ff', color: '#2563eb', cursor: 'pointer', fontWeight: '600' }}
-                                            onClick={() => handleOpenEdit(contract)}
-                                        >
-                                            Edit
-                                        </button>
+                                        <>
+                                            <button
+                                                style={{ fontSize: '0.85rem', padding: '0.5rem 1rem', borderRadius: '6px', border: 'none', backgroundColor: '#eff6ff', color: '#2563eb', cursor: 'pointer', fontWeight: '600' }}
+                                                onClick={() => handleOpenEdit(contract)}
+                                            >
+                                                Edit
+                                            </button>
+                                            <button
+                                                style={{ fontSize: '0.85rem', padding: '0.5rem 1rem', borderRadius: '6px', border: 'none', backgroundColor: '#fee2e2', color: '#dc2626', cursor: 'pointer', fontWeight: '600' }}
+                                                onClick={() => handleDelete(contract.id)}
+                                            >
+                                                Delete
+                                            </button>
+                                        </>
                                     )}
                                 </td>
                             </tr>

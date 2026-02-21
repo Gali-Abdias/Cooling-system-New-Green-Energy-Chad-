@@ -33,6 +33,7 @@ import AdminSettings from './pages/AdminSettings';
 
 import AdminLogs from './pages/AdminLogs';
 import AdminProfile from './pages/AdminProfile';
+import Finance from './pages/Finance'; // Import Finance Page
 
 import { BillingProvider } from './context/BillingContext';
 
@@ -62,6 +63,7 @@ function App() {
             <Route path="clients" element={<Clients />} />
             <Route path="technicians" element={<Technicians />} />
             <Route path="contracts" element={<Contracts />} />
+            <Route path="finance" element={<Finance />} /> {/* Add Finance Route */}
             <Route path="management" element={<Admin />} />
             <Route path="settings" element={<AdminSettings />} />
             <Route path="logs" element={<AdminLogs />} />

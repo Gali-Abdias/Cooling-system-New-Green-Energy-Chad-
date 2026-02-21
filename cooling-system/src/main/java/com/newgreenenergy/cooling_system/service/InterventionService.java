@@ -18,6 +18,10 @@ public class InterventionService {
         return interventionRepository.findAll();
     }
 
+    public List<Intervention> getInterventionsByClientId(Long clientId) {
+        return interventionRepository.findByClientId(clientId);
+    }
+
     public Optional<Intervention> getInterventionById(Long id) {
         return interventionRepository.findById(id);
     }

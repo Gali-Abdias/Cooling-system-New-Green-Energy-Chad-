@@ -32,6 +32,11 @@ public class Client {
     @Column(columnDefinition = "TEXT")
     private String notes;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    @com.fasterxml.jackson.annotation.JsonIgnore // Prevent infinite recursion during JSON serialization
+    private User user;
+
     // We will add relationships later as we implement other modules
     // @OneToMany(mappedBy = "client")
     // private List<Intervention> interventions;

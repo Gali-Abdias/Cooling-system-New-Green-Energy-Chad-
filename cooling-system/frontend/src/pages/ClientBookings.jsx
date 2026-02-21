@@ -30,6 +30,7 @@ const ClientBookings = () => {
                             <th style={{ padding: '1.2rem' }}>Date</th>
                             <th style={{ padding: '1.2rem' }}>Status</th>
                             <th style={{ padding: '1.2rem' }}>Price</th>
+                            <th style={{ padding: '1.2rem' }}>Description</th>
                             <th style={{ padding: '1.2rem' }}>Notes</th>
                         </tr>
                     </thead>
@@ -53,7 +54,10 @@ const ClientBookings = () => {
                                     </span>
                                 </td>
                                 <td style={{ padding: '1.2rem', color: '#334155', fontWeight: '500' }}>{booking.price}</td>
-                                <td style={{ padding: '1.2rem', color: '#94a3b8', fontSize: '0.9rem' }}>{booking.notes}</td>
+                                <td style={{ padding: '1.2rem', color: '#64748b', fontSize: '0.9rem', maxWidth: '200px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={booking.description}>
+                                    {booking.description || '-'}
+                                </td>
+                                <td style={{ padding: '1.2rem', color: '#94a3b8', fontSize: '0.9rem' }}>{booking.notes || '-'}</td>
                             </tr>
                         ))}
                     </tbody>

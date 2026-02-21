@@ -28,4 +28,7 @@ public class User {
     private UserRole role; // ADMIN, MANAGER, TECHNICIAN, DISPATCHER, SALES
 
     private Boolean active = true;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private Client client;
 }

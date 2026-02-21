@@ -6,6 +6,9 @@ const ServiceContext = createContext();
 
 export const ServiceProvider = ({ children }) => {
     const [services, setServices] = useState(servicesData);
+    // Add current user state to context if we want to fetch based on it.
+    // However, it's easier to retrieve from localStorage directly in the provider.
+    const loggedInUser = JSON.parse(localStorage.getItem('user') || '{}');
 
     // Moved mock bookings here to be shared
     // Moved mock bookings here to be shared
@@ -20,7 +23,12 @@ export const ServiceProvider = ({ children }) => {
     React.useEffect(() => {
         const fetchInterventions = async () => {
             try {
-                const response = await api.get('/interventions');
+                let url = '/interventions';
+                if (loggedInUser.role === 'CLIENT' && loggedInUser.client?.id) {
+                    url = `/interventions/client/${loggedInUser.client.id}`;
+                }
+
+                const response = await api.get(url);
                 if (response.data && Array.isArray(response.data)) {
                     // Map API data to our booking format
                     const mappedBookings = response.data.map(item => ({
