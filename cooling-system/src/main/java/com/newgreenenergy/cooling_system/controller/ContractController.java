@@ -21,6 +21,11 @@ public class ContractController {
         return contractService.getAllContracts();
     }
 
+    @GetMapping("/client/{clientId}")
+    public List<Contract> getContractsByClientId(@PathVariable Long clientId) {
+        return contractService.getContractsByClientId(clientId);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Contract> getContractById(@PathVariable Long id) {
         return contractService.getContractById(id)

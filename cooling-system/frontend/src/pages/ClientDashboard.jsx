@@ -1,5 +1,7 @@
 import React from 'react';
 import { useOutletContext, useNavigate } from 'react-router-dom';
+import { useServices } from '../context/ServiceContext';
+import { useBilling } from '../context/BillingContext';
 
 // Icons (Using SVGs)
 const BellIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>;
@@ -9,6 +11,32 @@ const ClientDashboard = () => {
     // User context is passed from ClientLayout
     const { user } = useOutletContext();
     const navigate = useNavigate();
+
+    // Dynamic Data
+    const { bookings } = useServices();
+    const { invoices } = useBilling();
+
+    // Calculations
+    const activeServices = bookings ? bookings.filter(b => b.status !== 'COMPLETED' && b.status !== 'CANCELLED').length : 0;
+
+    // Create a simple notification feed from the newest 3 actionable/updated items
+    const generateNotifications = () => {
+        const notifs = [];
+        if (invoices && invoices.length > 0) {
+            const unpaid = invoices.filter(i => i.status !== 'PAID');
+            if (unpaid.length > 0) notifs.push(`• You have ${unpaid.length} unpaid invoice(s)`);
+        }
+        if (bookings && bookings.length > 0) {
+            const recent = bookings[bookings.length - 1];
+            notifs.push(`• Request "${recent.serviceName}" is ${recent.status}`);
+        }
+        if (notifs.length === 0) {
+            notifs.push("• No new notifications");
+        }
+        return notifs.slice(0, 3);
+    };
+
+    const notifications = generateNotifications();
 
     return (
         <div>
@@ -55,7 +83,7 @@ const ClientDashboard = () => {
                         <div style={{ padding: '0.5rem', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: '8px' }}><CheckIcon /></div>
                         <span style={{ fontSize: '1.1rem', fontWeight: '500' }}>My Services</span>
                     </div>
-                    <h2 style={{ fontSize: '3rem', fontWeight: '800', margin: 0, letterSpacing: '-0.02em' }}>3 Active</h2>
+                    <h2 style={{ fontSize: '3rem', fontWeight: '800', margin: 0, letterSpacing: '-0.02em' }}>{activeServices} Active</h2>
                     <span style={{ fontSize: '0.9rem', opacity: 0.9 }}>View service status</span>
                 </div>
 
@@ -72,11 +100,11 @@ const ClientDashboard = () => {
                         <div style={{ padding: '0.5rem', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: '8px' }}><BellIcon /></div>
                         <span style={{ fontSize: '1.1rem', fontWeight: '500' }}>Notifications</span>
                     </div>
-                    <h2 style={{ fontSize: '2.5rem', fontWeight: '800', margin: 0 }}>3 New</h2>
-                    <div style={{ marginTop: '0.5rem', fontSize: '0.9rem', opacity: 0.9, backgroundColor: 'rgba(0,0,0,0.1)', padding: '0.5rem', borderRadius: '6px' }}>
-                        • Annual Maintenance request accepted<br />
-                        • Tech arriving for Unit B-2<br />
-                        • Invoice INV-2024-001 paid
+                    <h2 style={{ fontSize: '2.5rem', fontWeight: '800', margin: 0 }}>{notifications[0] === "• No new notifications" ? 0 : notifications.length} New</h2>
+                    <div style={{ marginTop: '0.5rem', fontSize: '0.9rem', opacity: 0.9, backgroundColor: 'rgba(0,0,0,0.1)', padding: '0.5rem', borderRadius: '6px', minHeight: '60px' }}>
+                        {notifications.map((notif, idx) => (
+                            <div key={idx} style={{ marginBottom: '4px' }}>{notif}</div>
+                        ))}
                     </div>
                 </div>
             </div>

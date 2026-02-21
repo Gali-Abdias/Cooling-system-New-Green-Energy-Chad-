@@ -42,15 +42,15 @@ const LoginPage = () => {
             // Delay redirection to show success message
             setTimeout(() => {
                 if (user.role === 'CLIENT') {
-                    navigate('/client', { state: { user } });
+                    window.location.href = '/client';
                 } else if (user.role === 'TECHNICIAN') {
-                    navigate('/technician');
+                    window.location.href = '/technician';
                 } else if (user.role === 'MANAGER') {
-                    navigate('/manager');
+                    window.location.href = '/manager';
                 } else {
-                    navigate('/admin'); // Default/Admin
+                    window.location.href = '/admin'; // Default/Admin
                 }
-            }, 1500);
+            }, 1000);
 
         } catch (err) {
             console.error('Login failed:', err);

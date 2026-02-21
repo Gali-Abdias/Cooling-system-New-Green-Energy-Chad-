@@ -1,19 +1,46 @@
-import React, { createContext, useState, useContext } from 'react';
+import React, { createContext, useState, useContext, useEffect } from 'react';
+import api from '../services/api';
 
 const BillingContext = createContext();
 
 export const useBilling = () => useContext(BillingContext);
 
 export const BillingProvider = ({ children }) => {
-    // Shared mock data
-    const [invoices, setInvoices] = useState([
-        { id: 'INV-2024-001', serviceName: 'AC Installation', date: '2024-12-12', dueDate: '2025-01-12', amount: 450.00, status: 'PAID', client: { name: 'Client User' } },
-        { id: 'INV-2025-001', serviceName: 'Annual Maintenance', date: '2025-01-16', dueDate: '2025-02-16', amount: 120.00, status: 'UNPAID', client: { name: 'Client User' } },
-        { id: 'INV-2025-002', serviceName: 'Filter Replacement', date: '2025-01-22', dueDate: '2025-02-22', amount: 50.00, status: 'UNPAID', client: { name: 'Client User' } },
-        { id: 'INV-2025-003', serviceName: 'Emergency Repair', date: '2025-01-25', dueDate: '2025-02-25', amount: 300.00, status: 'ISSUED', client: { name: 'Galia' } },
-    ]);
+    // Shared mock data as fallback, but initialized as empty
+    const [invoices, setInvoices] = useState([]);
+    const loggedInUser = JSON.parse(localStorage.getItem('user') || '{}');
 
-    const payInvoice = (id) => {
+    // Fetch invoices from API
+    useEffect(() => {
+        const fetchInvoices = async () => {
+            try {
+                let url = '/billing/invoices';
+                if (loggedInUser.role === 'CLIENT' && loggedInUser.client?.id) {
+                    url = `/billing/invoices/client/${loggedInUser.client.id}`;
+                }
+                const response = await api.get(url);
+                if (response.data && Array.isArray(response.data)) {
+                    // Map API data if needed, or just set it
+                    const mappedInvoices = response.data.map(item => ({
+                        id: item.id,
+                        serviceName: item.service?.name || "Service",
+                        date: item.issuedDate ? new Date(item.issuedDate).toLocaleDateString() : 'TBD',
+                        dueDate: item.dueDate ? new Date(item.dueDate).toLocaleDateString() : 'TBD',
+                        amount: item.totalAmount || 0,
+                        status: item.status,
+                        client: { name: item.client?.name || 'Unknown' }
+                    }));
+                    setInvoices(mappedInvoices.length > 0 ? mappedInvoices : []);
+                }
+            } catch (error) {
+                console.error("Error fetching invoices natively, fallback to mock data:", error);
+                setInvoices([]);
+            }
+        };
+        fetchInvoices();
+    }, []);
+
+    const payInvoice = async (id) => {
         setInvoices(invoices.map(inv => inv.id === id ? { ...inv, status: 'PAID' } : inv));
     };
 

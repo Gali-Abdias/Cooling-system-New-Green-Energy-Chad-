@@ -32,6 +32,11 @@ public class BillingController {
         return billingService.getAllInvoices();
     }
 
+    @GetMapping("/invoices/client/{clientId}")
+    public List<Invoice> getInvoicesByClientId(@PathVariable Long clientId) {
+        return billingService.getInvoicesByClientId(clientId);
+    }
+
     @GetMapping("/invoices/{id}")
     public ResponseEntity<Invoice> getInvoiceById(@PathVariable Long id) {
         return billingService.getInvoiceById(id)

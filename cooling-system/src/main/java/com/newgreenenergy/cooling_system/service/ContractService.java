@@ -18,6 +18,10 @@ public class ContractService {
         return contractRepository.findAll();
     }
 
+    public List<Contract> getContractsByClientId(Long clientId) {
+        return contractRepository.findByClientId(clientId);
+    }
+
     public Optional<Contract> getContractById(Long id) {
         return contractRepository.findById(id);
     }

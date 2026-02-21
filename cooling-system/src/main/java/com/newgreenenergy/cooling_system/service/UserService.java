@@ -10,12 +10,16 @@ import java.util.Optional;
 import com.newgreenenergy.cooling_system.model.Client;
 import com.newgreenenergy.cooling_system.model.ClientType;
 import com.newgreenenergy.cooling_system.model.UserRole;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Service
 public class UserService {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     public List<User> getAllUsers() {
         return userRepository.findAll();
@@ -30,7 +34,8 @@ public class UserService {
     }
 
     public User createUser(User user) {
-        // In a real app, hash password here
+        // Hash password before saving
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
 
         // Automatically create a associated Client profile if the user is a client
         if (UserRole.CLIENT.equals(user.getRole())) {
@@ -53,7 +58,7 @@ public class UserService {
                 .map(user -> {
                     user.setUsername(details.getUsername());
                     if (details.getPassword() != null && !details.getPassword().isEmpty()) {
-                        user.setPassword(details.getPassword()); // Hash this
+                        user.setPassword(passwordEncoder.encode(details.getPassword()));
                     }
                     user.setFullName(details.getFullName());
                     user.setEmail(details.getEmail());
@@ -74,17 +79,17 @@ public class UserService {
 
         if (userOpt.isPresent()) {
             System.out.println("DEBUG: User found: " + userOpt.get().getUsername());
-            if (userOpt.get().getPassword().equals(password)) {
+            if (passwordEncoder.matches(password, userOpt.get().getPassword())) {
                 System.out.println("DEBUG: Password match!");
             } else {
                 System.out.println(
-                        "DEBUG: Password MISMATCH. Input: " + password + ", Stored: " + userOpt.get().getPassword());
+                        "DEBUG: Password MISMATCH for user: " + userOpt.get().getUsername());
             }
         } else {
             System.out.println("DEBUG: User NOT found");
         }
 
-        // Simple password check (should use hashing in production)
-        return userOpt.filter(user -> user.getPassword().equals(password));
+        // Use password encoder to match raw password to hashed password
+        return userOpt.filter(user -> passwordEncoder.matches(password, user.getPassword()));
     }
 }
