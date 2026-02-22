@@ -61,7 +61,7 @@ const ClientLayout = () => {
                         width: '48px',
                         height: '48px',
                         borderRadius: '50%',
-                        background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
+                        background: 'linear-gradient(135deg, #10b981, #8b5cf6)',
                         display: 'flex',
                         justifyContent: 'center',
                         alignItems: 'center',

@@ -103,7 +103,7 @@ const ClientProfile = () => {
                             width: '120px',
                             height: '120px',
                             borderRadius: '50%',
-                            background: previewUrl ? `url(${previewUrl})` : 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
+                            background: previewUrl ? `url(${previewUrl})` : 'linear-gradient(135deg, #10b981, #8b5cf6)',
                             backgroundSize: 'cover',
                             backgroundPosition: 'center',
                             margin: '0 auto 1.5rem',
@@ -193,7 +193,7 @@ const ClientProfile = () => {
                                     type="submit"
                                     className="btn-shine"
                                     style={{
-                                        padding: '0.75rem 2rem', backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '8px', fontWeight: '600', cursor: 'pointer'
+                                        padding: '0.75rem 2rem', backgroundColor: '#059669', color: 'white', border: 'none', borderRadius: '8px', fontWeight: '600', cursor: 'pointer'
                                     }}
                                 >
                                     Save Changes
@@ -317,7 +317,7 @@ const ClientProfile = () => {
                                     className="btn-shine"
                                     style={{
                                         padding: '0.75rem 2rem',
-                                        backgroundColor: '#2563eb',
+                                        backgroundColor: '#059669',
                                         color: 'white',
                                         border: 'none',
                                         borderRadius: '8px',

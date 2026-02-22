@@ -67,7 +67,7 @@ const TechnicianNotifications = () => {
 
                 {/* Performance Card */}
                 <div style={{
-                    background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', // Blue gradient
+                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', // Blue gradient
                     borderRadius: '16px',
                     padding: '2rem',
                     color: 'white',

@@ -95,7 +95,7 @@ const Finance = () => {
                                 <p style={{ margin: '0.5rem 0 0 0', color: '#666', fontFamily: 'sans-serif' }}>#{selectedInvoice.id}</p>
                             </div>
                             <div style={{ textAlign: 'right' }}>
-                                <h3 style={{ margin: 0, color: '#3b82f6', fontFamily: 'sans-serif' }}>New Green Energy Chad</h3>
+                                <h3 style={{ margin: 0, color: '#10b981', fontFamily: 'sans-serif' }}>New Green Energy Chad</h3>
                                 <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.9rem', color: '#666', fontFamily: 'sans-serif' }}>123 Green Ave, Chad</p>
                             </div>
                         </div>
@@ -139,7 +139,7 @@ const Finance = () => {
                             <tfoot>
                                 <tr>
                                     <td style={{ textAlign: 'right', padding: '1rem 0.75rem', fontWeight: 'bold' }}>Total Due:</td>
-                                    <td style={{ textAlign: 'right', padding: '1rem 0.75rem', fontWeight: 'bold', fontSize: '1.2rem', color: '#3b82f6' }}>
+                                    <td style={{ textAlign: 'right', padding: '1rem 0.75rem', fontWeight: 'bold', fontSize: '1.2rem', color: '#10b981' }}>
                                         ${selectedInvoice.amount.toFixed(2)}
                                     </td>
                                 </tr>
@@ -163,7 +163,7 @@ const Finance = () => {
                                 </button>
                                 <button
                                     onClick={() => window.print()}
-                                    style={{ padding: '0.5rem 1.5rem', border: 'none', backgroundColor: '#3b82f6', color: 'white', borderRadius: '6px', cursor: 'pointer', fontWeight: '600' }}
+                                    style={{ padding: '0.5rem 1.5rem', border: 'none', backgroundColor: '#10b981', color: 'white', borderRadius: '6px', cursor: 'pointer', fontWeight: '600' }}
                                 >
                                     Print / Download PDF
                                 </button>

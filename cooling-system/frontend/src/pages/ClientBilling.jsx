@@ -63,7 +63,7 @@ const ClientBilling = () => {
                                             className="btn-shine"
                                             style={{
                                                 padding: '0.5rem 1rem',
-                                                backgroundColor: '#3b82f6',
+                                                backgroundColor: '#10b981',
                                                 color: 'white',
                                                 border: 'none',
                                                 borderRadius: '6px',

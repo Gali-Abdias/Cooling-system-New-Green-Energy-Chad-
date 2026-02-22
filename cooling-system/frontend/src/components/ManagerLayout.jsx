@@ -46,7 +46,7 @@ const ManagerLayout = () => {
                             borderRadius: '50%',
                             overflow: 'hidden',
                             boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-                            border: '2px solid #3b82f6'
+                            border: '2px solid #10b981'
                         }}>
                             <img src={user.avatar} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         </div>
@@ -55,7 +55,7 @@ const ManagerLayout = () => {
                             width: '42px',
                             height: '42px',
                             borderRadius: '50%',
-                            background: 'linear-gradient(135deg, #60a5fa, #3b82f6)',
+                            background: 'linear-gradient(135deg, #60a5fa, #10b981)',
                             display: 'flex',
                             justifyContent: 'center',
                             alignItems: 'center',

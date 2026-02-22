@@ -50,7 +50,7 @@ const ClientDashboard = () => {
                     className="btn-shine"
                     style={{
                         padding: '0.75rem 1.5rem',
-                        backgroundColor: '#2563eb',
+                        backgroundColor: '#059669',
                         color: 'white',
                         border: 'none',
                         borderRadius: '8px',
@@ -89,7 +89,7 @@ const ClientDashboard = () => {
 
                 {/* Blue Card - Notifications */}
                 <div style={{
-                    background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                     borderRadius: '16px',
                     padding: '2rem',
                     color: 'white',
@@ -159,7 +159,7 @@ const Bar = ({ label, val1, val2, highlight }) => (
             <div style={{
                 width: '24px',
                 height: `${val1}%`,
-                background: highlight ? 'linear-gradient(to top, #3b82f6, #60a5fa)' : '#cbd5e1',
+                background: highlight ? 'linear-gradient(to top, #10b981, #60a5fa)' : '#cbd5e1',
                 borderRadius: '4px 4px 0 0',
                 transition: 'height 0.5s ease-out',
                 position: 'relative'

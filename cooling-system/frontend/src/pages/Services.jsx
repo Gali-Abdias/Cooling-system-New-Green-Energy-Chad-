@@ -69,7 +69,7 @@ const Services = () => {
                         <p style={{ color: '#64748b', marginBottom: '1rem', flex: 1 }}>{service.description}</p>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid #f1f5f9' }}>
                             <span style={{ fontWeight: '600', color: '#0f172a' }}>{service.price}</span>
-                            <button onClick={() => handleEdit(service)} style={{ color: '#2563eb', fontWeight: '500', background: 'none', border: 'none', cursor: 'pointer' }}>Edit</button>
+                            <button onClick={() => handleEdit(service)} style={{ color: '#059669', fontWeight: '500', background: 'none', border: 'none', cursor: 'pointer' }}>Edit</button>
                         </div>
                     </div>
                 ))}

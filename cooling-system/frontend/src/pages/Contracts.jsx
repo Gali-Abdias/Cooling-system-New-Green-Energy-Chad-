@@ -138,7 +138,7 @@ const Contracts = () => {
                     <button
                         onClick={handleOpenCreate}
                         className="btn btn-primary"
-                        style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', cursor: 'pointer', backgroundColor: '#3b82f6', color: 'white', border: 'none', fontWeight: '600' }}
+                        style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', cursor: 'pointer', backgroundColor: '#10b981', color: 'white', border: 'none', fontWeight: '600' }}
                     >
                         + New Contract
                     </button>
@@ -194,7 +194,7 @@ const Contracts = () => {
                                     {!isManager && (
                                         <>
                                             <button
-                                                style={{ fontSize: '0.85rem', padding: '0.5rem 1rem', borderRadius: '6px', border: 'none', backgroundColor: '#eff6ff', color: '#2563eb', cursor: 'pointer', fontWeight: '600' }}
+                                                style={{ fontSize: '0.85rem', padding: '0.5rem 1rem', borderRadius: '6px', border: 'none', backgroundColor: '#eff6ff', color: '#059669', cursor: 'pointer', fontWeight: '600' }}
                                                 onClick={() => handleOpenEdit(contract)}
                                             >
                                                 Edit
@@ -324,7 +324,7 @@ const Contracts = () => {
                             </div>
                             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
                                 <button type="button" onClick={() => setShowModal(false)} style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#cbd5e1', cursor: 'pointer' }}>Cancel</button>
-                                <button type="submit" style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#3b82f6', color: 'white', fontWeight: '600', cursor: 'pointer' }}>
+                                <button type="submit" style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#10b981', color: 'white', fontWeight: '600', cursor: 'pointer' }}>
                                     {isEditMode ? 'Save Changes' : 'Create Contract'}
                                 </button>
                             </div>

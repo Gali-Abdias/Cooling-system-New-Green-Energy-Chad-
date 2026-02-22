@@ -76,7 +76,7 @@ const TechnicianJob = () => {
                                     onClick={() => handleViewDetails(currentJob)}
                                     style={{
                                         borderRadius: '8px', padding: '1rem',
-                                        backgroundColor: '#3b82f6', color: 'white',
+                                        backgroundColor: '#10b981', color: 'white',
                                         border: 'none', fontWeight: '600', cursor: 'pointer',
                                         fontSize: '1rem', boxShadow: '0 4px 6px -1px rgba(59, 130, 246, 0.4)'
                                     }}>
@@ -228,7 +228,7 @@ const JobCard = ({ job, onClick }) => (
         onMouseOver={e => e.currentTarget.style.backgroundColor = '#f8fafc'}
         onMouseOut={e => e.currentTarget.style.backgroundColor = 'white'}
     >
-        <div style={{ fontWeight: 'bold', minWidth: '80px', fontSize: '0.9rem', color: '#3b82f6' }}>{job.date}</div>
+        <div style={{ fontWeight: 'bold', minWidth: '80px', fontSize: '0.9rem', color: '#10b981' }}>{job.date}</div>
         <div style={{ height: '30px', width: '2px', backgroundColor: '#f1f5f9' }}></div>
         <div>
             <div style={{ fontWeight: '600', color: '#1e293b' }}>{job.serviceName}</div>

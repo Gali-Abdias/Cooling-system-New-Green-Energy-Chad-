@@ -119,7 +119,7 @@ const ManagerProfile = () => {
                             htmlFor="avatar-upload"
                             style={{
                                 position: 'absolute', bottom: '5px', right: '5px',
-                                backgroundColor: '#3b82f6', color: 'white', borderRadius: '50%', // Blue for Manager
+                                backgroundColor: '#10b981', color: 'white', borderRadius: '50%', // Blue for Manager
                                 width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center',
                                 cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
                             }}

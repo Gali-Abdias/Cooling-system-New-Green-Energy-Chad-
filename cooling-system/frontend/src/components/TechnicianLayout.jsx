@@ -203,7 +203,7 @@ const TechnicianLayout = () => {
                                 to={item.path}
                                 style={{
                                     textDecoration: 'none',
-                                    color: isActive ? '#3b82f6' : '#64748b',
+                                    color: isActive ? '#10b981' : '#64748b',
                                     display: 'flex',
                                     flexDirection: 'column',
                                     alignItems: 'center',

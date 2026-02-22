@@ -67,13 +67,40 @@ const Admin = () => {
             return;
         }
         try {
-            await api.put(`/users/${editingUser.id}`, editingUser);
+            // Strip out the hashed password so the backend doesn't double-hash it!
+            const updatePayload = { ...editingUser };
+            delete updatePayload.password;
+
+            await api.put(`/users/${editingUser.id}`, updatePayload);
             alert('User updated successfully');
             setEditingUser(null);
             fetchUsers();
         } catch (error) {
             console.error('Error updating user:', error);
             alert('Failed to update user');
+        }
+    };
+
+    const handleDeleteUser = async () => {
+        if (editingUser.role === 'CLIENT') {
+            alert('Cannot delete client accounts.');
+            return;
+        }
+        if (editingUser.role === 'ADMIN') {
+            alert('Safeguard: You cannot delete an Administrator account.');
+            return;
+        }
+
+        if (window.confirm(`Are you sure you want to delete ${editingUser.fullName || editingUser.username}? This action cannot be undone.`)) {
+            try {
+                await api.delete(`/users/${editingUser.id}`);
+                alert('User deleted successfully');
+                setEditingUser(null);
+                fetchUsers();
+            } catch (error) {
+                console.error('Error deleting user:', error);
+                alert('Failed to delete user');
+            }
         }
     };
 
@@ -219,7 +246,7 @@ const Admin = () => {
 
                                 <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
                                     <button type="button" onClick={() => setShowModal(false)} style={{ ...btnStyle, backgroundColor: '#cbd5e1', color: '#334155' }}>Cancel</button>
-                                    <button type="submit" style={{ ...btnStyle, backgroundColor: '#3b82f6', color: 'white' }}>Create User</button>
+                                    <button type="submit" style={{ ...btnStyle, backgroundColor: '#10b981', color: 'white' }}>Create User</button>
                                 </div>
                             </form>
                         ) : (
@@ -236,7 +263,7 @@ const Admin = () => {
 
                                 <button
                                     onClick={() => { setShowModal(false); setGeneratedCreds(null); }}
-                                    style={{ ...btnStyle, backgroundColor: '#3b82f6', color: 'white', width: '100%' }}
+                                    style={{ ...btnStyle, backgroundColor: '#10b981', color: 'white', width: '100%' }}
                                 >
                                     Done
                                 </button>
@@ -273,27 +300,50 @@ const Admin = () => {
                                 />
                             </div>
 
-                            <div style={{ marginBottom: '1.5rem', padding: '1rem', border: '1px solid #e2e8f0', borderRadius: '8px', backgroundColor: '#f8fafc' }}>
-                                <label style={{ display: 'flex', alignItems: 'center', cursor: editingUser.role === 'ADMIN' ? 'not-allowed' : 'pointer', gap: '0.5rem', opacity: editingUser.role === 'ADMIN' ? 0.6 : 1 }}>
-                                    <input
-                                        type="checkbox"
-                                        checked={!editingUser.active}
-                                        onChange={e => setEditingUser({ ...editingUser, active: !e.target.checked })}
-                                        style={{ width: '1.2rem', height: '1.2rem' }}
-                                        disabled={editingUser.role === 'ADMIN'}
-                                    />
-                                    <span style={{ fontWeight: '600', color: '#ef4444' }}>Block Account</span>
-                                </label>
-                                <p style={{ margin: '0.5rem 0 0', fontSize: '0.85rem', color: '#64748b' }}>
+                            <div style={{
+                                marginBottom: '1.5rem',
+                                padding: '1.25rem',
+                                border: !editingUser.active ? '2px solid #ef4444' : '1px solid #e2e8f0',
+                                borderRadius: '8px',
+                                backgroundColor: !editingUser.active ? '#fef2f2' : '#f8fafc',
+                                transition: 'all 0.2s ease-in-out'
+                            }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', opacity: editingUser.role === 'ADMIN' ? 0.6 : 1 }}>
+                                    <label className="switch" style={{ margin: 0, cursor: editingUser.role === 'ADMIN' ? 'not-allowed' : 'pointer' }}>
+                                        <input
+                                            type="checkbox"
+                                            checked={!editingUser.active}
+                                            onChange={e => setEditingUser({ ...editingUser, active: !e.target.checked })}
+                                            disabled={editingUser.role === 'ADMIN'}
+                                        />
+                                        <span className="slider" style={!editingUser.active ? { backgroundColor: '#ef4444' } : {}}></span>
+                                    </label>
+                                    <span style={{ fontWeight: '600', fontSize: '1.05rem', color: !editingUser.active ? '#ef4444' : '#334155' }}>
+                                        Block Account
+                                    </span>
+                                </div>
+                                <p style={{ margin: '0.75rem 0 0', fontSize: '0.9rem', color: !editingUser.active ? '#b91c1c' : '#64748b', transition: 'color 0.2s ease-in-out', marginLeft: '4.1rem' }}>
                                     {editingUser.role === 'ADMIN'
                                         ? "Administrators cannot be blocked."
-                                        : "Blocked users will not be able to log in to the system."}
+                                        : !editingUser.active
+                                            ? "⚠ This account is currently blocked and cannot log in."
+                                            : "Blocked users will not be able to log in to the system."}
                                 </p>
                             </div>
 
-                            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
-                                <button type="button" onClick={() => setEditingUser(null)} style={{ ...btnStyle, backgroundColor: '#cbd5e1', color: '#334155' }}>Cancel</button>
-                                <button type="submit" style={{ ...btnStyle, backgroundColor: '#3b82f6', color: 'white' }}>Save Changes</button>
+                            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <button
+                                    type="button"
+                                    onClick={handleDeleteUser}
+                                    style={{ ...btnStyle, backgroundColor: '#fee2e2', color: '#dc2626', border: '1px solid #f87171', opacity: editingUser.role === 'ADMIN' ? 0.5 : 1, cursor: editingUser.role === 'ADMIN' ? 'not-allowed' : 'pointer' }}
+                                    disabled={editingUser.role === 'ADMIN'}
+                                >
+                                    Delete Account
+                                </button>
+                                <div style={{ display: 'flex', gap: '1rem' }}>
+                                    <button type="button" onClick={() => setEditingUser(null)} style={{ ...btnStyle, backgroundColor: '#cbd5e1', color: '#334155' }}>Cancel</button>
+                                    <button type="submit" style={{ ...btnStyle, backgroundColor: '#10b981', color: 'white' }}>Save Changes</button>
+                                </div>
                             </div>
                         </form>
                     </div>
@@ -317,8 +367,8 @@ const TabButton = ({ label, active, onClick }) => (
         style={{
             padding: '1rem 1.5rem',
             cursor: 'pointer',
-            borderBottom: active ? '2px solid #3b82f6' : '2px solid transparent',
-            color: active ? '#3b82f6' : '#64748b',
+            borderBottom: active ? '2px solid #10b981' : '2px solid transparent',
+            color: active ? '#10b981' : '#64748b',
             fontWeight: active ? '600' : '400'
         }}
     >

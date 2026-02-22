@@ -101,7 +101,7 @@ const ManagerDashboard = () => {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                         {recentAlerts.length > 0 ? recentAlerts.map(alert => (
                             <div key={alert.id} style={alertItem(alert.status)}>
-                                <span style={{ fontWeight: 'bold', color: alert.status === 'PENDING' ? '#f59e0b' : '#2563eb' }}>
+                                <span style={{ fontWeight: 'bold', color: alert.status === 'PENDING' ? '#f59e0b' : '#059669' }}>
                                     {alert.status}
                                 </span>
                                 <p style={{ margin: 0, fontSize: '0.9rem' }}>{alert.serviceName || alert.description || `Service #${alert.id}`} - {alert.clientName || 'Unknown Client'}</p>
@@ -143,7 +143,7 @@ const badgeWarning = {
 const alertItem = (status) => ({
     padding: '0.8rem',
     backgroundColor: status === 'PENDING' ? '#fef3c7' : '#eff6ff',
-    borderLeft: `4px solid ${status === 'PENDING' ? '#f59e0b' : '#3b82f6'}`,
+    borderLeft: `4px solid ${status === 'PENDING' ? '#f59e0b' : '#10b981'}`,
     borderRadius: '4px'
 });
 

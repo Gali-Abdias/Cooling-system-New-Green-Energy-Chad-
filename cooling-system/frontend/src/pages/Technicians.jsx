@@ -135,7 +135,7 @@ const Technicians = () => {
                                     onClick={() => handleAssignClick(tech)}
                                     style={{
                                         flex: 1, padding: '0.5rem', borderRadius: '6px', border: 'none',
-                                        backgroundColor: '#3b82f6', color: 'white', cursor: 'pointer', fontWeight: '600'
+                                        backgroundColor: '#10b981', color: 'white', cursor: 'pointer', fontWeight: '600'
                                     }}
                                 >
                                     Assign Job
@@ -170,14 +170,14 @@ const Technicians = () => {
                                             cursor: 'pointer', transition: 'border-color 0.2s', display: 'flex', justifyContent: 'space-between', alignItems: 'center'
                                         }}
                                             onClick={() => handleAssignJob(booking)}
-                                            onMouseOver={e => e.currentTarget.style.borderColor = '#3b82f6'}
+                                            onMouseOver={e => e.currentTarget.style.borderColor = '#10b981'}
                                             onMouseOut={e => e.currentTarget.style.borderColor = '#e2e8f0'}
                                         >
                                             <div>
                                                 <div style={{ fontWeight: '600', color: '#334155' }}>{booking.serviceName}</div>
                                                 <div style={{ fontSize: '0.85rem', color: '#64748b' }}>{booking.date}</div>
                                             </div>
-                                            <div style={{ fontWeight: 'bold', color: '#3b82f6' }}>Assign →</div>
+                                            <div style={{ fontWeight: 'bold', color: '#10b981' }}>Assign →</div>
                                         </div>
                                     ))}
                                 </div>
@@ -199,7 +199,7 @@ const Technicians = () => {
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '2rem' }}>
                             <div style={{ padding: '1rem', backgroundColor: '#f8fafc', borderRadius: '8px', textAlign: 'center' }}>
                                 <div style={{ fontSize: '0.9rem', color: '#64748b' }}>Weekly Jobs</div>
-                                <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#3b82f6' }}>{selectedTech.stats.weekly}</div>
+                                <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#10b981' }}>{selectedTech.stats.weekly}</div>
                             </div>
                             <div style={{ padding: '1rem', backgroundColor: '#f8fafc', borderRadius: '8px', textAlign: 'center' }}>
                                 <div style={{ fontSize: '0.9rem', color: '#64748b' }}>Monthly Jobs</div>

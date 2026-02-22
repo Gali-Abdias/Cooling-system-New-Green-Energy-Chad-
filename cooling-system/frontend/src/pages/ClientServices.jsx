@@ -93,7 +93,7 @@ const ClientServices = () => {
                     className="btn-primary"
                     style={{
                         padding: '0.75rem 1.5rem',
-                        backgroundColor: '#2563eb',
+                        backgroundColor: '#059669',
                         color: 'white',
                         border: 'none',
                         borderRadius: '8px',
@@ -122,7 +122,7 @@ const ClientServices = () => {
                         <div style={{ marginBottom: '1rem' }}>
                             <span style={{
                                 backgroundColor: '#dbeafe',
-                                color: '#2563eb',
+                                color: '#059669',
                                 padding: '0.25rem 0.75rem',
                                 borderRadius: '999px',
                                 fontSize: '0.75rem',
@@ -145,7 +145,7 @@ const ClientServices = () => {
                                 className="btn-shine"
                                 style={{
                                     padding: '0.5rem 1rem',
-                                    backgroundColor: '#2563eb',
+                                    backgroundColor: '#059669',
                                     color: 'white',
                                     border: 'none',
                                     borderRadius: '8px',
@@ -223,7 +223,7 @@ const ClientServices = () => {
                             </div>
                             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
                                 <button type="button" onClick={handleCloseModal} style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#cbd5e1', cursor: 'pointer' }}>Cancel</button>
-                                <button type="submit" style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#3b82f6', color: 'white', fontWeight: '600', cursor: 'pointer' }}>
+                                <button type="submit" style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#10b981', color: 'white', fontWeight: '600', cursor: 'pointer' }}>
                                     Submit Request
                                 </button>
                             </div>

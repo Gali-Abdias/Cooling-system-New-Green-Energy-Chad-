@@ -29,7 +29,7 @@ const LoginPage = () => {
 
             // Check if account is active
             if (user.active === false) {
-                setError('Account blocked contact the CEO');
+                setError('Your account is blocked. Please contact the administrator.');
                 return;
             }
 
