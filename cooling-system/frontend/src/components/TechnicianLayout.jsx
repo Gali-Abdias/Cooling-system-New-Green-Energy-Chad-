@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-
-// Icons (Using simple emojis for now, can upgrade to SVGs like ClientDashboard later)
-const DashboardIcon = () => <span style={{ fontSize: '1.2rem' }}>🔔</span>;
-const JobIcon = () => <span style={{ fontSize: '1.2rem' }}>🔧</span>;
-const LogoutIcon = () => <span style={{ fontSize: '1.2rem' }}>🚪</span>;
+import { LayoutDashboard, Wrench, User, LogOut } from 'lucide-react';
 
 const TechnicianLayout = () => {
     const location = useLocation();
@@ -16,12 +12,10 @@ const TechnicianLayout = () => {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    const UserIcon = () => <span style={{ fontSize: '1.2rem' }}>👤</span>;
-
     const navItems = [
-        { path: '/technician', label: 'Dashboard', icon: <DashboardIcon /> },
-        { path: '/technician/job', label: 'My Job', icon: <JobIcon /> },
-        { path: '/technician/profile', label: 'Profile', icon: <UserIcon /> },
+        { path: '/technician', label: 'Dashboard', icon: <LayoutDashboard size={20} /> },
+        { path: '/technician/job', label: 'My Job', icon: <Wrench size={20} /> },
+        { path: '/technician/profile', label: 'Profile', icon: <User size={20} /> },
     ];
 
     const [user, setUser] = useState(JSON.parse(localStorage.getItem('user')) || { fullName: 'Technician', username: 'Tech' });
@@ -43,7 +37,7 @@ const TechnicianLayout = () => {
             {!isMobile && (
                 <aside style={{
                     width: '250px',
-                    backgroundColor: '#0f172a',
+                    background: 'linear-gradient(to bottom, #11b19a, #1a5ac3)',
                     color: 'white',
                     padding: '1.5rem',
                     display: 'flex',
@@ -54,7 +48,7 @@ const TechnicianLayout = () => {
                     boxShadow: '4px 0 24px rgba(0,0,0,0.1)'
                 }}>
                     {/* Profile Section */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid #1e293b' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.2)' }}>
                         {user.avatar ? (
                             <div style={{
                                 width: '46px',
@@ -101,15 +95,22 @@ const TechnicianLayout = () => {
                                     style={{
                                         padding: '0.75rem 1rem',
                                         borderRadius: '0.5rem',
-                                        backgroundColor: isActive ? 'rgba(255,255,255,0.15)' : 'transparent',
+                                        backgroundColor: isActive ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
                                         color: 'white',
                                         textDecoration: 'none',
                                         fontWeight: isActive ? 600 : 400,
-                                        borderLeft: isActive ? '4px solid #f59e0b' : '4px solid transparent',
+                                        borderLeft: isActive ? '4px solid #ffffff' : '4px solid transparent',
                                         display: 'flex',
                                         alignItems: 'center',
                                         gap: '0.75rem',
-                                        transition: 'all 0.2s'
+                                        transition: 'all 0.2s',
+                                        boxSizing: 'border-box'
+                                    }}
+                                    onMouseEnter={(e) => {
+                                        if (!isActive) e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        if (!isActive) e.currentTarget.style.backgroundColor = 'transparent';
                                     }}
                                 >
                                     {item.icon}
@@ -119,25 +120,31 @@ const TechnicianLayout = () => {
                         })}
                     </nav>
 
-                    <button
-                        onClick={() => window.location.href = '/login'}
-                        style={{
-                            background: '#dc2626',
-                            border: 'none',
-                            color: 'white',
-                            padding: '0.75rem',
-                            borderRadius: '0.5rem',
-                            fontSize: '0.9rem',
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '0.5rem',
-                            marginTop: 'auto'
-                        }}
-                    >
-                        <LogoutIcon /> Sign Out
-                    </button>
+                    <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.2)' }}>
+                        <button
+                            onClick={() => window.location.href = '/login'}
+                            style={{
+                                background: 'rgba(255, 255, 255, 0.2)',
+                                border: '1px solid rgba(255,255,255,0.3)',
+                                color: 'white',
+                                padding: '0.6rem 1rem',
+                                borderRadius: '0.35rem',
+                                fontSize: '0.85rem',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: '0.5rem',
+                                width: '100%',
+                                fontWeight: '600',
+                                transition: 'all 0.2s'
+                            }}
+                            onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.3)' }}
+                            onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)' }}
+                        >
+                            <LogOut size={16} /> Sign Out
+                        </button>
+                    </div>
                 </aside>
             )}
 

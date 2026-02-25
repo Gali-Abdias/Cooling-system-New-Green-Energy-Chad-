@@ -1,18 +1,19 @@
 import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import { LayoutDashboard, Wrench, Users, HardHat, FileText, CircleDollarSign, ShieldCheck, User } from 'lucide-react';
 
 const AdminLayout = () => {
     const location = useLocation();
 
     const navItems = [
-        { path: '/admin', label: 'Dashboard' },
-        { path: '/admin/services', label: 'Services' }, // Added Services
-        { path: '/admin/clients', label: 'Clients' },
-        { path: '/admin/technicians', label: 'Technicians' },
-        { path: '/admin/contracts', label: 'Contracts' },
-        { path: '/admin/finance', label: 'Finance' }, // Added Finance
-        { path: '/admin/management', label: 'System Admin' }, // Explicit admin capability
-        { path: '/admin/profile', label: 'Profile' },
+        { path: '/admin', label: 'Dashboard', icon: <LayoutDashboard size={20} /> },
+        { path: '/admin/services', label: 'Services', icon: <Wrench size={20} /> },
+        { path: '/admin/clients', label: 'Clients', icon: <Users size={20} /> },
+        { path: '/admin/technicians', label: 'Technicians', icon: <HardHat size={20} /> },
+        { path: '/admin/contracts', label: 'Contracts', icon: <FileText size={20} /> },
+        { path: '/admin/finance', label: 'Finance', icon: <CircleDollarSign size={20} /> },
+        { path: '/admin/management', label: 'System Admin', icon: <ShieldCheck size={20} /> },
+        { path: '/admin/profile', label: 'Profile', icon: <User size={20} /> },
     ];
 
 
@@ -33,7 +34,7 @@ const AdminLayout = () => {
             {/* Sidebar */}
             <aside style={{
                 width: '250px',
-                backgroundColor: '#0f172a',
+                background: 'linear-gradient(to bottom, #11b19a, #1a5ac3)', // Teal to blue gradient match
                 color: 'white',
                 padding: '1.5rem',
                 display: 'flex',
@@ -41,7 +42,7 @@ const AdminLayout = () => {
                 boxShadow: '4px 0 24px rgba(0,0,0,0.1)'
             }}>
                 {/* Profile Section */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid #1e293b' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.2)' }}>
                     {user.avatar ? (
                         <div style={{
                             width: '46px',
@@ -72,7 +73,7 @@ const AdminLayout = () => {
                     )}
                     <div>
                         <div style={{ fontWeight: '600', color: 'white', fontSize: '0.95rem' }}>{user.fullName || user.username}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Administrator</div>
+                        <div style={{ fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.85)' }}>Administrator</div>
                     </div>
                 </div>
 
@@ -84,34 +85,50 @@ const AdminLayout = () => {
                                 key={item.path}
                                 to={item.path}
                                 style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '0.75rem',
                                     padding: '0.75rem 1rem',
                                     borderRadius: '0.5rem',
-                                    backgroundColor: isActive ? 'rgba(255,255,255,0.15)' : 'transparent',
+                                    backgroundColor: isActive ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
                                     color: 'white',
                                     textDecoration: 'none',
                                     fontWeight: isActive ? 600 : 400,
-                                    borderLeft: isActive ? '4px solid #f59e0b' : '4px solid transparent',
-                                    transition: 'all 0.2s'
+                                    borderLeft: isActive ? '4px solid #ffffff' : '4px solid transparent',
+                                    transition: 'all 0.2s',
+                                    boxSizing: 'border-box'
+                                }}
+                                onMouseEnter={(e) => {
+                                    if (!isActive) e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    if (!isActive) e.currentTarget.style.backgroundColor = 'transparent';
                                 }}
                             >
+                                {item.icon}
                                 {item.label}
                             </Link>
                         );
                     })}
                 </nav>
 
-                <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-                    <div style={{ fontSize: '0.9rem', marginBottom: '0.5rem' }}>Role: Super Admin</div>
+                <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.2)' }}>
+                    <div style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: '#e2e8f0' }}>Role: Super Admin</div>
                     <button style={{
-                        background: '#dc2626',
-                        border: 'none',
+                        background: 'rgba(255, 255, 255, 0.2)',
+                        border: '1px solid rgba(255,255,255,0.3)',
                         color: 'white',
-                        padding: '0.5rem 1rem',
-                        borderRadius: '0.25rem',
-                        fontSize: '0.8rem',
+                        padding: '0.6rem 1rem',
+                        borderRadius: '0.35rem',
+                        fontSize: '0.85rem',
                         cursor: 'pointer',
-                        width: '100%'
-                    }} onClick={() => window.location.href = '/login'}>Logout</button>
+                        width: '100%',
+                        fontWeight: '600',
+                        transition: 'all 0.2s'
+                    }}
+                        onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.3)' }}
+                        onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)' }}
+                        onClick={() => window.location.href = '/login'}>Logout</button>
                 </div>
             </aside>
 
@@ -127,10 +144,34 @@ const AdminLayout = () => {
                         {navItems.find(i => i.path === location.pathname)?.label || 'Administration'}
                     </h1>
                     <div style={{ display: 'flex', gap: '1rem' }}>
-                        <Link to="/admin/logs" className="btn" style={{ backgroundColor: 'white', border: '1px solid #e2e8f0', textDecoration: 'none', color: 'inherit' }}>
+                        <Link to="/admin/logs" className="btn" style={{
+                            backgroundColor: 'white',
+                            border: '1px solid #e2e8f0',
+                            borderRadius: '6px',
+                            padding: '0.4rem 1rem',
+                            textDecoration: 'none',
+                            color: '#2563eb', // Blue text for Logs
+                            fontWeight: '600',
+                            transition: 'all 0.2s',
+                            boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+                        }}
+                            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc' }}
+                            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'white' }}>
                             Logs
                         </Link>
-                        <Link to="/admin/settings" className="btn" style={{ backgroundColor: 'white', border: '1px solid #e2e8f0', textDecoration: 'none', color: 'inherit' }}>
+                        <Link to="/admin/settings" className="btn" style={{
+                            backgroundColor: 'white',
+                            border: '1px solid #e2e8f0',
+                            borderRadius: '6px',
+                            padding: '0.4rem 1rem',
+                            textDecoration: 'none',
+                            color: '#2563eb', // Blue text for Settings
+                            fontWeight: '600',
+                            transition: 'all 0.2s',
+                            boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+                        }}
+                            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc' }}
+                            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'white' }}>
                             Settings
                         </Link>
                     </div>

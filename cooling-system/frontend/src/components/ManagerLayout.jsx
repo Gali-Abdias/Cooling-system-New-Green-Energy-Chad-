@@ -1,16 +1,17 @@
 import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import { LayoutDashboard, Users, HardHat, FileText, CircleDollarSign, User } from 'lucide-react';
 
 const ManagerLayout = () => {
     const location = useLocation();
 
     const navItems = [
-        { path: '/manager', label: 'Overview' }, // Dashboard
-        { path: '/manager/clients', label: 'Clients' },
-        { path: '/manager/technicians', label: 'Technicians' },
-        { path: '/manager/contracts', label: 'Contracts' },
-        { path: '/manager/billing', label: 'Billing' },
-        { path: '/manager/profile', label: 'Profile' },
+        { path: '/manager', label: 'Overview', icon: <LayoutDashboard size={20} /> },
+        { path: '/manager/clients', label: 'Clients', icon: <Users size={20} /> },
+        { path: '/manager/technicians', label: 'Technicians', icon: <HardHat size={20} /> },
+        { path: '/manager/contracts', label: 'Contracts', icon: <FileText size={20} /> },
+        { path: '/manager/billing', label: 'Billing', icon: <CircleDollarSign size={20} /> },
+        { path: '/manager/profile', label: 'Profile', icon: <User size={20} /> },
     ];
 
     const [user, setUser] = React.useState(JSON.parse(localStorage.getItem('user')) || { fullName: 'Manager', username: 'Manager' });
@@ -29,8 +30,8 @@ const ManagerLayout = () => {
         <div style={{ display: 'flex', minHeight: '100vh' }}>
             {/* Sidebar */}
             <aside style={{
-                width: '240px',
-                backgroundColor: '#1e3a8a', // Blue
+                width: '250px',
+                background: 'linear-gradient(to bottom, #11b19a, #1a5ac3)', // Teal to blue gradient match
                 color: 'white',
                 padding: '1.5rem',
                 display: 'flex',
@@ -38,7 +39,7 @@ const ManagerLayout = () => {
                 boxShadow: '4px 0 24px rgba(0,0,0,0.1)'
             }}>
                 {/* Profile Section */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.2)' }}>
                     {user.avatar ? (
                         <div style={{
                             width: '46px',
@@ -73,7 +74,7 @@ const ManagerLayout = () => {
                     </div>
                 </div>
 
-                <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                     {navItems.map(item => {
                         const isActive = location.pathname === item.path || (item.path !== '/manager' && location.pathname.startsWith(item.path));
 
@@ -82,42 +83,51 @@ const ManagerLayout = () => {
                                 key={item.path}
                                 to={item.path}
                                 style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '0.75rem',
                                     padding: '0.75rem 1rem',
                                     borderRadius: '0.5rem',
-                                    backgroundColor: isActive ? 'rgba(255,255,255,0.2)' : 'transparent',
+                                    backgroundColor: isActive ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
                                     color: 'white',
                                     textDecoration: 'none',
                                     fontWeight: isActive ? 600 : 400,
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '0.75rem'
+                                    borderLeft: isActive ? '4px solid #ffffff' : '4px solid transparent',
+                                    transition: 'all 0.2s',
+                                    boxSizing: 'border-box'
+                                }}
+                                onMouseEnter={(e) => {
+                                    if (!isActive) e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    if (!isActive) e.currentTarget.style.backgroundColor = 'transparent';
                                 }}
                             >
+                                {item.icon}
                                 {item.label}
                             </Link>
                         );
                     })}
                 </nav>
 
+                {/* Reverted bottom section to just Role and Logout */}
                 <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.2)' }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "1rem" }}>
-                        <div style={{ width: "32px", height: "32px", borderRadius: "50%", backgroundColor: "#bfdbfe", color: "#1e3a8a", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold" }}>M</div>
-                        <div>
-                            <div style={{ fontSize: '0.85rem', fontWeight: "bold" }}>Manager</div>
-                            <div style={{ fontSize: '0.7rem', opacity: 0.8 }}>Online</div>
-                        </div>
-                    </div>
-
+                    <div style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: '#e2e8f0' }}>Role: Manager</div>
                     <button style={{
-                        background: 'rgba(0,0,0,0.2)',
-                        border: '1px solid rgba(255,255,255,0.1)',
+                        background: 'rgba(255, 255, 255, 0.2)',
+                        border: '1px solid rgba(255,255,255,0.3)',
                         color: 'white',
-                        padding: '0.5rem',
-                        borderRadius: '0.25rem',
-                        fontSize: '0.8rem',
+                        padding: '0.6rem 1rem',
+                        borderRadius: '0.35rem',
+                        fontSize: '0.85rem',
                         cursor: 'pointer',
-                        width: '100%'
-                    }} onClick={() => window.location.href = '/login'}>Sign Out</button>
+                        width: '100%',
+                        fontWeight: '600',
+                        transition: 'all 0.2s'
+                    }}
+                        onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.3)' }}
+                        onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)' }}
+                        onClick={() => window.location.href = '/login'}>Sign Out</button>
                 </div>
             </aside>
 

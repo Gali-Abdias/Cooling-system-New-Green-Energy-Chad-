@@ -3,9 +3,7 @@ import { useOutletContext, useNavigate } from 'react-router-dom';
 import { useServices } from '../context/ServiceContext';
 import { useBilling } from '../context/BillingContext';
 
-// Icons (Using SVGs)
-const BellIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>;
-const CheckIcon = () => <svg width="40" height="40" viewBox="0 0 24 24" fill="white" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>;
+import { Bell, Wrench } from 'lucide-react';
 
 const ClientDashboard = () => {
     // User context is passed from ClientLayout
@@ -68,42 +66,54 @@ const ClientDashboard = () => {
             {/* Top Cards Row */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
 
-                {/* Green Card - My Services */}
+                {/* Blue Card - My Services */}
                 <div style={{
-                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                    background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)', // Vibrant Blue
                     borderRadius: '16px',
                     padding: '2rem',
                     color: 'white',
-                    boxShadow: '0 10px 15px -3px rgba(16, 185, 129, 0.3)',
+                    boxShadow: '0 10px 15px -3px rgba(59, 130, 246, 0.4)',
                     position: 'relative',
                     overflow: 'hidden',
-                    cursor: 'pointer'
-                }} onClick={() => navigate('/client/bookings')}>
+                    cursor: 'pointer',
+                    transition: 'transform 0.2s, box-shadow 0.2s'
+                }}
+                    onClick={() => navigate('/client/bookings')}
+                    onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 20px -3px rgba(59, 130, 246, 0.5)'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(59, 130, 246, 0.4)'; }}>
+
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                        <div style={{ padding: '0.5rem', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: '8px' }}><CheckIcon /></div>
+                        <div style={{ padding: '0.6rem', backgroundColor: 'rgba(255, 255, 255, 0.2)', borderRadius: '12px', display: 'flex' }}><Wrench size={26} color="white" /></div>
                         <span style={{ fontSize: '1.1rem', fontWeight: '500' }}>My Services</span>
                     </div>
                     <h2 style={{ fontSize: '3rem', fontWeight: '800', margin: 0, letterSpacing: '-0.02em' }}>{activeServices} Active</h2>
                     <span style={{ fontSize: '0.9rem', opacity: 0.9 }}>View service status</span>
                 </div>
 
-                {/* Blue Card - Notifications */}
+                {/* Amber Card - Notifications */}
                 <div style={{
-                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                    background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)', // Rich Amber
                     borderRadius: '16px',
                     padding: '2rem',
                     color: 'white',
-                    boxShadow: '0 10px 15px -3px rgba(59, 130, 246, 0.3)',
-                    position: 'relative'
-                }}>
+                    boxShadow: '0 10px 15px -3px rgba(245, 158, 11, 0.4)',
+                    position: 'relative',
+                    transition: 'transform 0.2s, box-shadow 0.2s'
+                }}
+                    onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 20px -3px rgba(245, 158, 11, 0.5)'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(245, 158, 11, 0.4)'; }}>
+
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                        <div style={{ padding: '0.5rem', backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: '8px' }}><BellIcon /></div>
+                        <div style={{ padding: '0.6rem', backgroundColor: 'rgba(255, 255, 255, 0.2)', borderRadius: '12px', display: 'flex' }}><Bell size={26} color="white" /></div>
                         <span style={{ fontSize: '1.1rem', fontWeight: '500' }}>Notifications</span>
                     </div>
                     <h2 style={{ fontSize: '2.5rem', fontWeight: '800', margin: 0 }}>{notifications[0] === "• No new notifications" ? 0 : notifications.length} New</h2>
-                    <div style={{ marginTop: '0.5rem', fontSize: '0.9rem', opacity: 0.9, backgroundColor: 'rgba(0,0,0,0.1)', padding: '0.5rem', borderRadius: '6px', minHeight: '60px' }}>
+                    <div style={{ marginTop: '0.75rem', fontSize: '0.95rem', opacity: 0.95, backgroundColor: 'rgba(0, 0, 0, 0.15)', padding: '0.75rem', borderRadius: '8px', minHeight: '60px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
                         {notifications.map((notif, idx) => (
-                            <div key={idx} style={{ marginBottom: '4px' }}>{notif}</div>
+                            <div key={idx} style={{ marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.8)' }}></div>
+                                {notif.replace('• ', '')}
+                            </div>
                         ))}
                     </div>
                 </div>
