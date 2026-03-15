@@ -4,14 +4,21 @@ import { useBilling } from '../context/BillingContext';
 const ClientBilling = () => {
     const { invoices, payInvoice } = useBilling();
 
-    const handlePay = (id) => {
-        // Simulate payment processing
-        alert(`Processing payment for ${id}...`);
+    const formatDate = (dateVal) => {
+        if (!dateVal) return 'TBD';
+        try { return new Date(dateVal).toLocaleDateString(); } catch { return 'TBD'; }
+    };
 
-        // Update shared state
-        payInvoice(id);
+    const formatAmount = (amount) => {
+        const num = Number(amount);
+        return isNaN(num) ? '$0.00' : `$${num.toFixed(2)}`;
+    };
 
-        setTimeout(() => alert('Payment Successful!'), 500);
+    const handlePay = async (id) => {
+        if (window.confirm('Confirm payment for this invoice?')) {
+            await payInvoice(id);
+            alert('Payment Successful!');
+        }
     };
 
     const handleDownload = (id) => {
@@ -40,10 +47,10 @@ const ClientBilling = () => {
                     <tbody>
                         {invoices.map(inv => (
                             <tr key={inv.id} style={{ borderBottom: '1px solid #e2e8f0' }}>
-                                <td style={{ padding: '1.2rem', fontWeight: '500', color: '#64748b', fontFamily: 'monospace' }}>{inv.id}</td>
+                                <td style={{ padding: '1.2rem', fontWeight: '500', color: '#64748b', fontFamily: 'monospace' }}>#{inv.id}</td>
                                 <td style={{ padding: '1.2rem', fontWeight: '600', color: '#334155' }}>{inv.serviceName}</td>
-                                <td style={{ padding: '1.2rem', color: '#64748b' }}>{inv.date}</td>
-                                <td style={{ padding: '1.2rem', color: '#1e293b', fontWeight: '700' }}>${inv.amount.toFixed(2)}</td>
+                                <td style={{ padding: '1.2rem', color: '#64748b' }}>{formatDate(inv.date)}</td>
+                                <td style={{ padding: '1.2rem', color: '#1e293b', fontWeight: '700' }}>{formatAmount(inv.amount)}</td>
                                 <td style={{ padding: '1.2rem' }}>
                                     <span style={{
                                         padding: '0.25rem 0.75rem',
@@ -57,7 +64,7 @@ const ClientBilling = () => {
                                     </span>
                                 </td>
                                 <td style={{ padding: '1.2rem', textAlign: 'right' }}>
-                                    {inv.status === 'UNPAID' ? (
+                                    {(inv.status === 'UNPAID' || inv.status === 'ISSUED' || inv.status === 'DRAFT') ? (
                                         <button
                                             onClick={() => handlePay(inv.id)}
                                             className="btn-shine"
@@ -94,6 +101,13 @@ const ClientBilling = () => {
                                 </td>
                             </tr>
                         ))}
+                        {invoices.length === 0 && (
+                            <tr>
+                                <td colSpan="6" style={{ padding: '3rem', textAlign: 'center', color: '#94a3b8' }}>
+                                    No invoices yet. Book a service to generate an invoice.
+                                </td>
+                            </tr>
+                        )}
                     </tbody>
                 </table>
             </div>

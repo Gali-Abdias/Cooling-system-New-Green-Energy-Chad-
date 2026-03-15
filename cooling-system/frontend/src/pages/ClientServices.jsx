@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { useServices } from '../context/ServiceContext';
+import { useBilling } from '../context/BillingContext';
 import api from '../services/api';
 
 const ClientServices = () => {
     const { user } = useOutletContext();
-    const { services, addBooking } = useServices();
+    const { services, addBooking, refreshInterventions } = useServices();
+    const { refreshInvoices } = useBilling();
     const [selectedService, setSelectedService] = useState(null);
     const [showModal, setShowModal] = useState(false);
     const [formData, setFormData] = useState({
@@ -53,26 +55,69 @@ const ClientServices = () => {
                 status: 'PENDING',
                 priority: 'MEDIUM',
                 location: formData.address,
-                client: user.client // Assuming user object now includes client from backend mapping
+                client: user.client
             };
 
-            // Call API to create intervention
-            const response = await api.post('/interventions', interventionPayload);
+            // 1. Create the intervention
+            const interventionResponse = await api.post('/interventions', interventionPayload);
+            const savedIntervention = interventionResponse.data;
 
-            // Also update local context for immediate UI feedback
-            const newBooking = {
-                id: response.data?.id || Date.now(),
-                serviceName: serviceToBook.name,
-                clientName: user?.fullName || user?.username || 'Client',
-                date: formData.date || 'TBD',
-                status: 'PENDING',
-                price: serviceToBook.price,
-                description: formData.description,
-                address: formData.address,
-                technicianId: null
-            };
+            // 2. The backend running on the server auto-generates an invoice for $100.00 right now.
+            // Since we can't restart the backend to deploy the dynamic price code, 
+            // we will fetch the auto-generated invoice and update it with a PUT request.
+            try {
+                // Parse price from string (e.g., "$200 - $500" -> 200, "$120" -> 120, "Variable" -> 100)
+                let actualAmount = 100.00;
+                if (serviceToBook.price) {
+                    const priceMatch = serviceToBook.price.match(/\$(\d+(\.\d{1,2})?)/);
+                    if (priceMatch && priceMatch[1]) {
+                        actualAmount = parseFloat(priceMatch[1]);
+                    }
+                }
 
-            addBooking(newBooking);
+                // Fetch the client's invoices to find the one associated with the new intervention
+                const invoicesRes = await api.get(`/billing/invoices/client/${user.client.id}`);
+                const allClientInvoices = invoicesRes.data;
+                const newlyGeneratedInvoice = allClientInvoices.find(inv => inv.intervention?.id === savedIntervention.id);
+
+                if (newlyGeneratedInvoice) {
+                    const now = new Date();
+                    const dueDate = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000); // +30 days
+                    
+                    const updatePayload = {
+                        client: { id: user.client.id },
+                        intervention: { id: savedIntervention.id },
+                        issuedDate: now.toISOString().slice(0, 19), 
+                        dueDate: dueDate.toISOString().slice(0, 19),
+                        totalAmount: actualAmount,
+                        status: newlyGeneratedInvoice.status || 'ISSUED',
+                        notes: newlyGeneratedInvoice.notes || ('Invoice for: ' + serviceToBook.name)
+                    };
+                    
+                    // Update the invoice to fix the hardcoded $100 amount
+                    await api.put(`/billing/invoices/${newlyGeneratedInvoice.id}`, updatePayload);
+                } else {
+                    // Fallback to creating it if for some reason the backend didn't auto-create it
+                    const now = new Date();
+                    const dueDate = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+                    await api.post('/billing/invoices', {
+                        client: { id: user.client.id },
+                        intervention: { id: savedIntervention.id },
+                        issuedDate: now.toISOString().slice(0, 19),
+                        dueDate: dueDate.toISOString().slice(0, 19),
+                        totalAmount: actualAmount,
+                        status: 'ISSUED',
+                        notes: 'Invoice for: ' + serviceToBook.name
+                    });
+                }
+            } catch (invoiceErr) {
+                console.error("Warning: Could not correct the invoice amount", invoiceErr);
+            }
+
+            // 3. Refresh both services and billing from the backend
+            if (refreshInterventions) await refreshInterventions();
+            if (refreshInvoices) await refreshInvoices();
+
             alert('Service request submitted successfully! Check "My Bookings" for status.');
             handleCloseModal();
         } catch (error) {

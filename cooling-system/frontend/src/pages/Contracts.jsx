@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useContracts } from '../context/ContractContext';
+import { useServices } from '../context/ServiceContext';
+import { useBilling } from '../context/BillingContext';
 import { useLocation } from 'react-router-dom';
 import api from '../services/api';
 
 const Contracts = () => {
     const { contracts, addContract, updateContract, deleteContract } = useContracts();
+    const { refreshInterventions } = useServices();
+    const { refreshInvoices } = useBilling();
     const [showModal, setShowModal] = useState(false);
     const [isEditMode, setIsEditMode] = useState(false);
     const [currentContractId, setCurrentContractId] = useState(null);
@@ -88,21 +92,23 @@ const Contracts = () => {
         };
 
         if (isEditMode) {
+            const original = contracts.find(c => c.id === currentContractId);
             const updated = {
+                ...(original?.originalData || {}),
                 id: currentContractId,
                 ...payload,
-                status: 'ACTIVE', // Keep existing status logic or default to ACTIVE/PENDING
+                status: original ? original.status : 'ACTIVE', // Keep existing status logic or default to ACTIVE/PENDING
             };
-            // Preserve original status if possible, for now simplified
-            const original = contracts.find(c => c.id === currentContractId);
-            if (original) updated.status = original.status;
 
             try {
                 await updateContract(updated);
+                if (refreshInterventions) await refreshInterventions();
+                if (refreshInvoices) await refreshInvoices();
                 alert('Contract Updated Successfully!');
                 setShowModal(false);
                 resetForm();
             } catch (error) {
+                console.error(error);
                 alert('Failed to update contract');
             }
         } else {
@@ -112,6 +118,8 @@ const Contracts = () => {
             };
             try {
                 await addContract(newContract);
+                if (refreshInterventions) await refreshInterventions();
+                if (refreshInvoices) await refreshInvoices();
                 alert('Contract Created! Client can now view and accept it.');
                 setShowModal(false);
                 resetForm();

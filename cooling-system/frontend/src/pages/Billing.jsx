@@ -5,6 +5,26 @@ const Billing = () => {
     const { invoices } = useBilling();
     const [selectedInvoice, setSelectedInvoice] = useState(null);
 
+    const formatDate = (dateVal) => {
+        if (!dateVal) return 'TBD';
+        try { return new Date(dateVal).toLocaleDateString(); } catch { return 'TBD'; }
+    };
+
+    const formatAmount = (amount) => {
+        const num = Number(amount);
+        return isNaN(num) ? '$0.00' : `$${num.toFixed(2)}`;
+    };
+
+    const getStatusStyle = (status) => {
+        switch (status) {
+            case 'PAID': return { backgroundColor: '#d1e7dd', color: '#0f5132' };
+            case 'UNPAID': return { backgroundColor: '#fee2e2', color: '#991b1b' };
+            case 'ISSUED': return { backgroundColor: '#fff3cd', color: '#856404' };
+            case 'CANCELLED': return { backgroundColor: '#f8d7da', color: '#842029' };
+            default: return { backgroundColor: '#e9ecef', color: '#495057' };
+        }
+    };
+
     return (
         <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
@@ -15,7 +35,9 @@ const Billing = () => {
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                     <thead>
                         <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--border)' }}>
+                            <th style={{ padding: '1rem' }}>ID</th>
                             <th style={{ padding: '1rem' }}>Client</th>
+                            <th style={{ padding: '1rem' }}>Service</th>
                             <th style={{ padding: '1rem' }}>Date Issued</th>
                             <th style={{ padding: '1rem' }}>Due Date</th>
                             <th style={{ padding: '1rem' }}>Amount</th>
@@ -26,17 +48,19 @@ const Billing = () => {
                     <tbody>
                         {invoices.map(inv => (
                             <tr key={inv.id} style={{ borderBottom: '1px solid var(--border)' }}>
-                                <td style={{ padding: '1rem' }}>{inv.client?.name}</td>
-                                <td style={{ padding: '1rem' }}>{new Date(inv.date).toLocaleDateString()}</td>
-                                <td style={{ padding: '1rem' }}>{new Date(inv.dueDate).toLocaleDateString()}</td>
-                                <td style={{ padding: '1rem' }}>${inv.amount.toFixed(2)}</td>
+                                <td style={{ padding: '1rem', fontFamily: 'monospace', color: '#64748b' }}>#{inv.id}</td>
+                                <td style={{ padding: '1rem', fontWeight: '600' }}>{inv.client?.name}</td>
+                                <td style={{ padding: '1rem' }}>{inv.serviceName}</td>
+                                <td style={{ padding: '1rem' }}>{formatDate(inv.date)}</td>
+                                <td style={{ padding: '1rem' }}>{formatDate(inv.dueDate)}</td>
+                                <td style={{ padding: '1rem', fontWeight: '700' }}>{formatAmount(inv.amount)}</td>
                                 <td style={{ padding: '1rem' }}>
                                     <span style={{
                                         padding: '0.25rem 0.5rem',
                                         borderRadius: 'var(--radius-sm)',
                                         fontSize: '0.8rem',
-                                        backgroundColor: inv.status === 'PAID' ? '#d1e7dd' : inv.status === 'ISSUED' ? '#fff3cd' : '#e9ecef',
-                                        color: inv.status === 'PAID' ? '#0f5132' : inv.status === 'ISSUED' ? '#856404' : '#495057'
+                                        fontWeight: '600',
+                                        ...getStatusStyle(inv.status)
                                     }}>
                                         {inv.status}
                                     </span>
@@ -54,7 +78,7 @@ const Billing = () => {
                         ))}
                         {invoices.length === 0 && (
                             <tr>
-                                <td colSpan="6" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-scnd)' }}>
+                                <td colSpan="8" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-scnd)' }}>
                                     No invoices found.
                                 </td>
                             </tr>
@@ -94,11 +118,11 @@ const Billing = () => {
                             <div style={{ textAlign: 'right' }}>
                                 <div style={{ marginBottom: '0.5rem' }}>
                                     <span style={{ color: '#999', marginRight: '1rem' }}>Date Issued:</span>
-                                    <strong>{new Date(selectedInvoice.date).toLocaleDateString()}</strong>
+                                    <strong>{formatDate(selectedInvoice.date)}</strong>
                                 </div>
                                 <div>
                                     <span style={{ color: '#999', marginRight: '1rem' }}>Due Date:</span>
-                                    <strong>{new Date(selectedInvoice.dueDate).toLocaleDateString()}</strong>
+                                    <strong>{formatDate(selectedInvoice.dueDate)}</strong>
                                 </div>
                             </div>
                         </div>
@@ -114,10 +138,12 @@ const Billing = () => {
                                 <tr>
                                     <td style={{ padding: '1rem 0.75rem', borderBottom: '1px solid #eee' }}>
                                         {selectedInvoice.serviceName}
-                                        <div style={{ fontSize: '0.85rem', color: '#666', marginTop: '0.25rem' }}>Service performed by technician</div>
+                                        {selectedInvoice.notes && (
+                                            <div style={{ fontSize: '0.85rem', color: '#666', marginTop: '0.25rem' }}>{selectedInvoice.notes}</div>
+                                        )}
                                     </td>
                                     <td style={{ textAlign: 'right', padding: '1rem 0.75rem', borderBottom: '1px solid #eee', fontWeight: 'bold' }}>
-                                        ${selectedInvoice.amount.toFixed(2)}
+                                        {formatAmount(selectedInvoice.amount)}
                                     </td>
                                 </tr>
                             </tbody>
@@ -125,7 +151,7 @@ const Billing = () => {
                                 <tr>
                                     <td style={{ textAlign: 'right', padding: '1rem 0.75rem', fontWeight: 'bold' }}>Total Due:</td>
                                     <td style={{ textAlign: 'right', padding: '1rem 0.75rem', fontWeight: 'bold', fontSize: '1.2rem', color: '#10b981' }}>
-                                        ${selectedInvoice.amount.toFixed(2)}
+                                        {formatAmount(selectedInvoice.amount)}
                                     </td>
                                 </tr>
                             </tfoot>
@@ -134,8 +160,7 @@ const Billing = () => {
                         <div style={{ marginTop: '2rem', paddingTop: '1rem', borderTop: '1px solid #eee', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'sans-serif' }}>
                             <span style={{
                                 padding: '0.25rem 0.75rem', borderRadius: '4px', fontSize: '0.9rem', fontWeight: '600',
-                                backgroundColor: selectedInvoice.status === 'PAID' ? '#dcfce7' : '#fee2e2',
-                                color: selectedInvoice.status === 'PAID' ? '#166534' : '#991b1b'
+                                ...getStatusStyle(selectedInvoice.status)
                             }}>
                                 Status: {selectedInvoice.status}
                             </span>

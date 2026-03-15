@@ -11,4 +11,6 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
     List<Invoice> findByClientId(Long clientId);
 
     List<Invoice> findByStatus(com.newgreenenergy.cooling_system.model.InvoiceStatus status);
+
+    java.util.Optional<Invoice> findByInterventionId(Long interventionId);
 }

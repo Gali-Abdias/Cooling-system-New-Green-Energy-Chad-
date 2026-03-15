@@ -1,25 +1,40 @@
 import React, { useState } from 'react';
 import { useContracts } from '../context/ContractContext';
+import { useServices } from '../context/ServiceContext';
+import { useBilling } from '../context/BillingContext';
 
 const ClientContracts = () => {
     // Access global contracts state
     const { contracts, updateContract } = useContracts();
+    const { refreshInterventions } = useServices();
+    const { refreshInvoices } = useBilling();
     const [selectedContract, setSelectedContract] = useState(null);
 
     // In a real app, we'd filter by logged-in user ID. 
     // For this mock, we show all contracts.
     const myContracts = contracts;
 
-    const handleAccept = (contract) => {
+    const handleAccept = async (contract) => {
         if (window.confirm(`Do you accept the terms of the "${contract.title}"?`)) {
-            // Update via context
-            updateContract({ ...contract, status: 'ACTIVE' });
+            try {
+                // Update via context using original backend representation
+                const payload = {
+                    ...contract.originalData,
+                    status: 'ACTIVE'
+                };
+                await updateContract(payload);
 
-            // If the modal is open, we might want to close it or update the selected contract wrapper
-            // But since selectedContract is a reference to the old object, we should probably close it 
-            // or rely on reactivity if we stored ID. For simplicity, let's close ID or just alert.
-            setSelectedContract(null);
-            alert('Contract Accepted Successfully!');
+                // Refresh dashboards
+                if (refreshInterventions) await refreshInterventions();
+                if (refreshInvoices) await refreshInvoices();
+
+                // Close modal
+                setSelectedContract(null);
+                alert('Contract Accepted Successfully!');
+            } catch (error) {
+                console.error(error);
+                alert('Failed to accept contract. Ensure the system is online.');
+            }
         }
     };
 

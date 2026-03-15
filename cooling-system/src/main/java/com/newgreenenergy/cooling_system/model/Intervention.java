@@ -22,7 +22,7 @@ public class Intervention {
 
     @ManyToOne
     @JoinColumn(name = "technician_id")
-    private Technician technician;
+    private User technician;
 
     private String title;
     private String description;

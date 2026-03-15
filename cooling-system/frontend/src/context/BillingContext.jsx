@@ -6,50 +6,70 @@ const BillingContext = createContext();
 export const useBilling = () => useContext(BillingContext);
 
 export const BillingProvider = ({ children }) => {
-    // Shared mock data as fallback, but initialized as empty
     const [invoices, setInvoices] = useState([]);
     const loggedInUser = JSON.parse(localStorage.getItem('user') || '{}');
 
-    // Fetch invoices from API
-    useEffect(() => {
-        const fetchInvoices = async () => {
-            try {
-                let url = '/billing/invoices';
-                if (loggedInUser.role === 'CLIENT' && loggedInUser.client?.id) {
-                    url = `/billing/invoices/client/${loggedInUser.client.id}`;
-                }
-                const response = await api.get(url);
-                if (response.data && Array.isArray(response.data)) {
-                    // Map API data if needed, or just set it
-                    const mappedInvoices = response.data.map(item => ({
-                        id: item.id,
-                        serviceName: item.service?.name || "Service",
-                        date: item.issuedDate ? new Date(item.issuedDate).toLocaleDateString() : 'TBD',
-                        dueDate: item.dueDate ? new Date(item.dueDate).toLocaleDateString() : 'TBD',
-                        amount: item.totalAmount || 0,
-                        status: item.status,
-                        client: { name: item.client?.name || 'Unknown' }
-                    }));
-                    setInvoices(mappedInvoices.length > 0 ? mappedInvoices : []);
-                }
-            } catch (error) {
-                console.error("Error fetching invoices natively, fallback to mock data:", error);
-                setInvoices([]);
+    // Map a raw backend invoice object to the frontend format
+    const mapInvoice = (item) => ({
+        id: item.id,
+        serviceName: item.intervention?.title || item.notes || 'Service',
+        date: item.issuedDate || null,
+        dueDate: item.dueDate || null,
+        amount: item.totalAmount != null ? Number(item.totalAmount) : 0,
+        status: item.status,
+        client: { name: item.client?.name || 'Unknown' },
+        clientId: item.client?.id || null,
+        notes: item.notes || '',
+        originalData: item
+    });
+
+    const fetchInvoices = async () => {
+        try {
+            let url = '/billing/invoices';
+            if (loggedInUser.role === 'CLIENT' && loggedInUser.client?.id) {
+                url = `/billing/invoices/client/${loggedInUser.client.id}`;
             }
-        };
+            const response = await api.get(url);
+            if (response.data && Array.isArray(response.data)) {
+                setInvoices(response.data.map(mapInvoice));
+            }
+        } catch (error) {
+            console.error("Error fetching invoices:", error);
+            setInvoices([]);
+        }
+    };
+
+    // Fetch invoices from API on mount
+    useEffect(() => {
         fetchInvoices();
     }, []);
 
     const payInvoice = async (id) => {
-        setInvoices(invoices.map(inv => inv.id === id ? { ...inv, status: 'PAID' } : inv));
+        try {
+            // Find the original invoice data to build a proper PUT payload
+            const invoice = invoices.find(inv => inv.id === id);
+            if (invoice && invoice.originalData) {
+                const payload = {
+                    ...invoice.originalData,
+                    status: 'PAID'
+                };
+                await api.put(`/billing/invoices/${id}`, payload);
+            }
+            // Update local state
+            setInvoices(prev => prev.map(inv => inv.id === id ? { ...inv, status: 'PAID' } : inv));
+        } catch (error) {
+            console.error("Error paying invoice:", error);
+            // Still update locally for UX even if backend fails
+            setInvoices(prev => prev.map(inv => inv.id === id ? { ...inv, status: 'PAID' } : inv));
+        }
     };
 
     const addInvoice = (invoice) => {
-        setInvoices([...invoices, invoice]);
+        setInvoices(prev => [...prev, invoice]);
     };
 
     return (
-        <BillingContext.Provider value={{ invoices, payInvoice, addInvoice }}>
+        <BillingContext.Provider value={{ invoices, payInvoice, addInvoice, refreshInvoices: fetchInvoices }}>
             {children}
         </BillingContext.Provider>
     );

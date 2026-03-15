@@ -1,19 +1,24 @@
 import React, { useMemo, useState } from 'react';
 import { useServices } from '../context/ServiceContext';
+import api from '../services/api';
 
 const TechnicianJob = () => {
     const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-    const { bookings } = useServices();
+    const { bookings, refreshInterventions } = useServices();
     const [selectedJob, setSelectedJob] = useState(null);
+    const [updating, setUpdating] = useState(false);
 
     // Get current user from localStorage
     const user = JSON.parse(localStorage.getItem('user')) || {};
     const currentTechId = user.id; // Use real ID
 
-    // Filter jobs assigned to this technician
+    // Filter jobs assigned to this technician OR available unassigned jobs
     const myJobs = useMemo(() => {
-        return bookings.filter(b => b.technicianId === currentTechId && b.status !== 'COMPLETED');
-    }, [bookings]);
+        return bookings.filter(b => 
+            (b.technicianId === currentTechId || !b.technicianId) && 
+            b.status !== 'COMPLETED' && b.status !== 'CANCELLED'
+        );
+    }, [bookings, currentTechId]);
 
     const currentJob = myJobs.length > 0 ? myJobs[0] : null;
     const upcomingJobs = myJobs.length > 1 ? myJobs.slice(1) : [];
@@ -25,6 +30,44 @@ const TechnicianJob = () => {
     const closeModal = () => {
         setSelectedJob(null);
     };
+
+    const updateJobStatus = async (jobId, newStatus) => {
+        setUpdating(true);
+        try {
+            const jobToUpdate = bookings.find(b => b.id === jobId);
+            if (!jobToUpdate || !jobToUpdate.originalData) {
+                alert("Cannot update job: missing required data.");
+                setUpdating(false);
+                return;
+            }
+
+            // If it was unassigned, assign it to me now!
+            const technicianPayload = jobToUpdate.technicianId ? 
+                { id: jobToUpdate.technicianId } : 
+                { id: currentTechId };
+
+            const payload = {
+                ...jobToUpdate.originalData,
+                status: newStatus,
+                technician: technicianPayload
+            };
+
+            await api.put(`/interventions/${jobId}`, payload);
+            
+            if (refreshInterventions) {
+                await refreshInterventions();
+            }
+            if (selectedJob && selectedJob.id === jobId) {
+                setSelectedJob(prev => ({...prev, status: newStatus, technicianId: currentTechId}));
+            }
+        } catch (error) {
+            console.error("Failed to update status", error);
+            alert("Warning: Could not update the status on the server. Please try again.");
+        }
+        setUpdating(false);
+    };
+
+
 
     return (
         <div style={{ maxWidth: '1200px', margin: '0 auto', fontFamily: "'Inter', sans-serif" }}>
@@ -76,20 +119,37 @@ const TechnicianJob = () => {
                                     onClick={() => handleViewDetails(currentJob)}
                                     style={{
                                         borderRadius: '8px', padding: '1rem',
-                                        backgroundColor: '#10b981', color: 'white',
-                                        border: 'none', fontWeight: '600', cursor: 'pointer',
-                                        fontSize: '1rem', boxShadow: '0 4px 6px -1px rgba(59, 130, 246, 0.4)'
+                                        border: '1px solid #cbd5e1', backgroundColor: 'white',
+                                        color: '#475569', fontWeight: '600', cursor: 'pointer',
+                                        fontSize: '1rem'
                                     }}>
                                     View Full Details
                                 </button>
-                                <button style={{
-                                    borderRadius: '8px', padding: '1rem',
-                                    border: '1px solid #cbd5e1', backgroundColor: 'white',
-                                    color: '#475569', fontWeight: '600', cursor: 'pointer',
-                                    fontSize: '1rem'
-                                }}>
-                                    Navigate 🗺️
-                                </button>
+                                {['PENDING', 'SCHEDULED'].includes(currentJob.status) ? (
+                                    <button 
+                                        disabled={updating}
+                                        onClick={() => updateJobStatus(currentJob.id, 'IN_PROGRESS')}
+                                        style={{
+                                        borderRadius: '8px', padding: '1rem',
+                                        backgroundColor: '#3b82f6', color: 'white',
+                                        border: 'none', fontWeight: '600', cursor: updating ? 'not-allowed' : 'pointer',
+                                        fontSize: '1rem', boxShadow: '0 4px 6px -1px rgba(59, 130, 246, 0.4)', opacity: updating ? 0.7 : 1
+                                    }}>
+                                        {updating ? 'Updating...' : (!currentJob.technicianId ? 'Claim & Start ▶' : 'Start Job ▶')}
+                                    </button>
+                                ) : (
+                                    <button 
+                                        disabled={updating}
+                                        onClick={() => updateJobStatus(currentJob.id, 'COMPLETED')}
+                                        style={{
+                                        borderRadius: '8px', padding: '1rem',
+                                        backgroundColor: '#10b981', color: 'white',
+                                        border: 'none', fontWeight: '600', cursor: updating ? 'not-allowed' : 'pointer',
+                                        fontSize: '1rem', boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.4)', opacity: updating ? 0.7 : 1
+                                    }}>
+                                        {updating ? 'Updating...' : 'Complete Job ✓'}
+                                    </button>
+                                )}
                             </div>
                         </div>
                     ) : (
@@ -118,15 +178,7 @@ const TechnicianJob = () => {
                             </div>
                         )}
 
-                        {/* Quick Actions Panel */}
-                        <div style={{ marginTop: '1rem', backgroundColor: 'white', padding: '1.5rem', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
-                            <h4 style={{ margin: '0 0 1rem 0', color: '#1e293b' }}>Quick Actions</h4>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                                <button style={{ padding: '0.75rem', borderRadius: '8px', border: '1px solid #e2e8f0', background: 'white', textAlign: 'left', cursor: 'pointer', color: '#475569' }}>📸 Upload Receipt</button>
-                                <button style={{ padding: '0.75rem', borderRadius: '8px', border: '1px solid #e2e8f0', background: 'white', textAlign: 'left', cursor: 'pointer', color: '#475569' }}>📞 Call Support</button>
-                                <button style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: '#fee2e2', border: '1px solid #fecaca', color: '#ef4444', fontWeight: '600', cursor: 'pointer' }}>🚨 Emergency</button>
-                            </div>
-                        </div>
+
                     </div>
                 </div>
             </div>
@@ -197,13 +249,31 @@ const TechnicianJob = () => {
                         </div>
 
                         <div style={{ display: 'flex', gap: '1rem' }}>
-                            <button style={{
-                                flex: 1, padding: '1rem', borderRadius: '8px',
-                                backgroundColor: '#1e293b', color: 'white', border: 'none',
-                                fontWeight: 'bold', cursor: 'pointer'
-                            }}>
-                                Start Job
-                            </button>
+                            {['PENDING', 'SCHEDULED'].includes(selectedJob.status) ? (
+                                <button 
+                                    disabled={updating}
+                                    onClick={() => updateJobStatus(selectedJob.id, 'IN_PROGRESS')}
+                                    style={{
+                                    flex: 1, padding: '1rem', borderRadius: '8px',
+                                    backgroundColor: '#3b82f6', color: 'white', border: 'none',
+                                    fontWeight: 'bold', cursor: updating ? 'not-allowed' : 'pointer',
+                                    opacity: updating ? 0.7 : 1
+                                }}>
+                                    {updating ? 'Updating...' : (!selectedJob.technicianId ? 'Claim & Start' : 'Start Job')}
+                                </button>
+                            ) : selectedJob.status !== 'COMPLETED' ? (
+                                <button 
+                                    disabled={updating}
+                                    onClick={() => updateJobStatus(selectedJob.id, 'COMPLETED')}
+                                    style={{
+                                    flex: 1, padding: '1rem', borderRadius: '8px',
+                                    backgroundColor: '#10b981', color: 'white', border: 'none',
+                                    fontWeight: 'bold', cursor: updating ? 'not-allowed' : 'pointer',
+                                    opacity: updating ? 0.7 : 1
+                                }}>
+                                    {updating ? 'Updating...' : 'Complete Job'}
+                                </button>
+                            ) : null}
                             <button style={{
                                 flex: 1, padding: '1rem', borderRadius: '8px',
                                 border: '1px solid #cbd5e1', backgroundColor: 'white',

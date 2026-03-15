@@ -64,6 +64,13 @@ public class BillingController {
         return ResponseEntity.ok().build();
     }
 
+    // Generate invoices for interventions that don't have one
+    @PostMapping("/invoices/generate")
+    public ResponseEntity<String> generateMissingInvoices() {
+        int count = billingService.generateMissingInvoices();
+        return ResponseEntity.ok("Generated " + count + " invoice(s) for existing interventions.");
+    }
+
     // Expenses
     @GetMapping("/expenses")
     public List<Expense> getAllExpenses() {

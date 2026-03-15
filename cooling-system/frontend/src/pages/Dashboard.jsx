@@ -34,30 +34,21 @@ const Dashboard = () => {
     // Calculations
     const activeJobs = bookings ? bookings.filter(b => b.status === 'IN_PROGRESS' || b.status === 'ACCEPTED').length : 0;
     const pendingJobs = bookings ? bookings.filter(b => b.status === 'PENDING').length : 0;
-    const revenue = invoices ? invoices.filter(i => i.status === 'PAID').reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0) : 0;
+    
+    // --- REAL FINANCE DATA ---
+    const collectedRevenue = invoices ? invoices.filter(i => i.status === 'PAID').reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0) : 0;
+    const outstandingRevenue = invoices ? invoices.filter(i => i.status !== 'PAID' && i.status !== 'CANCELLED').reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0) : 0;
+    const cancelledRevenue = invoices ? invoices.filter(i => i.status === 'CANCELLED').reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0) : 0;
+    
+    const totalExpectedRevenue = collectedRevenue + outstandingRevenue;
 
     // Recent activity - last 4 bookings
     const recentActivity = bookings ? [...bookings].reverse().slice(0, 4) : [];
 
-    // --- Cash Flow & Expense Mocks ---
-    const totalIncome = revenue;
-
-    // Adjusted mock data to dynamically calculate based on the actual system metrics
-    const mockedExpenses = {
-        equipment: (activeJobs * 850) + (pendingJobs * 200), // Equipment costs driven by current jobs
-        payroll: (stats.staff || 0) * 3200,                  // Payroll driven by number of internal staff
-        vehicles: ((stats.staff || 0) * 400) + (activeJobs * 150), // Vehicle costs based on staff & active work
-        admin: 1200 + ((stats.clients || 0) * 50)            // Base overhead + client management costs
-    };
-
-    const totalExpenses = mockedExpenses.equipment + mockedExpenses.payroll + mockedExpenses.vehicles + mockedExpenses.admin;
-    const netCashFlow = totalIncome - totalExpenses;
-
-    const expenseData = [
-        { name: 'Equipment & Parts', value: mockedExpenses.equipment, fill: '#3b82f6' }, // Blue
-        { name: 'Technician Payroll', value: mockedExpenses.payroll, fill: '#1abc9c' },  // Teal
-        { name: 'Vehicles & Fuel', value: mockedExpenses.vehicles, fill: '#f59e0b' },    // Amber
-        { name: 'Admin & Logistics', value: mockedExpenses.admin, fill: '#94a3b8' },     // Slate Gray
+    const revenueData = [
+        { name: 'Collected (Paid)', value: collectedRevenue, fill: '#10b981' },      // Green
+        { name: 'Outstanding (Issued)', value: outstandingRevenue, fill: '#f59e0b' }, // Amber
+        { name: 'Lost (Cancelled)', value: cancelledRevenue, fill: '#ef4444' },       // Red
     ].filter(item => item.value > 0); // Hide empty slices from the pie chart
 
     const formatCurrency = (val) => val < 0 ? `-$${Math.abs(val).toLocaleString()}` : `$${val.toLocaleString()}`;
@@ -73,7 +64,7 @@ const Dashboard = () => {
             <div className="grid grid-cols-3">
                 <ColorfulCard title="Active Jobs" value={activeJobs} bgColor="#f39c12" icon={Briefcase} />
                 <ColorfulCard title="Pending Interventions" value={pendingJobs} bgColor="#e74c3c" icon={Clock} />
-                <ColorfulCard title="Revenue (Paid)" value={`$${revenue.toLocaleString()}`} bgColor="#2ecc71" icon={DollarSign} />
+                <ColorfulCard title="Collected Revenue" value={`$${collectedRevenue.toLocaleString()}`} bgColor="#2ecc71" icon={DollarSign} />
 
                 <div className="card" style={{ gridColumn: 'span 2' }}>
                     <h3>Recent Activity</h3>
@@ -109,88 +100,97 @@ const Dashboard = () => {
                 </div>
             </div>
 
-            {/* Cash Flow Overview & Expense Breakdown */}
+            {/* Financial Overview & Breakdown */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginTop: '0.5rem' }}>
 
-                {/* Cash Flow Overview */}
+                {/* Real Financial Overview */}
                 <div className="card" style={{ padding: '1.5rem', backgroundColor: 'white', borderRadius: '8px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-                        <h3 style={{ margin: 0, color: '#1e293b', fontSize: '1.1rem', fontWeight: 600 }}>Cash Flow Overview</h3>
-                        <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Last updated: {new Date().toLocaleDateString()}</span>
+                        <h3 style={{ margin: 0, color: '#1e293b', fontSize: '1.1rem', fontWeight: 600 }}>Real Financial Overview</h3>
+                        <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Live data from API</span>
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                        {/* Total Income */}
+                        {/* Total Expected Revenue */}
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.2rem', backgroundColor: '#f8fafc', borderRadius: '8px' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#3b82f6' }}></div>
+                                <span style={{ fontWeight: '500', color: '#1e293b' }}>Total Expected Revenue</span>
+                            </div>
+                            <span style={{ fontWeight: '700', color: '#1d4ed8', fontSize: '1.1rem' }}>{formatCurrency(totalExpectedRevenue)}</span>
+                        </div>
+
+                        {/* Collected Revenue */}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.2rem', backgroundColor: '#f0fdf4', borderRadius: '8px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#22c55e' }}></div>
-                                <span style={{ fontWeight: '500', color: '#1e293b' }}>Total Income</span>
+                                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10b981' }}></div>
+                                <span style={{ fontWeight: '500', color: '#1e293b' }}>Collected Revenue</span>
                             </div>
-                            <span style={{ fontWeight: '700', color: '#15803d', fontSize: '1.1rem' }}>{formatCurrency(totalIncome)}</span>
+                            <span style={{ fontWeight: '700', color: '#15803d', fontSize: '1.1rem' }}>{formatCurrency(collectedRevenue)}</span>
                         </div>
 
-                        {/* Total Expenses -> Total Intervention */}
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.2rem', backgroundColor: '#fef2f2', borderRadius: '8px' }}>
+                        {/* Outstanding Revenue */}
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.2rem', backgroundColor: '#fffbeb', borderRadius: '8px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#ef4444' }}></div>
-                                <span style={{ fontWeight: '500', color: '#1e293b' }}>Total Intervention</span>
+                                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#f59e0b' }}></div>
+                                <span style={{ fontWeight: '500', color: '#1e293b' }}>Outstanding Balance</span>
                             </div>
-                            <span style={{ fontWeight: '700', color: '#b91c1c', fontSize: '1.2rem' }}>{pendingJobs}</span>
-                        </div>
-
-                        {/* Net Cash Flow -> Total Users */}
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.2rem', backgroundColor: '#f8fafc', borderRadius: '8px', marginTop: '0.5rem' }}>
-                            <span style={{ fontWeight: '600', color: '#1e293b' }}>Total Users</span>
-                            <span style={{ fontWeight: 'bold', color: '#3b82f6', fontSize: '1.2rem' }}>
-                                {(stats.clients || 0) + (stats.staff || 0)}
-                            </span>
+                            <span style={{ fontWeight: '700', color: '#b45309', fontSize: '1.2rem' }}>{formatCurrency(outstandingRevenue)}</span>
                         </div>
                     </div>
                 </div>
 
-                {/* Expense Breakdown Pie Chart */}
+                {/* Revenue Breakdown Pie Chart */}
                 <div className="card" style={{ padding: '1.5rem', backgroundColor: 'white', borderRadius: '8px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }}>
-                    <h3 style={{ marginBottom: '1rem', color: '#1e293b', fontSize: '1.1rem', fontWeight: 600 }}>Expense Breakdown</h3>
+                    <h3 style={{ marginBottom: '1rem', color: '#1e293b', fontSize: '1.1rem', fontWeight: 600 }}>Revenue Breakdown</h3>
                     <div style={{ width: '100%', height: 250, display: 'flex', justifyContent: 'center' }}>
-                        <ResponsiveContainer width="100%" height="100%">
-                            <PieChart>
-                                <Pie
-                                    data={expenseData}
-                                    cx="50%"
-                                    cy="50%"
-                                    innerRadius={0}
-                                    outerRadius={100}
-                                    paddingAngle={2}
-                                    dataKey="value"
-                                    stroke="white"
-                                    strokeWidth={2}
-                                >
-                                    {expenseData.map((entry, index) => (
-                                        <Cell key={`cell-${index}`} fill={entry.fill} />
-                                    ))}
-                                </Pie>
-                                <RechartsTooltip
-                                    formatter={(value, name) => [`${formatCurrency(value)}`, name]}
-                                    contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                                />
-                            </PieChart>
-                        </ResponsiveContainer>
+                        {revenueData.length > 0 ? (
+                            <ResponsiveContainer width="100%" height="100%">
+                                <PieChart>
+                                    <Pie
+                                        data={revenueData}
+                                        cx="50%"
+                                        cy="50%"
+                                        innerRadius={0}
+                                        outerRadius={100}
+                                        paddingAngle={2}
+                                        dataKey="value"
+                                        stroke="white"
+                                        strokeWidth={2}
+                                    >
+                                        {revenueData.map((entry, index) => (
+                                            <Cell key={`cell-${index}`} fill={entry.fill} />
+                                        ))}
+                                    </Pie>
+                                    <RechartsTooltip
+                                        formatter={(value, name) => [`${formatCurrency(value)}`, name]}
+                                        contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+                                    />
+                                </PieChart>
+                            </ResponsiveContainer>
+                        ) : (
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: '#94a3b8' }}>
+                                No financial data available yet.
+                            </div>
+                        )}
                     </div>
 
                     {/* Pie Chart Legend */}
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginTop: '1rem' }}>
-                        {expenseData.map((item, idx) => (
-                            <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
-                                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: item.fill, marginTop: '0.35rem' }}></div>
-                                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                                    <span style={{ fontSize: '0.85rem', color: '#475569', fontWeight: '500' }}>{item.name}</span>
-                                    <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-                                        {Math.round((item.value / totalExpenses) * 100)}% • {formatCurrency(item.value)}
-                                    </span>
+                    {revenueData.length > 0 && (
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginTop: '1rem' }}>
+                            {revenueData.map((item, idx) => (
+                                <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
+                                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: item.fill, marginTop: '0.35rem' }}></div>
+                                    <div style={{ display: 'flex', flexDirection: 'column' }}>
+                                        <span style={{ fontSize: '0.85rem', color: '#475569', fontWeight: '500' }}>{item.name}</span>
+                                        <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                                            {Math.round((item.value / (totalExpectedRevenue + cancelledRevenue)) * 100)}% • {formatCurrency(item.value)}
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
-                        ))}
-                    </div>
+                            ))}
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

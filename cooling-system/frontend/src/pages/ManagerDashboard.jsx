@@ -15,26 +15,34 @@ const ManagerDashboard = () => {
                 const response = await api.get('/users');
                 const techUsers = response.data
                     .filter(user => user.role === 'TECHNICIAN')
-                    .map(user => ({
-                        id: user.id,
-                        name: user.fullName || user.username,
-                        jobsDone: 'N/A', // Removed mock randomizer
-                        rating: 'N/A', // Removed mock randomizer
-                        status: user.status || 'Active'
-                    }));
+                    .map(user => {
+                        // Calculate real jobs done by this technician from bookings data
+                        const jobsDoneReal = bookings ? bookings.filter(b => b.technician?.id === user.id && b.status === 'COMPLETED').length : 0;
+                        return {
+                            id: user.id,
+                            name: user.fullName || user.username,
+                            jobsDone: jobsDoneReal,
+                            rating: 'N/A', // Assuming no rating system yet
+                            status: user.status || 'Active'
+                        };
+                    });
                 setTechnicians(techUsers);
             } catch (error) {
                 console.error('Error fetching technicians:', error);
             }
         };
         fetchTechnicians();
-    }, []);
+    }, [bookings]);
 
-    // Calculate Dynamic KPIs
+    // Calculate Dynamic KPIs based on REAL values
     const activeJobsCount = bookings ? bookings.filter(b => b.status === 'PENDING' || b.status === 'SCHEDULED' || b.status === 'IN_PROGRESS').length : 0;
 
-    const totalRevenue = invoices ? invoices
+    const totalRevenuePaid = invoices ? invoices
         .filter(inv => inv.status === 'PAID')
+        .reduce((sum, inv) => sum + parseFloat(inv.amount || 0), 0) : 0;
+
+    const totalRevenueOutstanding = invoices ? invoices
+        .filter(inv => inv.status !== 'PAID' && inv.status !== 'CANCELLED')
         .reduce((sum, inv) => sum + parseFloat(inv.amount || 0), 0) : 0;
 
     // Use recent bookings as alerts/activity
@@ -47,7 +55,8 @@ const ManagerDashboard = () => {
             {/* KPI Cards */}
             <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '2rem' }}>
                 <ColorfulCard title="Active Jobs" value={activeJobsCount} bgColor="#f39c12" icon={Briefcase} />
-                <ColorfulCard title="Revenue (Paid)" value={`$${totalRevenue.toFixed(2)}`} bgColor="#2ecc71" icon={DollarSign} />
+                <ColorfulCard title="Revenue (Paid)" value={`$${totalRevenuePaid.toFixed(2)}`} bgColor="#2ecc71" icon={DollarSign} />
+                <ColorfulCard title="Outstanding Revenue" value={`$${totalRevenueOutstanding.toFixed(2)}`} bgColor="#e74c3c" icon={DollarSign} />
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem' }}>
@@ -58,7 +67,7 @@ const ManagerDashboard = () => {
                         <thead>
                             <tr style={{ textAlign: 'left', borderBottom: '1px solid #eee' }}>
                                 <th style={{ padding: '0.5rem' }}>Technician</th>
-                                <th style={{ padding: '0.5rem' }}>Jobs Done</th>
+                                <th style={{ padding: '0.5rem' }}>Completed Jobs</th>
                                 <th style={{ padding: '0.5rem' }}>Avg Rating</th>
                                 <th style={{ padding: '0.5rem' }}>Status</th>
                             </tr>
