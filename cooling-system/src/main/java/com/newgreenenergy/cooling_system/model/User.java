@@ -29,6 +29,12 @@ public class User {
 
     private Boolean active = true;
 
+    @Transient
+    private String phone;
+
+    @Transient
+    private String address;
+
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private Client client;
 }

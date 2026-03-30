@@ -90,10 +90,10 @@ const Clients = () => {
                                 </td>
                                 <td style={{ padding: '1rem' }}>
                                     <div style={{ color: '#475569' }}>{client.email}</div>
-                                    <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>{client.phone || '-'}</div>
+                                    <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>{client.client?.phone || client.phone || '-'}</div>
                                 </td>
                                 <td style={{ padding: '1rem', color: '#64748b' }}>
-                                    {client.address || '-'}
+                                    {client.client?.address || client.address || '-'}
                                 </td>
                                 <td style={{ padding: '1rem' }}>
                                     <button
@@ -156,11 +156,11 @@ const Clients = () => {
                                     </div>
                                     <div>
                                         <label style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.25rem' }}>Phone</label>
-                                        <div style={{ color: '#1e293b', fontWeight: '500' }}>{selectedClient.phone || 'N/A'}</div>
+                                        <div style={{ color: '#1e293b', fontWeight: '500' }}>{selectedClient.client?.phone || selectedClient.phone || 'N/A'}</div>
                                     </div>
                                     <div style={{ gridColumn: 'span 2' }}>
                                         <label style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.25rem' }}>Address</label>
-                                        <div style={{ color: '#1e293b', fontWeight: '500' }}>{selectedClient.address || '-'}</div>
+                                        <div style={{ color: '#1e293b', fontWeight: '500' }}>{selectedClient.client?.address || selectedClient.address || '-'}</div>
                                     </div>
                                 </div>
                             </div>
@@ -223,7 +223,7 @@ const Clients = () => {
                                             <tr key={payment.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
                                                 <td style={{ padding: '0.75rem 0', fontFamily: 'monospace', color: '#64748b' }}>{payment.id}</td>
                                                 <td style={{ padding: '0.75rem 0', color: '#64748b' }}>{payment.date || payment.issueDate || '-'}</td>
-                                                <td style={{ padding: '0.75rem 0', fontWeight: '600', color: '#334155' }}>${parseFloat(payment.amount || 0).toFixed(2)}</td>
+                                                <td style={{ padding: '0.75rem 0', fontWeight: '600', color: '#334155' }}>XAF {parseFloat(payment.amount || 0).toFixed(2)}</td>
                                                 <td style={{ padding: '0.75rem 0' }}>
                                                     <span style={{
                                                         padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '600',

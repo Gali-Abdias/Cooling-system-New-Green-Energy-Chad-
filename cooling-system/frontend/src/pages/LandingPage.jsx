@@ -1,9 +1,14 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import logo from '../assets/logo.png';
+import { Globe, Moon, Sun } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 
 const LandingPage = () => {
     const navigate = useNavigate();
+    const { language, toggleLanguage, t } = useLanguage();
+    const { theme, toggleTheme } = useTheme();
 
     return (
         <div style={{ fontFamily: 'var(--font-sans)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -13,7 +18,7 @@ const LandingPage = () => {
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 padding: '1.5rem 2rem',
-                backgroundColor: 'white',
+                backgroundColor: 'var(--color-surface)',
                 boxShadow: '0 2px 10px rgba(0,0,0,0.05)'
             }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -24,16 +29,31 @@ const LandingPage = () => {
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
-                    <a href="#" style={{ color: 'var(--text)', fontWeight: '500' }}>Home</a>
-                    <a href="#features" style={{ color: 'var(--text)', fontWeight: '500' }}>Services</a>
-                    <a href="#about" style={{ color: 'var(--text)', fontWeight: '500' }}>About Us</a>
-                    <a href="#contact" style={{ color: 'var(--text)', fontWeight: '500' }}>Contact</a>
+                    <a href="#" style={{ color: 'var(--color-text-main)', fontWeight: '500' }}>{t('landing_page.home')}</a>
+                    <a href="#features" style={{ color: 'var(--color-text-main)', fontWeight: '500' }}>{t('landing_page.services')}</a>
+                    <a href="#about" style={{ color: 'var(--color-text-main)', fontWeight: '500' }}>{t('landing_page.about_us')}</a>
+                    <a href="#contact" style={{ color: 'var(--color-text-main)', fontWeight: '500' }}>{t('landing_page.contact')}</a>
+                    
+                    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginLeft: '1rem' }}>
+                        <button onClick={toggleLanguage} style={{
+                            background: 'transparent', border: '1px solid var(--color-border)', borderRadius: '6px',
+                            padding: '0.4rem 0.8rem', color: 'var(--color-text-main)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer'
+                        }}>
+                            <Globe size={18} /> {language.toUpperCase()}
+                        </button>
+                        <button onClick={toggleTheme} style={{
+                            background: 'transparent', border: '1px solid var(--color-border)', borderRadius: '6px',
+                            padding: '0.4rem 0.8rem', color: 'var(--color-text-main)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer'
+                        }}>
+                            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+                        </button>
+                    </div>
                     <button
                         onClick={() => navigate('/login')}
                         className="btn btn-primary"
                         style={{ borderRadius: '2rem', padding: '0.6rem 1.5rem' }}
                     >
-                        Login Portal
+                        {t('landing_page.login_portal')}
                     </button>
                 </div>
             </nav>
@@ -94,23 +114,23 @@ const LandingPage = () => {
                                 lineHeight: '1.1',
                                 fontWeight: '700',
                                 marginBottom: '1rem',
-                                color: 'var(--primary-600)',
+                                color: 'var(--color-primary)', /* Dark mode compatible replacement for primary-600 */
                             }}>
-                                Cooling and Air-Conditioning <br /> Installation Management System
+                                {t('landing_page.headline_pt1')} <br /> {t('landing_page.headline_pt2')}
                             </h1>
                             <h2 style={{
                                 fontSize: '2rem',
                                 fontWeight: '800',
-                                color: 'var(--slate-700)',
+                                color: 'var(--color-text-main)', /* Make sure subtitle relies on theme */
                                 margin: 0,
                                 marginBottom: '1rem'
                             }}>
-                                Made Simple
+                                {t('landing_page.subheadline')}
                             </h2>
                         </div>
 
-                        <p style={{ fontSize: '1.125rem', color: 'var(--text-scnd)', marginBottom: '1rem', lineHeight: '1.6' }}>
-                            A comprehensive solution connecting technicians, clients, and managers in one platform to streamline your refrigeration service operations.
+                        <p style={{ fontSize: '1.125rem', color: 'var(--color-text-muted)', marginBottom: '1rem', lineHeight: '1.6' }}>
+                            {t('landing_page.description')}
                         </p>
 
                         <div style={{ display: 'flex', gap: '1rem' }}>
@@ -124,20 +144,23 @@ const LandingPage = () => {
                                     fontWeight: '600'
                                 }}
                             >
-                                Get Started
+                                {t('landing_page.get_started')}
                             </button>
                             <button
-                                className="btn btn-primary"
+                                className="btn"
                                 style={{
                                     padding: '0.875rem 2.5rem',
                                     fontSize: '1rem',
                                     borderRadius: '50px',
                                     fontWeight: '600',
                                     backgroundColor: '#4b5563',
-                                    borderColor: '#4b5563'
+                                    color: 'white',
+                                    borderColor: '#4b5563',
+                                    border: 'none',
+                                    cursor: 'pointer'
                                 }}
                             >
-                                See Demo
+                                {t('landing_page.see_demo')}
                             </button>
                         </div>
                     </div>

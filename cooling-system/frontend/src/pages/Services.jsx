@@ -102,7 +102,7 @@ const Services = () => {
                             </div>
                             <div style={{ marginBottom: '1rem' }}>
                                 <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Price</label>
-                                <input type="text" name="price" value={formData.price} onChange={handleChange} placeholder="$0.00"
+                                <input type="text" name="price" value={formData.price} onChange={handleChange} placeholder="XAF 0.00"
                                     style={{ width: '100%', padding: '0.5rem', border: '1px solid #e2e8f0', borderRadius: '0.25rem' }} />
                             </div>
                             <div style={{ marginBottom: '1.5rem' }}>

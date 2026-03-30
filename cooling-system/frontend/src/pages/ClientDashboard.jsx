@@ -2,6 +2,7 @@ import React from 'react';
 import { useOutletContext, useNavigate } from 'react-router-dom';
 import { useServices } from '../context/ServiceContext';
 import { useBilling } from '../context/BillingContext';
+import { useLanguage } from '../context/LanguageContext';
 
 import { Bell, Wrench } from 'lucide-react';
 
@@ -13,6 +14,7 @@ const ClientDashboard = () => {
     // Dynamic Data
     const { bookings } = useServices();
     const { invoices } = useBilling();
+    const { t } = useLanguage();
 
     // Calculations
     const activeServices = bookings ? bookings.filter(b => b.status !== 'COMPLETED' && b.status !== 'CANCELLED').length : 0;
@@ -22,14 +24,14 @@ const ClientDashboard = () => {
         const notifs = [];
         if (invoices && invoices.length > 0) {
             const unpaid = invoices.filter(i => i.status !== 'PAID');
-            if (unpaid.length > 0) notifs.push(`• You have ${unpaid.length} unpaid invoice(s)`);
+            if (unpaid.length > 0) notifs.push(`• You have ${unpaid.length} unpaid invoice(s)`); // Needs specialized i18n later
         }
         if (bookings && bookings.length > 0) {
             const recent = bookings[bookings.length - 1];
-            notifs.push(`• Request "${recent.serviceName}" is ${recent.status}`);
+            notifs.push(`• Request "${recent.serviceName}" is ${t(`status.${recent.status}`)}`);
         }
         if (notifs.length === 0) {
-            notifs.push("• No new notifications");
+            notifs.push(`• ${t('client_dashboard.no_recent_activity')}`);
         }
         return notifs.slice(0, 3);
     };
@@ -40,8 +42,8 @@ const ClientDashboard = () => {
         <div>
             <header style={{ marginBottom: '2.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                    <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginBottom: '0.5rem' }}>Welcome back, {user.fullName ? user.fullName.split(' ')[0] : 'Client'}! 👋</h1>
-                    <p style={{ color: '#64748b' }}>Here's what's happening with your cooling systems today.</p>
+                    <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>{t('client_dashboard.welcome')}, {user.fullName ? user.fullName.split(' ')[0] : 'Client'}! 👋</h1>
+                    <p style={{ color: 'var(--color-text-muted)' }}>{t('client_dashboard.manage_services')}</p>
                 </div>
                 <button
                     onClick={() => navigate('/client/services')}
@@ -84,10 +86,10 @@ const ClientDashboard = () => {
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
                         <div style={{ padding: '0.6rem', backgroundColor: 'rgba(255, 255, 255, 0.2)', borderRadius: '12px', display: 'flex' }}><Wrench size={26} color="white" /></div>
-                        <span style={{ fontSize: '1.1rem', fontWeight: '500' }}>My Services</span>
+                        <span style={{ fontSize: '1.1rem', fontWeight: '500' }}>{t('client_dashboard.active_contracts')}</span>
                     </div>
-                    <h2 style={{ fontSize: '3rem', fontWeight: '800', margin: 0, letterSpacing: '-0.02em' }}>{activeServices} Active</h2>
-                    <span style={{ fontSize: '0.9rem', opacity: 0.9 }}>View service status</span>
+                    <h2 style={{ fontSize: '3rem', fontWeight: '800', margin: 0, letterSpacing: '-0.02em' }}>{activeServices}</h2>
+                    <span style={{ fontSize: '0.9rem', opacity: 0.9 }}>{t('client_dashboard.status')}</span>
                 </div>
 
                 {/* Amber Card - Notifications */}
@@ -105,9 +107,9 @@ const ClientDashboard = () => {
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
                         <div style={{ padding: '0.6rem', backgroundColor: 'rgba(255, 255, 255, 0.2)', borderRadius: '12px', display: 'flex' }}><Bell size={26} color="white" /></div>
-                        <span style={{ fontSize: '1.1rem', fontWeight: '500' }}>Notifications</span>
+                        <span style={{ fontSize: '1.1rem', fontWeight: '500' }}>{t('client_dashboard.recent_activity')}</span>
                     </div>
-                    <h2 style={{ fontSize: '2.5rem', fontWeight: '800', margin: 0 }}>{notifications[0] === "• No new notifications" ? 0 : notifications.length} New</h2>
+                    <h2 style={{ fontSize: '2.5rem', fontWeight: '800', margin: 0 }}>{notifications[0] === '• ' + t('client_dashboard.no_recent_activity') ? 0 : notifications.length}</h2>
                     <div style={{ marginTop: '0.75rem', fontSize: '0.95rem', opacity: 0.95, backgroundColor: 'rgba(0, 0, 0, 0.15)', padding: '0.75rem', borderRadius: '8px', minHeight: '60px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
                         {notifications.map((notif, idx) => (
                             <div key={idx} style={{ marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -120,22 +122,21 @@ const ClientDashboard = () => {
             </div>
 
             {/* Chart Section */}
-            <div style={{ backgroundColor: 'white', borderRadius: '16px', padding: '2rem', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)', border: '1px solid #f1f5f9' }}>
+            <div style={{ backgroundColor: 'var(--color-surface)', borderRadius: '16px', padding: '2rem', boxShadow: 'var(--shadow-sm)', border: '1px solid var(--color-border)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#1e293b', margin: 0 }}>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--color-text-main)', margin: 0 }}>
                         Equipment Performance
                     </h3>
-                    <select style={{ padding: '0.5rem', borderRadius: '6px', border: '1px solid #e2e8f0', color: '#64748b' }}>
+                    <select style={{ padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--color-border)', color: 'var(--color-text-main)', backgroundColor: 'var(--color-surface)' }}>
                         <option>Last 7 Days</option>
                         <option>Last 30 Days</option>
                     </select>
                 </div>
 
-                {/* Chart Container - Added Position Relative to fix overlap bug */}
                 <div style={{ height: '350px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-around', paddingBottom: '2rem', position: 'relative', marginLeft: '3rem' }}>
 
                     {/* Y Axis Labels */}
-                    <div style={{ position: 'absolute', left: '-40px', bottom: '32px', top: '0', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', color: '#94a3b8', fontSize: '0.8rem', textAlign: 'right', width: '30px' }}>
+                    <div style={{ position: 'absolute', left: '-40px', bottom: '32px', top: '0', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', color: 'var(--color-text-muted)', fontSize: '0.8rem', textAlign: 'right', width: '30px' }}>
                         <span>100%</span>
                         <span>75%</span>
                         <span>50%</span>
@@ -145,7 +146,7 @@ const ClientDashboard = () => {
 
                     {/* Grid Lines */}
                     <div style={{ position: 'absolute', left: '0', right: '0', top: '0', bottom: '32px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', pointerEvents: 'none' }}>
-                        {[1, 2, 3, 4, 5].map(i => <div key={i} style={{ borderBottom: '1px dashed #e2e8f0', width: '100%', height: '1px' }}></div>)}
+                        {[1, 2, 3, 4, 5].map(i => <div key={i} style={{ borderBottom: '1px dashed var(--color-border)', width: '100%', height: '1px' }}></div>)}
                     </div>
 
                     {/* Bars with Gradients */}
@@ -186,7 +187,7 @@ const Bar = ({ label, val1, val2, highlight }) => (
                 transition: 'height 0.5s ease-out 0.1s'
             }}></div>
         </div>
-        <span style={{ fontSize: '0.85rem', color: highlight ? '#1e293b' : '#94a3b8', fontWeight: highlight ? '600' : '400' }}>{label}</span>
+        <span style={{ fontSize: '0.85rem', color: highlight ? 'var(--color-text-main)' : 'var(--color-text-muted)', fontWeight: highlight ? '600' : '400' }}>{label}</span>
     </div>
 );
 

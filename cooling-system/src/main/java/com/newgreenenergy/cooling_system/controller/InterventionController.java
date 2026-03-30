@@ -44,7 +44,9 @@ public class InterventionController {
         try {
             return ResponseEntity.ok(interventionService.updateIntervention(id, intervention));
         } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
+            System.err.println("Backend Exception caught during PUT /interventions/" + id + ": " + e.getMessage());
+            e.printStackTrace();
+            return ResponseEntity.badRequest().header("X-Error-Reason", e.getMessage() != null ? e.getMessage().replace('\n', ' ') : "Unknown Error").build();
         }
     }
 

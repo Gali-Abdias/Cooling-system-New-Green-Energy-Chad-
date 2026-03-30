@@ -1,17 +1,21 @@
 import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Wrench, Users, HardHat, FileText, CircleDollarSign, ShieldCheck, User } from 'lucide-react';
+import { LayoutDashboard, Wrench, Users, HardHat, FileText, CircleDollarSign, ShieldCheck, User, Moon, Sun, Globe } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 
 const AdminLayout = () => {
     const location = useLocation();
+    const { theme, toggleTheme } = useTheme();
+    const { language, toggleLanguage, t } = useLanguage();
 
     const navItems = [
-        { path: '/admin', label: 'Dashboard', icon: <LayoutDashboard size={20} /> },
-        { path: '/admin/services', label: 'Services', icon: <Wrench size={20} /> },
-        { path: '/admin/clients', label: 'Clients', icon: <Users size={20} /> },
-        { path: '/admin/technicians', label: 'Technicians', icon: <HardHat size={20} /> },
-        { path: '/admin/contracts', label: 'Contracts', icon: <FileText size={20} /> },
-        { path: '/admin/finance', label: 'Finance', icon: <CircleDollarSign size={20} /> },
+        { path: '/admin', label: t('nav.dashboard'), icon: <LayoutDashboard size={20} /> },
+        { path: '/admin/services', label: t('nav.services'), icon: <Wrench size={20} /> },
+        { path: '/admin/clients', label: t('nav.clients'), icon: <Users size={20} /> },
+        { path: '/admin/technicians', label: t('nav.technicians'), icon: <HardHat size={20} /> },
+        { path: '/admin/contracts', label: t('nav.contracts'), icon: <FileText size={20} /> },
+        { path: '/admin/finance', label: t('nav.finance'), icon: <CircleDollarSign size={20} /> },
         { path: '/admin/management', label: 'System Admin', icon: <ShieldCheck size={20} /> },
         { path: '/admin/profile', label: 'Profile', icon: <User size={20} /> },
     ];
@@ -133,46 +137,75 @@ const AdminLayout = () => {
             </aside>
 
             {/* Main Content */}
-            <main style={{ flex: 1, padding: '2rem', backgroundColor: '#f1f5f9' }}>
+            <main style={{ flex: 1, padding: '2rem', backgroundColor: 'var(--color-bg-app)' }}>
                 <header style={{
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     marginBottom: '2rem'
                 }}>
-                    <h1 style={{ margin: 0, color: '#1e293b' }}>
+                    <h1 style={{ margin: 0, color: 'var(--color-text-main)' }}>
                         {navItems.find(i => i.path === location.pathname)?.label || 'Administration'}
                     </h1>
-                    <div style={{ display: 'flex', gap: '1rem' }}>
+                    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                        <button onClick={toggleLanguage} className="btn" style={{
+                            backgroundColor: 'var(--color-surface)',
+                            border: '1px solid var(--color-border)',
+                            borderRadius: '6px',
+                            padding: '0.4rem 1rem',
+                            color: 'var(--color-text-main)',
+                            fontWeight: '600',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem',
+                            cursor: 'pointer'
+                        }}>
+                            <Globe size={18} /> {language.toUpperCase()}
+                        </button>
+                        <button onClick={toggleTheme} className="btn" style={{
+                            backgroundColor: 'var(--color-surface)',
+                            border: '1px solid var(--color-border)',
+                            borderRadius: '6px',
+                            padding: '0.4rem 1rem',
+                            color: 'var(--color-text-main)',
+                            fontWeight: '600',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem',
+                            cursor: 'pointer'
+                        }}>
+                            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+                        </button>
+                        
                         <Link to="/admin/logs" className="btn" style={{
-                            backgroundColor: 'white',
-                            border: '1px solid #e2e8f0',
+                            backgroundColor: 'var(--color-surface)',
+                            border: '1px solid var(--color-border)',
                             borderRadius: '6px',
                             padding: '0.4rem 1rem',
                             textDecoration: 'none',
-                            color: '#2563eb', // Blue text for Logs
+                            color: 'var(--color-primary)', // Link text mapped to CSS vars
                             fontWeight: '600',
                             transition: 'all 0.2s',
-                            boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+                            boxShadow: 'var(--shadow-xs)'
                         }}
-                            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc' }}
-                            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'white' }}>
-                            Logs
+                            onMouseEnter={(e) => { e.currentTarget.style.filter = 'brightness(0.95)' }}
+                            onMouseLeave={(e) => { e.currentTarget.style.filter = 'none' }}>
+                            {t('nav.logs')}
                         </Link>
                         <Link to="/admin/settings" className="btn" style={{
-                            backgroundColor: 'white',
-                            border: '1px solid #e2e8f0',
+                            backgroundColor: 'var(--color-surface)',
+                            border: '1px solid var(--color-border)',
                             borderRadius: '6px',
                             padding: '0.4rem 1rem',
                             textDecoration: 'none',
-                            color: '#2563eb', // Blue text for Settings
+                            color: 'var(--color-primary)', // Link text mapped to CSS vars
                             fontWeight: '600',
                             transition: 'all 0.2s',
-                            boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+                            boxShadow: 'var(--shadow-xs)'
                         }}
-                            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc' }}
-                            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'white' }}>
-                            Settings
+                            onMouseEnter={(e) => { e.currentTarget.style.filter = 'brightness(0.95)' }}
+                            onMouseLeave={(e) => { e.currentTarget.style.filter = 'none' }}>
+                            {t('nav.settings')}
                         </Link>
                     </div>
                 </header>

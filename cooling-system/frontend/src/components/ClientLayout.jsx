@@ -1,11 +1,14 @@
 import React from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-
-import { LayoutDashboard, Wrench, CalendarCheck, FileText, CircleDollarSign, User, LogOut } from 'lucide-react';
+import { LayoutDashboard, Wrench, CalendarCheck, FileText, CircleDollarSign, User, LogOut, Moon, Sun, Globe } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 
 const ClientLayout = () => {
     const navigate = useNavigate();
     const location = useLocation();
+    const { theme, toggleTheme } = useTheme();
+    const { language, toggleLanguage, t } = useLanguage();
     // In a real app, user might be in context, but here we can try to get it from location state or default
     // Retrieve user from localStorage since location.state is erased on hard reload
     let parsedUser = { fullName: 'Client User', username: 'Guest' };
@@ -26,16 +29,16 @@ const ClientLayout = () => {
     };
 
     const navItems = [
-        { path: '/client', label: 'Dashboard', icon: <LayoutDashboard size={20} /> },
-        { path: '/client/services', label: 'Services Catalogue', icon: <Wrench size={20} /> },
-        { path: '/client/bookings', label: 'My Services', icon: <CalendarCheck size={20} /> },
-        { path: '/client/contracts', label: 'Maintenance Contracts', icon: <FileText size={20} /> },
-        { path: '/client/billing', label: 'Billing & Invoices', icon: <CircleDollarSign size={20} /> },
-        { path: '/client/profile', label: 'Profile Settings', icon: <User size={20} /> },
+        { path: '/client', label: t('nav.dashboard'), icon: <LayoutDashboard size={20} /> },
+        { path: '/client/services', label: t('nav.services'), icon: <Wrench size={20} /> },
+        { path: '/client/bookings', label: t('nav.interventions'), icon: <CalendarCheck size={20} /> },
+        { path: '/client/contracts', label: t('nav.contracts'), icon: <FileText size={20} /> },
+        { path: '/client/billing', label: t('nav.billing'), icon: <CircleDollarSign size={20} /> },
+        { path: '/client/profile', label: t('nav.settings'), icon: <User size={20} /> },
     ];
 
     return (
-        <div style={{ display: 'flex', height: '100vh', fontFamily: "'Inter', 'Segoe UI', sans-serif", backgroundColor: '#f3f4f6' }}>
+        <div style={{ display: 'flex', height: '100vh', fontFamily: "'Inter', 'Segoe UI', sans-serif", backgroundColor: 'var(--color-bg-app)' }}>
 
             {/* Sidebar */}
             <div style={{
@@ -118,8 +121,40 @@ const ClientLayout = () => {
             </div>
 
             {/* Main Content */}
-            <div style={{ flex: 1, padding: '2.5rem', overflowY: 'auto' }}>
-                <Outlet context={{ user }} />
+            <div style={{ flex: 1, padding: '2.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginBottom: '1.5rem' }}>
+                    <button onClick={toggleLanguage} className="btn" style={{
+                        backgroundColor: 'var(--color-surface)',
+                        border: '1px solid var(--color-border)',
+                        borderRadius: '6px',
+                        padding: '0.4rem 1rem',
+                        color: 'var(--color-text-main)',
+                        fontWeight: '600',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                        cursor: 'pointer'
+                    }}>
+                        <Globe size={18} /> {language.toUpperCase()}
+                    </button>
+                    <button onClick={toggleTheme} className="btn" style={{
+                        backgroundColor: 'var(--color-surface)',
+                        border: '1px solid var(--color-border)',
+                        borderRadius: '6px',
+                        padding: '0.4rem 1rem',
+                        color: 'var(--color-text-main)',
+                        fontWeight: '600',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                        cursor: 'pointer'
+                    }}>
+                        {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+                    </button>
+                </div>
+                <div style={{ flex: 1 }}>
+                    <Outlet context={{ user }} />
+                </div>
             </div>
         </div>
     );

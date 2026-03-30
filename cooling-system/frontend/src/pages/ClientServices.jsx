@@ -62,14 +62,14 @@ const ClientServices = () => {
             const interventionResponse = await api.post('/interventions', interventionPayload);
             const savedIntervention = interventionResponse.data;
 
-            // 2. The backend running on the server auto-generates an invoice for $100.00 right now.
+            // 2. The backend running on the server auto-generates an invoice for XAF 100.00 right now.
             // Since we can't restart the backend to deploy the dynamic price code, 
             // we will fetch the auto-generated invoice and update it with a PUT request.
             try {
-                // Parse price from string (e.g., "$200 - $500" -> 200, "$120" -> 120, "Variable" -> 100)
+                // Parse price from string (e.g., "XAF 200 - XAF 500" -> 200, "XAF 120" -> 120, "Variable" -> 100)
                 let actualAmount = 100.00;
                 if (serviceToBook.price) {
-                    const priceMatch = serviceToBook.price.match(/\$(\d+(\.\d{1,2})?)/);
+                    const priceMatch = serviceToBook.price.match(/XAF\s*(\d+(\.\d{1,2})?)/);
                     if (priceMatch && priceMatch[1]) {
                         actualAmount = parseFloat(priceMatch[1]);
                     }
@@ -94,7 +94,7 @@ const ClientServices = () => {
                         notes: newlyGeneratedInvoice.notes || ('Invoice for: ' + serviceToBook.name)
                     };
                     
-                    // Update the invoice to fix the hardcoded $100 amount
+                    // Update the invoice to fix the hardcoded XAF 100 amount
                     await api.put(`/billing/invoices/${newlyGeneratedInvoice.id}`, updatePayload);
                 } else {
                     // Fallback to creating it if for some reason the backend didn't auto-create it

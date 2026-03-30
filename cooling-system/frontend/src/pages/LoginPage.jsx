@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { Eye, EyeOff } from 'lucide-react';
 import { auth } from '../services/api';
 import loginBg from '../assets/login-bg-v2.jpg';
 import logo from '../assets/logo.png';
@@ -10,6 +11,7 @@ const LoginPage = () => {
         email: '',
         password: ''
     });
+    const [showPassword, setShowPassword] = useState(false);
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -78,19 +80,19 @@ const LoginPage = () => {
             <div style={{
                 width: '100%',
                 maxWidth: '450px',
-                backgroundColor: 'transparent',
+                backgroundColor: 'var(--color-surface)', /* Use surface color for card background */
                 padding: '3rem 2rem',
                 borderRadius: '1rem',
-                boxShadow: 'none',
+                boxShadow: 'var(--shadow-lg)', /* Make it look like a card */
                 zIndex: 2,
                 margin: '1rem'
             }}>
                 <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
                     <img src={logo} alt="Logo" style={{ height: '70px', marginBottom: '1rem' }} />
-                    <h2 style={{ fontSize: '2rem', fontWeight: '700', color: 'var(--text)', marginBottom: '0.5rem' }}>
+                    <h2 style={{ fontSize: '2rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>
                         Welcome Back
                     </h2>
-                    <p style={{ color: 'var(--text-scnd)' }}>Please sign in to continue</p>
+                    <p style={{ color: 'var(--color-text-muted)' }}>Please sign in to continue</p>
                 </div>
 
                 {error && <div style={{ color: 'white', backgroundColor: '#ef4444', padding: '0.75rem', borderRadius: '0.5rem', marginBottom: '1.5rem', textAlign: 'center' }}>{error}</div>}
@@ -98,7 +100,7 @@ const LoginPage = () => {
 
                 <form onSubmit={handleSubmit} autoComplete="off">
                     <div style={{ marginBottom: '1.5rem' }}>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--text)' }}>Email or Username</label>
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Email or Username</label>
                         <div style={{ position: 'relative' }}>
                             <input
                                 type="text"
@@ -111,25 +113,26 @@ const LoginPage = () => {
                                     width: '100%',
                                     padding: '0.75rem 1rem 0.75rem 2.5rem',
                                     borderRadius: 'var(--radius-md)',
-                                    border: '1px solid #e2e8f0',
-                                    backgroundColor: '#f1f5f9', // Light blue-grey background
+                                    border: '1px solid var(--color-border)',
+                                    backgroundColor: 'var(--color-bg-app)', // Adapts to theme
+                                    color: 'var(--color-text-main)', // Ensure typed text is visible
                                     outline: 'none',
                                     fontSize: '1rem',
                                     transition: 'border-color 0.2s'
                                 }}
                                 required
                             />
-                            <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-scnd)' }}>
+                            <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--color-text-muted)' }}>
                                 👤
                             </span>
                         </div>
                     </div>
 
                     <div style={{ marginBottom: '1.5rem' }}>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--text)' }}>Password</label>
+                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Password</label>
                         <div style={{ position: 'relative' }}>
                             <input
-                                type="password"
+                                type={showPassword ? "text" : "password"}
                                 name="password"
                                 placeholder="Enter your password"
                                 value={formData.password}
@@ -147,17 +150,17 @@ const LoginPage = () => {
                                 }}
                                 required
                             />
-                            <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-scnd)' }}>
-
-                            </span>
-                            <span style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-scnd)', cursor: 'pointer' }}>
-
+                            <span 
+                                onClick={() => setShowPassword(!showPassword)}
+                                style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--color-text-muted)', cursor: 'pointer' }}
+                            >
+                                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                             </span>
                         </div>
                     </div>
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: 'var(--text-scnd)', fontSize: '0.9rem' }}>
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
                             <input type="checkbox" name="remember" style={{ width: 'auto' }} />
                             Remember me
                         </label>
@@ -173,8 +176,8 @@ const LoginPage = () => {
                     </button>
                 </form>
 
-                <div style={{ marginTop: '2rem', textAlign: 'center', fontSize: '0.9rem', color: 'var(--text-scnd)' }}>
-                    Don't have an account? <Link to="/client-signup" style={{ color: 'var(--primary)', fontWeight: '600', textDecoration: 'none' }}>sign up</Link>
+                <div style={{ marginTop: '2rem', textAlign: 'center', fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>
+                    Don't have an account? <Link to="/client-signup" style={{ color: 'var(--color-primary)', fontWeight: '600', textDecoration: 'none' }}>sign up</Link>
                 </div>
             </div>
         </div >

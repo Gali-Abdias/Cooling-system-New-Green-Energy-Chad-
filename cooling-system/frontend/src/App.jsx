@@ -24,6 +24,7 @@ import Billing from './pages/Billing';
 import Admin from './pages/Admin';
 import ManagerDashboard from './pages/ManagerDashboard';
 import ManagerProfile from './pages/ManagerProfile';
+import ManagerRequests from './pages/ManagerRequests';
 import TechnicianLayout from './components/TechnicianLayout';
 import TechnicianNotifications from './pages/TechnicianNotifications';
 import TechnicianJob from './pages/TechnicianJob';
@@ -36,10 +37,14 @@ import AdminProfile from './pages/AdminProfile';
 import Finance from './pages/Finance'; // Import Finance Page
 
 import { BillingProvider } from './context/BillingContext';
+import { ThemeProvider } from './context/ThemeContext';
+import { LanguageProvider } from './context/LanguageContext';
 
 function App() {
   return (
-    <BillingProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <BillingProvider>
       <Router>
         <Routes>
           <Route path="/" element={<LandingPage />} />
@@ -73,6 +78,7 @@ function App() {
           {/* Manager Portal Routes */}
           <Route path="/manager" element={<ManagerLayout />}>
             <Route index element={<ManagerDashboard />} />
+            <Route path="requests" element={<ManagerRequests />} />
             <Route path="clients" element={<Clients />} />
             <Route path="interventions" element={<Interventions />} />
             <Route path="inventory" element={<Inventory />} />
@@ -90,6 +96,8 @@ function App() {
         </Routes>
       </Router>
     </BillingProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }
 

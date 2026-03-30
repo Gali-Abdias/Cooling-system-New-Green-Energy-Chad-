@@ -44,6 +44,8 @@ public class UserService {
             newClient.setName(user.getFullName() != null && !user.getFullName().isEmpty() ? user.getFullName()
                     : user.getUsername());
             newClient.setEmail(user.getEmail());
+            newClient.setPhone(user.getPhone());
+            newClient.setAddress(user.getAddress());
             newClient.setType(ClientType.RESIDENTIAL); // Default to RESIDENTIAL
             newClient.setUser(user);
 
@@ -64,6 +66,12 @@ public class UserService {
                     user.setEmail(details.getEmail());
                     user.setRole(details.getRole());
                     user.setActive(details.getActive());
+                    
+                    if (user.getClient() != null) {
+                        if (details.getPhone() != null) user.getClient().setPhone(details.getPhone());
+                        if (details.getAddress() != null) user.getClient().setAddress(details.getAddress());
+                    }
+
                     return userRepository.save(user);
                 })
                 .orElseThrow(() -> new RuntimeException("User not found with id " + id));

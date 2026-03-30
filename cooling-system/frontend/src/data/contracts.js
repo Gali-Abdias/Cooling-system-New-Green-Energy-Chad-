@@ -24,7 +24,7 @@ const generateContract = (service, index) => ({
    Payment is due immediately upon completion of the service. Late payments may be subject to a 5% interest charge per month.
 
 4. CANCELLATION POLICY
-   Cancellations made less than 24 hours before the scheduled service time may incur a cancellation fee of $50.00.
+   Cancellations made less than 24 hours before the scheduled service time may incur a cancellation fee of XAF 50.00.
 
 5. LIABILITY
    The Service Provider shall not be liable for any pre-existing damages or issues unrelated to the specific service performed.
@@ -69,7 +69,7 @@ export const contractsData = [
    The Client agrees to provide safe and reasonable access to all equipment covered under this Agreement during normal business hours.
 
 5. PAYMENT TERMS
-   The annual fee of $2,500.00 is payable in full upon signing or in agreed-upon quarterly installments.
+   The annual fee of XAF 2,500.00 is payable in full upon signing or in agreed-upon quarterly installments.
 
 IN WITNESS WHEREOF, the parties have executed this Agreement on the date first above written.`
     },

@@ -190,7 +190,7 @@ const Contracts = () => {
                                     </span>
                                 </td>
                                 <td style={{ padding: '1rem', color: '#64748b' }}>{contract.endDate}</td>
-                                <td style={{ padding: '1rem', fontWeight: '600', color: '#334155' }}>${contract.price}</td>
+                                <td style={{ padding: '1rem', fontWeight: '600', color: '#334155' }}>XAF {contract.price}</td>
                                 <td style={{ padding: '1rem', display: 'flex', gap: '0.5rem' }}>
                                     <button
                                         className="btn btn-outline"
@@ -260,7 +260,7 @@ const Contracts = () => {
                                 <strong style={{ color: '#475569' }}>Client:</strong> <span style={{ color: '#1e293b', fontWeight: '600' }}>{viewContract.clientName || viewContract.client?.name}</span>
                             </div>
                             <div style={{ marginBottom: '0.5rem' }}>
-                                <strong style={{ color: '#475569' }}>Price:</strong> <span style={{ color: '#1e293b' }}>${viewContract.price}</span>
+                                <strong style={{ color: '#475569' }}>Price:</strong> <span style={{ color: '#1e293b' }}>XAF {viewContract.price}</span>
                             </div>
                         </div>
 
@@ -314,7 +314,7 @@ const Contracts = () => {
                                     </select>
                                 </div>
                                 <div>
-                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Price ($)</label>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Price (XAF)</label>
                                     <input required type="number" style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
                                         value={formData.price} onChange={e => setFormData({ ...formData, price: e.target.value })} />
                                 </div>

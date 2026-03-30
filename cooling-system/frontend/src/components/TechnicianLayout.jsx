@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Wrench, User, LogOut } from 'lucide-react';
+import { LayoutDashboard, Wrench, User, LogOut, Moon, Sun, Globe } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 
 const TechnicianLayout = () => {
     const location = useLocation();
     const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+    const { theme, toggleTheme } = useTheme();
+    const { language, toggleLanguage, t } = useLanguage();
 
     useEffect(() => {
         const handleResize = () => setIsMobile(window.innerWidth < 768);
@@ -13,9 +17,9 @@ const TechnicianLayout = () => {
     }, []);
 
     const navItems = [
-        { path: '/technician', label: 'Dashboard', icon: <LayoutDashboard size={20} /> },
-        { path: '/technician/job', label: 'My Job', icon: <Wrench size={20} /> },
-        { path: '/technician/profile', label: 'Profile', icon: <User size={20} /> },
+        { path: '/technician', label: t('nav.dashboard'), icon: <LayoutDashboard size={20} /> },
+        { path: '/technician/job', label: t('nav.interventions'), icon: <Wrench size={20} /> },
+        { path: '/technician/profile', label: t('nav.settings'), icon: <User size={20} /> },
     ];
 
     const [user, setUser] = useState(JSON.parse(localStorage.getItem('user')) || { fullName: 'Technician', username: 'Tech' });
@@ -31,7 +35,7 @@ const TechnicianLayout = () => {
     const getInitials = (name) => name ? name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2) : 'T';
 
     return (
-        <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', minHeight: '100vh', backgroundColor: '#f8fafc' }}>
+        <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', minHeight: '100vh', backgroundColor: 'var(--color-bg-app)' }}>
 
             {/* Desktop Sidebar */}
             {!isMobile && (
@@ -151,37 +155,60 @@ const TechnicianLayout = () => {
             {/* Mobile Top Bar */}
             {isMobile && (
                 <header style={{
-                    backgroundColor: '#0f172a',
-                    color: 'white',
+                    backgroundColor: 'var(--color-surface)',
+                    color: 'var(--color-text-main)',
                     padding: '1rem',
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
+                    borderBottom: '1px solid var(--color-border)',
                     position: 'sticky',
                     top: 0,
                     zIndex: 50
                 }}>
                     <div style={{ fontWeight: 'bold', fontSize: '1.2rem' }}>TechPortal</div>
-                    <button
-                        onClick={() => window.location.href = '/login'}
-                        style={{
-                            background: 'transparent',
-                            border: '1px solid rgba(255,255,255,0.3)',
-                            color: 'white',
-                            padding: '0.25rem 0.75rem',
-                            borderRadius: '4px',
-                            fontSize: '0.8rem',
-                            cursor: 'pointer'
-                        }}
-                    >
-                        Logout
-                    </button>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <button onClick={toggleLanguage} style={{ background: 'transparent', border: 'none', color: 'var(--color-text-main)', display: 'flex', alignItems: 'center' }}><Globe size={20} /></button>
+                        <button onClick={toggleTheme} style={{ background: 'transparent', border: 'none', color: 'var(--color-text-main)', display: 'flex', alignItems: 'center' }}>{theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}</button>
+                        <button
+                            onClick={() => window.location.href = '/login'}
+                            style={{
+                                background: 'transparent',
+                                border: '1px solid var(--color-border)',
+                                color: 'var(--color-text-main)',
+                                padding: '0.25rem 0.5rem',
+                                borderRadius: '4px',
+                                fontSize: '0.8rem',
+                                cursor: 'pointer'
+                            }}
+                        >
+                            Logout
+                        </button>
+                    </div>
                 </header>
             )}
 
             {/* Main Content */}
-            <main style={{ flex: 1, padding: isMobile ? '1rem' : '2rem', paddingBottom: isMobile ? '80px' : '2rem' }}>
-                <Outlet />
+            <main style={{ flex: 1, padding: isMobile ? '1rem' : '2rem', paddingBottom: isMobile ? '80px' : '2rem', display: 'flex', flexDirection: 'column' }}>
+                {!isMobile && (
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginBottom: '1.5rem' }}>
+                        <button onClick={toggleLanguage} className="btn" style={{
+                            backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '6px',
+                            padding: '0.3rem 0.8rem', color: 'var(--color-text-main)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer'
+                        }}>
+                            <Globe size={18} /> {language.toUpperCase()}
+                        </button>
+                        <button onClick={toggleTheme} className="btn" style={{
+                            backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '6px',
+                            padding: '0.3rem 0.8rem', color: 'var(--color-text-main)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer'
+                        }}>
+                            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+                        </button>
+                    </div>
+                )}
+                <div style={{ flex: 1 }}>
+                    <Outlet />
+                </div>
             </main>
 
             {/* Mobile Bottom Nav */}
@@ -191,12 +218,12 @@ const TechnicianLayout = () => {
                     bottom: 0,
                     left: 0,
                     right: 0,
-                    backgroundColor: 'white',
-                    borderTop: '1px solid #e2e8f0',
+                    backgroundColor: 'var(--color-surface)',
+                    borderTop: '1px solid var(--color-border)',
                     display: 'flex',
                     justifyContent: 'space-around',
                     padding: '0.75rem 0',
-                    boxShadow: '0 -4px 6px -1px rgba(0, 0, 0, 0.05)',
+                    boxShadow: 'var(--shadow-sm)',
                     zIndex: 50
                 }}>
                     {navItems.map(item => {

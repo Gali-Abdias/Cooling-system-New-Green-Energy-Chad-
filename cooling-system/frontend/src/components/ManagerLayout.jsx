@@ -1,17 +1,22 @@
 import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Users, HardHat, FileText, CircleDollarSign, User } from 'lucide-react';
+import { LayoutDashboard, Users, HardHat, FileText, CircleDollarSign, User, Moon, Sun, Globe, ClipboardList } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 
 const ManagerLayout = () => {
     const location = useLocation();
+    const { theme, toggleTheme } = useTheme();
+    const { language, toggleLanguage, t } = useLanguage();
 
     const navItems = [
-        { path: '/manager', label: 'Overview', icon: <LayoutDashboard size={20} /> },
-        { path: '/manager/clients', label: 'Clients', icon: <Users size={20} /> },
-        { path: '/manager/technicians', label: 'Technicians', icon: <HardHat size={20} /> },
-        { path: '/manager/contracts', label: 'Contracts', icon: <FileText size={20} /> },
-        { path: '/manager/billing', label: 'Billing', icon: <CircleDollarSign size={20} /> },
-        { path: '/manager/profile', label: 'Profile', icon: <User size={20} /> },
+        { path: '/manager', label: t('nav.dashboard'), icon: <LayoutDashboard size={20} /> },
+        { path: '/manager/requests', label: t('nav.requests') || 'Service Requests', icon: <ClipboardList size={20} /> },
+        { path: '/manager/clients', label: t('nav.clients'), icon: <Users size={20} /> },
+        { path: '/manager/technicians', label: t('nav.technicians'), icon: <HardHat size={20} /> },
+        { path: '/manager/contracts', label: t('nav.contracts'), icon: <FileText size={20} /> },
+        { path: '/manager/billing', label: t('nav.billing'), icon: <CircleDollarSign size={20} /> },
+        { path: '/manager/profile', label: t('nav.settings'), icon: <User size={20} /> },
     ];
 
     const [user, setUser] = React.useState(JSON.parse(localStorage.getItem('user')) || { fullName: 'Manager', username: 'Manager' });
@@ -132,16 +137,46 @@ const ManagerLayout = () => {
             </aside>
 
             {/* Main Content */}
-            <main style={{ flex: 1, padding: '2rem', backgroundColor: '#f8fafc' }}>
+            <main style={{ flex: 1, padding: '2rem', backgroundColor: 'var(--color-bg-app)' }}>
                 <header style={{
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     marginBottom: '2rem'
                 }}>
-                    <h1 style={{ margin: 0, color: '#0f172a' }}>
+                    <h1 style={{ margin: 0, color: 'var(--color-text-main)' }}>
                         {navItems.find(i => i.path === location.pathname)?.label || 'Overview'}
                     </h1>
+                    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                        <button onClick={toggleLanguage} className="btn" style={{
+                            backgroundColor: 'var(--color-surface)',
+                            border: '1px solid var(--color-border)',
+                            borderRadius: '6px',
+                            padding: '0.4rem 1rem',
+                            color: 'var(--color-text-main)',
+                            fontWeight: '600',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem',
+                            cursor: 'pointer'
+                        }}>
+                            <Globe size={18} /> {language.toUpperCase()}
+                        </button>
+                        <button onClick={toggleTheme} className="btn" style={{
+                            backgroundColor: 'var(--color-surface)',
+                            border: '1px solid var(--color-border)',
+                            borderRadius: '6px',
+                            padding: '0.4rem 1rem',
+                            color: 'var(--color-text-main)',
+                            fontWeight: '600',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem',
+                            cursor: 'pointer'
+                        }}>
+                            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+                        </button>
+                    </div>
                 </header>
                 <div style={{ marginTop: '1rem' }}>
                     <Outlet />

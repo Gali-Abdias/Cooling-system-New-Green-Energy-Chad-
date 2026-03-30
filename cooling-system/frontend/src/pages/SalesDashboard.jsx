@@ -11,7 +11,7 @@ const SalesDashboard = () => {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', marginBottom: '2rem' }}>
                 <div style={statCard}>
                     <h3>Pipeline Value</h3>
-                    <p style={{ fontSize: '2rem', fontWeight: 'bold' }}>$125k</p>
+                    <p style={{ fontSize: '2rem', fontWeight: 'bold' }}>XAF 125k</p>
                 </div>
                 <div style={statCard}>
                     <h3>Deals Won (Month)</h3>

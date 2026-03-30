@@ -15,8 +15,8 @@ const ClientProfile = () => {
     // Personal Info state
     const [personalInfo, setPersonalInfo] = useState({
         fullName: user.fullName || user.username || '',
-        phone: user.phone || '',
-        address: user.address || ''
+        phone: user.client?.phone || user.phone || '',
+        address: user.client?.address || user.address || ''
     });
 
     // Password state
@@ -232,7 +232,7 @@ const ClientProfile = () => {
                                                 {invoice.date || 'N/A'}
                                             </td>
                                             <td style={{ padding: '1rem 0', color: '#059669', fontWeight: '600' }}>
-                                                ${parseFloat(invoice.amount).toFixed(2)}
+                                                XAF {parseFloat(invoice.amount).toFixed(2)}
                                             </td>
                                         </tr>
                                     ))}

@@ -115,7 +115,7 @@ const Inventory = () => {
                                 {part.quantityInStock < part.minStockLevel ? 'Low Stock' : 'In Stock'}
                             </span>
                         </div>
-                        <div style={{ fontWeight: 'bold', marginBottom: '1rem' }}>${part.price}</div>
+                        <div style={{ fontWeight: 'bold', marginBottom: '1rem' }}>XAF {part.price}</div>
                         <button className="btn btn-outline" style={{ width: '100%' }}>View Details</button>
                     </div>
                 ))}

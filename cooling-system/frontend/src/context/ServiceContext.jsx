@@ -5,8 +5,22 @@ import api from '../services/api';
 const ServiceContext = createContext();
 
 export const ServiceProvider = ({ children }) => {
-    // Services use static catalog data because there's no backend entity yet
-    const [services, setServices] = useState(servicesData);
+    // Services use static catalog data but cache modifications to localStorage because there's no backend entity yet
+    const [services, setServices] = useState(() => {
+        const saved = localStorage.getItem('servicesCatalog');
+        if (saved) {
+            try {
+                return JSON.parse(saved);
+            } catch (e) {
+                console.error("Failed to parse saved services", e);
+            }
+        }
+        return servicesData;
+    });
+
+    useEffect(() => {
+        localStorage.setItem('servicesCatalog', JSON.stringify(services));
+    }, [services]);
     const loggedInUser = JSON.parse(localStorage.getItem('user') || '{}');
 
     // Real bookings (Interventions) from the API
@@ -27,7 +41,7 @@ export const ServiceProvider = ({ children }) => {
                     serviceName: item.title,
                     date: item.scheduledStart ? new Date(item.scheduledStart).toLocaleDateString() : 'TBD',
                     status: item.status,
-                    price: '$0', // Price might not be in intervention
+                    price: 'XAF 0', // Price might not be in intervention
                     notes: item.title, // or description
                     clientName: item.client ? item.client.name : 'Unknown Client',
                     address: item.location || (item.client && item.client.address ? item.client.address : 'No Address'),
@@ -86,16 +100,28 @@ export const ServiceProvider = ({ children }) => {
             const payload = {
                 ...(updatedBooking.originalData || {}),
                 title: updatedBooking.serviceName || updatedBooking.title,
-                status: updatedBooking.status,
-                // Handle different ID systems: if it's coming from the admin technician list, it's a User ID.
-                // For now, mapping directly.
-                technician: updatedBooking.technicianId ? { id: updatedBooking.technicianId } : (updatedBooking.technician || null)
+                status: updatedBooking.status
             };
             
+            // Only attach technician if explicitly present, otherwise preserve original or send null
+            if (updatedBooking.technicianId) {
+                payload.technician = { id: updatedBooking.technicianId };
+            } else if (updatedBooking.originalData && updatedBooking.originalData.technician) {
+                payload.technician = updatedBooking.originalData.technician;
+            } else {
+                payload.technician = null;
+            }
+            
             await api.put(`/interventions/${updatedBooking.id}`, payload);
-            fetchInterventions();
+            
+            // Immediately update the local state array so React re-renders instantly
+            setBookings(prev => prev.map(b => b.id === updatedBooking.id ? { ...b, status: updatedBooking.status } : b));
+            
+            await fetchInterventions();
         } catch (error) {
             console.error("Failed to update booking", error);
+            if(error.response) console.error("Response: ", error.response.data);
+            throw error; // Important to throw so the UI handleAccept can catch it!
         }
     };
 
