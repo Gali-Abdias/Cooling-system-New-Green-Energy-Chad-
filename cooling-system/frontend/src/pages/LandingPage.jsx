@@ -14,46 +14,51 @@ const LandingPage = () => {
         <div style={{ fontFamily: 'var(--font-sans)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
             {/* Navigation Bar */}
             <nav style={{
-                display: 'flex',
-                justifyContent: 'space-between',
+                display: 'grid',
+                gridTemplateColumns: '1fr auto 1fr',
                 alignItems: 'center',
                 padding: '1.5rem 2rem',
                 backgroundColor: 'var(--color-surface)',
                 boxShadow: '0 2px 10px rgba(0,0,0,0.05)'
             }}>
+                {/* Left Side: Brand */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <img src={logo} alt="New Green Energy Chad Logo" style={{ height: '50px' }} />
-                    <span style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--primary-dark)' }}>
+                    <img src={logo} alt="New Green Energy Chad Logo" style={{ height: '40px' }} />
+                    <span style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--primary-dark)', whiteSpace: 'nowrap' }}>
                         New Green Energy Chad
                     </span>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
-                    <a href="#" style={{ color: 'var(--color-text-main)', fontWeight: '500' }}>{t('landing_page.home')}</a>
-                    <a href="#features" style={{ color: 'var(--color-text-main)', fontWeight: '500' }}>{t('landing_page.services')}</a>
-                    <a href="#about" style={{ color: 'var(--color-text-main)', fontWeight: '500' }}>{t('landing_page.about_us')}</a>
-                    <a href="#contact" style={{ color: 'var(--color-text-main)', fontWeight: '500' }}>{t('landing_page.contact')}</a>
+                {/* Center: Links */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '2.5rem', justifyContent: 'center' }}>
+                    <a href="#" style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.95rem', textDecoration: 'none' }}>{t('landing_page.home')}</a>
+                    <a href="#features" style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.95rem', textDecoration: 'none' }}>{t('landing_page.services')}</a>
+                    <a href="#about" style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.95rem', textDecoration: 'none' }}>{t('landing_page.about_us')}</a>
+                    <a href="#contact" style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.95rem', textDecoration: 'none' }}>{t('landing_page.contact')}</a>
+                </div>
+                
+                {/* Right Side: Actions */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', justifyContent: 'flex-end' }}>
+                    <button onClick={toggleTheme} style={{
+                        background: 'transparent', border: 'none',
+                        color: 'var(--color-text-main)', display: 'flex', alignItems: 'center', cursor: 'pointer', padding: '0'
+                    }}>
+                        {theme === 'light' ? <Moon size={22} /> : <Sun size={22} />}
+                    </button>
                     
-                    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginLeft: '1rem' }}>
-                        <button onClick={toggleLanguage} style={{
-                            background: 'transparent', border: '1px solid var(--color-border)', borderRadius: '6px',
-                            padding: '0.4rem 0.8rem', color: 'var(--color-text-main)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer'
-                        }}>
-                            <Globe size={18} /> {language.toUpperCase()}
-                        </button>
-                        <button onClick={toggleTheme} style={{
-                            background: 'transparent', border: '1px solid var(--color-border)', borderRadius: '6px',
-                            padding: '0.4rem 0.8rem', color: 'var(--color-text-main)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer'
-                        }}>
-                            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-                        </button>
-                    </div>
-                    <button
+                    <button 
                         onClick={() => navigate('/login')}
                         className="btn btn-primary"
-                        style={{ borderRadius: '2rem', padding: '0.6rem 1.5rem' }}
+                        style={{ borderRadius: '8px', padding: '0.5rem 1.2rem', fontWeight: '600', fontSize: '0.95rem', cursor: 'pointer' }}
                     >
                         {t('landing_page.login_portal')}
+                    </button>
+
+                    <button onClick={toggleLanguage} style={{
+                        background: 'transparent', border: '1px solid var(--color-border)', borderRadius: '8px',
+                        padding: '0.5rem 1rem', color: 'var(--color-text-main)', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '0.9rem'
+                    }}>
+                        {language.toUpperCase()} <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>▼</span>
                     </button>
                 </div>
             </nav>
