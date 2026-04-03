@@ -6,15 +6,19 @@ const ManagerRequests = () => {
     const { bookings, updateBooking } = useServices();
     const { t } = useLanguage();
 
+    const [filterStatus, setFilterStatus] = useState('ALL');
+
     // Make sure bookings is an array before filtering
     const validBookings = Array.isArray(bookings) ? bookings : [];
     
-    // Sort so PENDING is at the top
-    const displayRequests = [...validBookings].sort((a, b) => {
-        if (a.status === 'PENDING' && b.status !== 'PENDING') return -1;
-        if (a.status !== 'PENDING' && b.status === 'PENDING') return 1;
-        return new Date(b.date) - new Date(a.date);
-    });
+    // Filter and Sort so PENDING is at the top
+    const displayRequests = [...validBookings]
+        .filter(req => filterStatus === 'ALL' || req.status === filterStatus)
+        .sort((a, b) => {
+            if (a.status === 'PENDING' && b.status !== 'PENDING') return -1;
+            if (a.status !== 'PENDING' && b.status === 'PENDING') return 1;
+            return new Date(b.date) - new Date(a.date);
+        });
 
     const handleAccept = async (booking) => {
         if (window.confirm('Are you sure you want to accept this service request? The client will be notified.')) {
@@ -44,13 +48,40 @@ const ManagerRequests = () => {
 
     return (
         <div>
-            <div style={{ marginBottom: '2rem' }}>
-                <h2 style={{ fontSize: '1.8rem', fontWeight: 'bold', color: 'var(--color-text-main)', margin: 0 }}>
-                    {t('manager_requests.title') || 'Incoming Service Requests'}
-                </h2>
-                <p style={{ color: 'var(--color-text-muted)', marginTop: '0.5rem' }}>
-                    {t('manager_requests.subtitle') || 'Review and accept service bookings requested by clients.'}
-                </p>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
+                <div>
+                    <h2 style={{ fontSize: '1.8rem', fontWeight: 'bold', color: 'var(--color-text-main)', margin: 0 }}>
+                        {t('manager_requests.title') || 'Incoming Service Requests'}
+                    </h2>
+                    <p style={{ color: 'var(--color-text-muted)', marginTop: '0.5rem' }}>
+                        {t('manager_requests.subtitle') || 'Review and accept service bookings requested by clients.'}
+                    </p>
+                </div>
+                
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <label style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', fontWeight: '600' }}>Filter:</label>
+                    <select 
+                        value={filterStatus}
+                        onChange={(e) => setFilterStatus(e.target.value)}
+                        style={{
+                            padding: '0.5rem 1rem',
+                            borderRadius: '8px',
+                            border: '1px solid var(--color-border)',
+                            backgroundColor: 'var(--color-surface)',
+                            color: 'var(--color-text-main)',
+                            fontSize: '0.9rem',
+                            fontWeight: '600',
+                            cursor: 'pointer',
+                            outline: 'none',
+                            minWidth: '150px'
+                        }}
+                    >
+                        <option value="ALL">All Requests</option>
+                        <option value="PENDING">Pending Only</option>
+                        <option value="ACCEPTED">Accepted Only</option>
+                        <option value="CANCELLED">Declined Only</option>
+                    </select>
+                </div>
             </div>
 
             {/* No Tabs needed anymore, all listed together */}
