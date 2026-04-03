@@ -74,8 +74,8 @@ const TechnicianJob = () => {
 
             <header style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                    <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginBottom: '0.25rem' }}>Current Assignment</h1>
-                    <p style={{ color: '#64748b' }}>Manage your active tasks and schedule.</p>
+                    <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.25rem' }}>Current Assignment</h1>
+                    <p style={{ color: 'var(--color-text-muted)' }}>Manage your active tasks and schedule.</p>
                 </div>
             </header>
 
@@ -85,11 +85,11 @@ const TechnicianJob = () => {
                 <div style={{ flex: 2 }}>
                     {currentJob ? (
                         <div style={{
-                            backgroundColor: 'white',
+                            backgroundColor: 'var(--color-surface)',
                             padding: '2rem',
                             borderRadius: '16px',
                             boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)',
-                            border: '1px solid #e2e8f0'
+                            border: '1px solid var(--color-border)'
                         }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
                                 <span style={{
@@ -99,19 +99,19 @@ const TechnicianJob = () => {
                                 }}>
                                     {currentJob.status}
                                 </span>
-                                <span style={{ color: '#94a3b8', fontWeight: '500' }}>#{currentJob.id || 'JOB-123'}</span>
+                                <span style={{ color: 'var(--color-text-muted)', fontWeight: '500' }}>#{currentJob.id || 'JOB-123'}</span>
                             </div>
 
-                            <h2 style={{ fontSize: '1.75rem', fontWeight: 'bold', color: '#1e293b', marginBottom: '0.5rem' }}>{currentJob.serviceName}</h2>
-                            <div style={{ display: 'flex', gap: '0.5rem', color: '#64748b', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+                            <h2 style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>{currentJob.serviceName}</h2>
+                            <div style={{ display: 'flex', gap: '0.5rem', color: 'var(--color-text-muted)', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
                                 <span>📍 {currentJob.address || 'Downtown Branch'}</span>
                                 <span>•</span>
                                 <span>📅 {currentJob.date}</span>
                             </div>
 
-                            <div style={{ backgroundColor: '#f8fafc', padding: '1.25rem', borderRadius: '8px', marginBottom: '2rem' }}>
-                                <h4 style={{ margin: '0 0 0.5rem 0', color: '#475569', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Client Notes</h4>
-                                <p style={{ margin: 0, color: '#334155', lineHeight: '1.6' }}>{currentJob.notes || 'No notes provided by the client.'}</p>
+                            <div style={{ backgroundColor: 'var(--color-bg-app)', padding: '1.25rem', borderRadius: '8px', marginBottom: '2rem' }}>
+                                <h4 style={{ margin: '0 0 0.5rem 0', color: 'var(--color-text-muted)', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Client Notes</h4>
+                                <p style={{ margin: 0, color: 'var(--color-text-main)', lineHeight: '1.6' }}>{currentJob.notes || 'No notes provided by the client.'}</p>
                             </div>
 
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
@@ -119,8 +119,8 @@ const TechnicianJob = () => {
                                     onClick={() => handleViewDetails(currentJob)}
                                     style={{
                                         borderRadius: '8px', padding: '1rem',
-                                        border: '1px solid #cbd5e1', backgroundColor: 'white',
-                                        color: '#475569', fontWeight: '600', cursor: 'pointer',
+                                        border: '1px solid var(--color-border)', backgroundColor: 'var(--color-surface)',
+                                        color: 'var(--color-text-muted)', fontWeight: '600', cursor: 'pointer',
                                         fontSize: '1rem'
                                     }}>
                                     View Full Details
@@ -153,9 +153,9 @@ const TechnicianJob = () => {
                             </div>
                         </div>
                     ) : (
-                        <div style={{ padding: '3rem', textAlign: 'center', color: '#94a3b8', backgroundColor: 'white', borderRadius: '16px', border: '1px dashed #cbd5e1' }}>
+                        <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--color-text-muted)', backgroundColor: 'var(--color-surface)', borderRadius: '16px', border: '1px dashed var(--color-border)' }}>
                             <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>☕</div>
-                            <h3 style={{ color: '#475569' }}>No Active Jobs</h3>
+                            <h3 style={{ color: 'var(--color-text-muted)' }}>No Active Jobs</h3>
                             <p>You're all caught up! Check your schedule for upcoming work.</p>
                         </div>
                     )}
@@ -163,7 +163,7 @@ const TechnicianJob = () => {
 
                 {/* Right Column: Up Next */}
                 <div style={{ flex: 1 }}>
-                    <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: '#334155', marginBottom: '1rem' }}>Up Next</h3>
+                    <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '1rem' }}>Up Next</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                         {upcomingJobs.length > 0 ? (
                             upcomingJobs.map(job => (
@@ -171,8 +171,8 @@ const TechnicianJob = () => {
                             ))
                         ) : (
                             <div style={{
-                                padding: '1.5rem', backgroundColor: '#f1f5f9', borderRadius: '12px',
-                                color: '#64748b', textAlign: 'center', fontSize: '0.9rem'
+                                padding: '1.5rem', backgroundColor: 'var(--color-border)', borderRadius: '12px',
+                                color: 'var(--color-text-muted)', textAlign: 'center', fontSize: '0.9rem'
                             }}>
                                 No upcoming jobs scheduled.
                             </div>
@@ -192,7 +192,7 @@ const TechnicianJob = () => {
                     padding: '1rem'
                 }} onClick={closeModal}>
                     <div style={{
-                        backgroundColor: 'white', borderRadius: '16px',
+                        backgroundColor: 'var(--color-surface)', borderRadius: '16px',
                         maxWidth: '600px', width: '100%', maxHeight: '90vh', overflowY: 'auto',
                         padding: '2rem', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
                         position: 'relative'
@@ -203,13 +203,13 @@ const TechnicianJob = () => {
                             onClick={closeModal}
                             style={{
                                 position: 'absolute', top: '1rem', right: '1rem',
-                                background: 'transparent', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#64748b'
+                                background: 'transparent', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: 'var(--color-text-muted)'
                             }}
                         >
                             &times;
                         </button>
 
-                        <div style={{ marginBottom: '1.5rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem' }}>
+                        <div style={{ marginBottom: '1.5rem', borderBottom: '1px solid var(--color-border)', paddingBottom: '1rem' }}>
                             <span style={{
                                 backgroundColor: '#dbeafe', color: '#1e40af',
                                 padding: '0.25rem 0.75rem', borderRadius: '20px',
@@ -217,33 +217,33 @@ const TechnicianJob = () => {
                             }}>
                                 {selectedJob.status}
                             </span>
-                            <h2 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginTop: '0.5rem', marginBottom: '0.25rem' }}>
+                            <h2 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', marginTop: '0.5rem', marginBottom: '0.25rem' }}>
                                 {selectedJob.serviceName}
                             </h2>
-                            <div style={{ color: '#64748b' }}>Reference ID: #{selectedJob.id}</div>
+                            <div style={{ color: 'var(--color-text-muted)' }}>Reference ID: #{selectedJob.id}</div>
                         </div>
 
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '2rem' }}>
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: '#64748b', marginBottom: '0.25rem' }}>CLIENT</label>
-                                <div style={{ fontSize: '1.1rem', fontWeight: '600', color: '#1e293b' }}>{selectedJob.clientName || 'Unknown Client'}</div>
+                                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--color-text-muted)', marginBottom: '0.25rem' }}>CLIENT</label>
+                                <div style={{ fontSize: '1.1rem', fontWeight: '600', color: 'var(--color-text-main)' }}>{selectedJob.clientName || 'Unknown Client'}</div>
                             </div>
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: '#64748b', marginBottom: '0.25rem' }}>DATE</label>
-                                <div style={{ fontSize: '1.1rem', fontWeight: '600', color: '#1e293b' }}>{selectedJob.date}</div>
+                                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--color-text-muted)', marginBottom: '0.25rem' }}>DATE</label>
+                                <div style={{ fontSize: '1.1rem', fontWeight: '600', color: 'var(--color-text-main)' }}>{selectedJob.date}</div>
                             </div>
                             <div style={{ gridColumn: 'span 2' }}>
-                                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: '#64748b', marginBottom: '0.25rem' }}>ADDRESS</label>
-                                <div style={{ fontSize: '1.1rem', fontWeight: '600', color: '#1e293b' }}>{selectedJob.address || 'No address provided'}</div>
+                                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--color-text-muted)', marginBottom: '0.25rem' }}>ADDRESS</label>
+                                <div style={{ fontSize: '1.1rem', fontWeight: '600', color: 'var(--color-text-main)' }}>{selectedJob.address || 'No address provided'}</div>
                             </div>
                         </div>
 
-                        <div style={{ backgroundColor: '#f8fafc', padding: '1.5rem', borderRadius: '12px', marginBottom: '2rem' }}>
-                            <h3 style={{ fontSize: '1.1rem', fontWeight: 'bold', color: '#1e293b', marginBottom: '1rem' }}>Description & Notes</h3>
-                            <p style={{ margin: '0 0 1rem 0', color: '#334155', lineHeight: '1.6' }}>
+                        <div style={{ backgroundColor: 'var(--color-bg-app)', padding: '1.5rem', borderRadius: '12px', marginBottom: '2rem' }}>
+                            <h3 style={{ fontSize: '1.1rem', fontWeight: 'bold', color: 'var(--color-text-main)', marginBottom: '1rem' }}>Description & Notes</h3>
+                            <p style={{ margin: '0 0 1rem 0', color: 'var(--color-text-main)', lineHeight: '1.6' }}>
                                 <strong>Description:</strong> {selectedJob.description || 'No detailed description available.'}
                             </p>
-                            <p style={{ margin: 0, color: '#334155', lineHeight: '1.6' }}>
+                            <p style={{ margin: 0, color: 'var(--color-text-main)', lineHeight: '1.6' }}>
                                 <strong>Client Note:</strong> {selectedJob.notes || 'N/A'}
                             </p>
                         </div>
@@ -276,8 +276,8 @@ const TechnicianJob = () => {
                             ) : null}
                             <button style={{
                                 flex: 1, padding: '1rem', borderRadius: '8px',
-                                border: '1px solid #cbd5e1', backgroundColor: 'white',
-                                color: '#475569', fontWeight: 'bold', cursor: 'pointer'
+                                border: '1px solid var(--color-border)', backgroundColor: 'var(--color-surface)',
+                                color: 'var(--color-text-muted)', fontWeight: 'bold', cursor: 'pointer'
                             }}>
                                 Report Issue
                             </button>
@@ -291,18 +291,18 @@ const TechnicianJob = () => {
 
 const JobCard = ({ job, onClick }) => (
     <div onClick={onClick} style={{
-        backgroundColor: 'white', padding: '1rem', borderRadius: '12px',
-        border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '1rem',
+        backgroundColor: 'var(--color-surface)', padding: '1rem', borderRadius: '12px',
+        border: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', gap: '1rem',
         cursor: 'pointer', transition: 'background-color 0.2s'
     }}
-        onMouseOver={e => e.currentTarget.style.backgroundColor = '#f8fafc'}
+        onMouseOver={e => e.currentTarget.style.backgroundColor = 'var(--color-bg-app)'}
         onMouseOut={e => e.currentTarget.style.backgroundColor = 'white'}
     >
         <div style={{ fontWeight: 'bold', minWidth: '80px', fontSize: '0.9rem', color: '#10b981' }}>{job.date}</div>
-        <div style={{ height: '30px', width: '2px', backgroundColor: '#f1f5f9' }}></div>
+        <div style={{ height: '30px', width: '2px', backgroundColor: 'var(--color-border)' }}></div>
         <div>
-            <div style={{ fontWeight: '600', color: '#1e293b' }}>{job.serviceName}</div>
-            <div style={{ fontSize: '0.85rem', color: '#64748b' }}>{job.address ? job.address.split(',')[0] : 'Pending Assignment'}</div>
+            <div style={{ fontWeight: '600', color: 'var(--color-text-main)' }}>{job.serviceName}</div>
+            <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{job.address ? job.address.split(',')[0] : 'Pending Assignment'}</div>
         </div>
     </div>
 );

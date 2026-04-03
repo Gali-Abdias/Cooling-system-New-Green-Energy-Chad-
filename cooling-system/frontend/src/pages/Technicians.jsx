@@ -91,13 +91,13 @@ const Technicians = () => {
     return (
         <div style={{ padding: '2rem', fontFamily: "'Segoe UI', sans-serif" }}>
             <div style={{ marginBottom: '2rem' }}>
-                <h2 style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#1e293b', margin: 0 }}>Field Technicians</h2>
-                <p style={{ color: '#64748b' }}>Monitor status and performance.</p>
+                <h2 style={{ fontSize: '1.8rem', fontWeight: 'bold', color: 'var(--color-text-main)', margin: 0 }}>Field Technicians</h2>
+                <p style={{ color: 'var(--color-text-muted)' }}>Monitor status and performance.</p>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
                 {technicians.map(tech => (
-                    <div key={tech.id} className="card" style={{ backgroundColor: 'white', borderRadius: '12px', padding: '1.5rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', border: '1px solid #f1f5f9' }}>
+                    <div key={tech.id} className="card" style={{ backgroundColor: 'var(--color-surface)', borderRadius: '12px', padding: '1.5rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', border: '1px solid var(--color-border)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', marginBottom: '1rem' }}>
                             <div style={{
                                 width: '48px', height: '48px',
@@ -108,7 +108,7 @@ const Technicians = () => {
                                 {tech.name.charAt(0)}
                             </div>
                             <div>
-                                <h4 style={{ margin: 0, fontSize: '1.1rem', color: '#1e293b' }}>{tech.name}</h4>
+                                <h4 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--color-text-main)' }}>{tech.name}</h4>
                                 <span style={{
                                     fontSize: '0.75rem', padding: '0.15rem 0.5rem', borderRadius: '10px',
                                     backgroundColor: tech.status === 'Active' ? '#dcfce7' : '#fef3c7',
@@ -124,8 +124,8 @@ const Technicians = () => {
                             <button
                                 onClick={() => handleViewPerformance(tech)}
                                 style={{
-                                    flex: 1, padding: '0.5rem', borderRadius: '6px', border: '1px solid #e2e8f0',
-                                    backgroundColor: 'white', color: '#475569', cursor: 'pointer', fontWeight: '500'
+                                    flex: 1, padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--color-border)',
+                                    backgroundColor: 'var(--color-surface)', color: 'var(--color-text-muted)', cursor: 'pointer', fontWeight: '500'
                                 }}
                             >
                                 Performance
@@ -153,29 +153,29 @@ const Technicians = () => {
                     backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 100
                 }} onClick={closeModals}>
                     <div style={{
-                        backgroundColor: 'white', borderRadius: '12px', width: '500px', maxWidth: '90%', maxHeight: '80vh', overflowY: 'auto'
+                        backgroundColor: 'var(--color-surface)', borderRadius: '12px', width: '500px', maxWidth: '90%', maxHeight: '80vh', overflowY: 'auto'
                     }} onClick={e => e.stopPropagation()}>
-                        <div style={{ padding: '1.5rem', borderBottom: '1px solid #e2e8f0' }}>
+                        <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--color-border)' }}>
                             <h3 style={{ margin: 0 }}>Assign Job to {selectedTech.name}</h3>
-                            <p style={{ margin: '0.5rem 0 0', color: '#64748b', fontSize: '0.9rem' }}>Select a pending service request.</p>
+                            <p style={{ margin: '0.5rem 0 0', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>Select a pending service request.</p>
                         </div>
                         <div style={{ padding: '1rem' }}>
                             {pendingBookings.length === 0 ? (
-                                <div style={{ textAlign: 'center', padding: '2rem', color: '#94a3b8' }}>No pending jobs available.</div>
+                                <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--color-text-muted)' }}>No pending jobs available.</div>
                             ) : (
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                                     {pendingBookings.map(booking => (
                                         <div key={booking.id} style={{
-                                            padding: '1rem', border: '1px solid #e2e8f0', borderRadius: '8px',
+                                            padding: '1rem', border: '1px solid var(--color-border)', borderRadius: '8px',
                                             cursor: 'pointer', transition: 'border-color 0.2s', display: 'flex', justifyContent: 'space-between', alignItems: 'center'
                                         }}
                                             onClick={() => handleAssignJob(booking)}
                                             onMouseOver={e => e.currentTarget.style.borderColor = '#10b981'}
-                                            onMouseOut={e => e.currentTarget.style.borderColor = '#e2e8f0'}
+                                            onMouseOut={e => e.currentTarget.style.borderColor = 'var(--color-border)'}
                                         >
                                             <div>
-                                                <div style={{ fontWeight: '600', color: '#334155' }}>{booking.serviceName}</div>
-                                                <div style={{ fontSize: '0.85rem', color: '#64748b' }}>{booking.date}</div>
+                                                <div style={{ fontWeight: '600', color: 'var(--color-text-main)' }}>{booking.serviceName}</div>
+                                                <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{booking.date}</div>
                                             </div>
                                             <div style={{ fontWeight: 'bold', color: '#10b981' }}>Assign →</div>
                                         </div>
@@ -183,8 +183,8 @@ const Technicians = () => {
                                 </div>
                             )}
                         </div>
-                        <div style={{ padding: '1rem', borderTop: '1px solid #e2e8f0', textAlign: 'right' }}>
-                            <button onClick={closeModals} style={{ padding: '0.5rem 1rem', border: '1px solid #cbd5e1', borderRadius: '6px', backgroundColor: 'white', cursor: 'pointer' }}>Cancel</button>
+                        <div style={{ padding: '1rem', borderTop: '1px solid var(--color-border)', textAlign: 'right' }}>
+                            <button onClick={closeModals} style={{ padding: '0.5rem 1rem', border: '1px solid var(--color-border)', borderRadius: '6px', backgroundColor: 'var(--color-surface)', cursor: 'pointer' }}>Cancel</button>
                         </div>
                     </div>
                 </div>
@@ -193,26 +193,26 @@ const Technicians = () => {
             {/* Perf Modal */}
             {showPerfModal && selectedTech && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 100 }} onClick={closeModals}>
-                    <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '12px', width: '500px' }} onClick={e => e.stopPropagation()}>
+                    <div style={{ backgroundColor: 'var(--color-surface)', padding: '2rem', borderRadius: '12px', width: '500px' }} onClick={e => e.stopPropagation()}>
                         <h3 style={{ marginBottom: '1.5rem' }}>Performance: {selectedTech.name}</h3>
 
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '2rem' }}>
-                            <div style={{ padding: '1rem', backgroundColor: '#f8fafc', borderRadius: '8px', textAlign: 'center' }}>
-                                <div style={{ fontSize: '0.9rem', color: '#64748b' }}>Weekly Jobs</div>
+                            <div style={{ padding: '1rem', backgroundColor: 'var(--color-bg-app)', borderRadius: '8px', textAlign: 'center' }}>
+                                <div style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>Weekly Jobs</div>
                                 <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#10b981' }}>{selectedTech.stats.weekly}</div>
                             </div>
-                            <div style={{ padding: '1rem', backgroundColor: '#f8fafc', borderRadius: '8px', textAlign: 'center' }}>
-                                <div style={{ fontSize: '0.9rem', color: '#64748b' }}>Monthly Jobs</div>
+                            <div style={{ padding: '1rem', backgroundColor: 'var(--color-bg-app)', borderRadius: '8px', textAlign: 'center' }}>
+                                <div style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>Monthly Jobs</div>
                                 <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#10b981' }}>{selectedTech.stats.monthly}</div>
                             </div>
                         </div>
 
                         <div style={{ marginBottom: '1.5rem' }}>
-                            <h4 style={{ fontSize: '1rem', color: '#64748b', marginBottom: '0.5rem' }}>Total Completed: {selectedTech.stats.total}</h4>
+                            <h4 style={{ fontSize: '1rem', color: 'var(--color-text-muted)', marginBottom: '0.5rem' }}>Total Completed: {selectedTech.stats.total}</h4>
                         </div>
 
                         <div style={{ textAlign: 'right' }}>
-                            <button onClick={closeModals} style={{ padding: '0.5rem 1.5rem', border: '1px solid #cbd5e1', borderRadius: '6px', backgroundColor: 'white', cursor: 'pointer' }}>Close</button>
+                            <button onClick={closeModals} style={{ padding: '0.5rem 1.5rem', border: '1px solid var(--color-border)', borderRadius: '6px', backgroundColor: 'var(--color-surface)', cursor: 'pointer' }}>Close</button>
                         </div>
                     </div>
                 </div>

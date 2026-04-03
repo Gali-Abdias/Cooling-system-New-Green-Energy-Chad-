@@ -83,7 +83,7 @@ const TechnicianLayout = () => {
                         )}
                         <div>
                             <div style={{ fontWeight: '600', color: 'white', fontSize: '0.95rem' }}>{user.fullName || user.username}</div>
-                            <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Technician</div>
+                            <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>Technician</div>
                         </div>
                     </div>
 
@@ -237,7 +237,7 @@ const TechnicianLayout = () => {
                                 to={item.path}
                                 style={{
                                     textDecoration: 'none',
-                                    color: isActive ? '#10b981' : '#64748b',
+                                    color: isActive ? '#10b981' : 'var(--color-text-muted)',
                                     display: 'flex',
                                     flexDirection: 'column',
                                     alignItems: 'center',

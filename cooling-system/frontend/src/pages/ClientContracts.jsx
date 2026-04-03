@@ -74,7 +74,7 @@ const ClientContracts = () => {
                                 onClick={() => setSelectedContract(contract)}
                                 style={{
                                     flex: 1, padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--slate-200)',
-                                    backgroundColor: 'white', color: 'var(--slate-600)', fontWeight: '600', cursor: 'pointer'
+                                    backgroundColor: 'var(--color-surface)', color: 'var(--slate-600)', fontWeight: '600', cursor: 'pointer'
                                 }}
                             >
                                 Read Rules
@@ -102,20 +102,20 @@ const ClientContracts = () => {
                     position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
                     backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 100
                 }} onClick={() => setSelectedContract(null)}>
-                    <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '16px', width: '600px', maxWidth: '90%', maxHeight: '80vh', overflowY: 'auto' }} onClick={e => e.stopPropagation()}>
-                        <div style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem', marginBottom: '1.5rem' }}>
-                            <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#1e293b', margin: 0 }}>{selectedContract.title}</h2>
-                            <p style={{ margin: '0.5rem 0 0', color: '#64748b' }}>Terms & Conditions</p>
+                    <div style={{ backgroundColor: 'var(--color-surface)', padding: '2rem', borderRadius: '16px', width: '600px', maxWidth: '90%', maxHeight: '80vh', overflowY: 'auto' }} onClick={e => e.stopPropagation()}>
+                        <div style={{ borderBottom: '1px solid var(--color-border)', paddingBottom: '1rem', marginBottom: '1.5rem' }}>
+                            <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--color-text-main)', margin: 0 }}>{selectedContract.title}</h2>
+                            <p style={{ margin: '0.5rem 0 0', color: 'var(--color-text-muted)' }}>Terms & Conditions</p>
                         </div>
 
-                        <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.6', color: '#334155', marginBottom: '2rem', backgroundColor: '#f8fafc', padding: '1.5rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                        <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.6', color: 'var(--color-text-main)', marginBottom: '2rem', backgroundColor: 'var(--color-bg-app)', padding: '1.5rem', borderRadius: '8px', border: '1px solid var(--color-border)' }}>
                             {selectedContract.content || "No detailed rules provided."}
                         </div>
 
                         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
                             <button
                                 onClick={() => setSelectedContract(null)}
-                                style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: 'white', color: '#475569', cursor: 'pointer' }}
+                                style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-surface)', color: 'var(--color-text-muted)', cursor: 'pointer' }}
                             >
                                 Close
                             </button>

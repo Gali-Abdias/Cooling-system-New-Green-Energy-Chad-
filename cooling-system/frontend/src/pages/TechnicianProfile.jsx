@@ -81,8 +81,8 @@ const TechnicianProfile = () => {
         <div style={{ maxWidth: '800px', margin: '0 auto', fontFamily: "'Inter', sans-serif" }}>
 
             <header style={{ marginBottom: '2rem' }}>
-                <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginBottom: '0.5rem' }}>Account Settings</h1>
-                <p style={{ color: '#64748b' }}>Manage your profile and security preferences.</p>
+                <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>Account Settings</h1>
+                <p style={{ color: 'var(--color-text-muted)' }}>Manage your profile and security preferences.</p>
             </header>
 
             {/* Notification/Message Alert */}
@@ -100,19 +100,19 @@ const TechnicianProfile = () => {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
 
                 {/* Profile Picture Section */}
-                <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '16px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', border: '1px solid #e2e8f0', textAlign: 'center' }}>
-                    <h2 style={{ fontSize: '1.2rem', fontWeight: '700', color: '#334155', marginBottom: '1.5rem' }}>Profile Picture</h2>
+                <div style={{ backgroundColor: 'var(--color-surface)', padding: '2rem', borderRadius: '16px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', border: '1px solid var(--color-border)', textAlign: 'center' }}>
+                    <h2 style={{ fontSize: '1.2rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '1.5rem' }}>Profile Picture</h2>
 
                     <div style={{ position: 'relative', width: '150px', height: '150px', margin: '0 auto 1.5rem auto' }}>
                         <div style={{
                             width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden',
-                            border: '4px solid #f8fafc', boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
-                            backgroundColor: '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center'
+                            border: '4px solid var(--color-bg-app)', boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
+                            backgroundColor: 'var(--color-border)', display: 'flex', alignItems: 'center', justifyContent: 'center'
                         }}>
                             {user.avatar ? (
                                 <img src={user.avatar} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                             ) : (
-                                <span style={{ fontSize: '3rem', color: '#cbd5e1' }}>{user.name.charAt(0)}</span>
+                                <span style={{ fontSize: '3rem', color: 'var(--color-border)' }}>{user.name.charAt(0)}</span>
                             )}
                         </div>
                         <label
@@ -135,50 +135,50 @@ const TechnicianProfile = () => {
                         />
                     </div>
 
-                    <h3 style={{ margin: '0 0 0.5rem 0', color: '#1e293b' }}>{user.name}</h3>
-                    <p style={{ margin: 0, color: '#64748b', fontSize: '0.9rem' }}>{user.role}</p>
+                    <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--color-text-main)' }}>{user.name}</h3>
+                    <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>{user.role}</p>
                 </div>
 
                 {/* Password Change Section */}
-                <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '16px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', border: '1px solid #e2e8f0' }}>
+                <div style={{ backgroundColor: 'var(--color-surface)', padding: '2rem', borderRadius: '16px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', border: '1px solid var(--color-border)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
                         <div style={{ padding: '0.5rem', backgroundColor: '#e0f2fe', color: '#0369a1', borderRadius: '8px' }}><LockIcon /></div>
-                        <h2 style={{ fontSize: '1.2rem', fontWeight: '700', color: '#334155', margin: 0 }}>Security</h2>
+                        <h2 style={{ fontSize: '1.2rem', fontWeight: '700', color: 'var(--color-text-main)', margin: 0 }}>Security</h2>
                     </div>
 
                     <form onSubmit={handleSavePassword}>
                         <div style={{ marginBottom: '1rem' }}>
-                            <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', color: '#475569', marginBottom: '0.5rem' }}>Current Password</label>
+                            <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.5rem' }}>Current Password</label>
                             <input
                                 type="password"
                                 name="current"
                                 value={passwords.current}
                                 onChange={handlePasswordChange}
-                                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)' }}
                                 placeholder="Enter current password"
                             />
                         </div>
 
                         <div style={{ marginBottom: '1rem' }}>
-                            <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', color: '#475569', marginBottom: '0.5rem' }}>New Password</label>
+                            <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.5rem' }}>New Password</label>
                             <input
                                 type="password"
                                 name="new"
                                 value={passwords.new}
                                 onChange={handlePasswordChange}
-                                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)' }}
                                 placeholder="Enter new password"
                             />
                         </div>
 
                         <div style={{ marginBottom: '2rem' }}>
-                            <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', color: '#475569', marginBottom: '0.5rem' }}>Confirm New Password</label>
+                            <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.5rem' }}>Confirm New Password</label>
                             <input
                                 type="password"
                                 name="confirm"
                                 value={passwords.confirm}
                                 onChange={handlePasswordChange}
-                                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)' }}
                                 placeholder="Confirm new password"
                             />
                         </div>
@@ -187,7 +187,7 @@ const TechnicianProfile = () => {
                             type="submit"
                             style={{
                                 width: '100%', padding: '1rem', borderRadius: '8px',
-                                backgroundColor: '#1e293b', color: 'white', border: 'none',
+                                backgroundColor: 'var(--color-text-main)', color: 'white', border: 'none',
                                 fontWeight: '600', fontSize: '1rem', cursor: 'pointer',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem'
                             }}

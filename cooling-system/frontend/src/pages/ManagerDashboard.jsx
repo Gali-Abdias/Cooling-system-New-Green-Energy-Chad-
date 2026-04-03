@@ -109,7 +109,7 @@ const ManagerDashboard = () => {
                                 <p style={{ margin: 0, fontSize: '0.9rem' }}>{alert.serviceName || alert.description || `Service #${alert.id}`} - {alert.clientName || 'Unknown Client'}</p>
                             </div>
                         )) : (
-                            <p style={{ color: '#64748b', fontSize: '0.9rem' }}>No recent activity to display.</p>
+                            <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>No recent activity to display.</p>
                         )}
                     </div>
                 </div>
@@ -119,11 +119,11 @@ const ManagerDashboard = () => {
 };
 
 const cardStyle = {
-    backgroundColor: 'white',
+    backgroundColor: 'var(--color-surface)',
     padding: '1.5rem',
     borderRadius: '8px',
     boxShadow: '0 2px 4px rgba(0,0,0,0.05)',
-    border: '1px solid #e2e8f0'
+    border: '1px solid var(--color-border)'
 };
 
 const badgeSuccess = {

@@ -18,14 +18,14 @@ const ClientBookings = () => {
     return (
         <div>
             <header style={{ marginBottom: '2.5rem' }}>
-                <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginBottom: '0.5rem' }}>My Service History</h1>
-                <p style={{ color: '#64748b' }}>Track the status of your service requests and view past history.</p>
+                <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>My Service History</h1>
+                <p style={{ color: 'var(--color-text-muted)' }}>Track the status of your service requests and view past history.</p>
             </header>
 
-            <div className="card" style={{ backgroundColor: 'white', borderRadius: '16px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', overflow: 'hidden', border: '1px solid #f1f5f9' }}>
+            <div className="card" style={{ backgroundColor: 'var(--color-surface)', borderRadius: '16px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', overflow: 'hidden', border: '1px solid var(--color-border)' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <thead style={{ backgroundColor: '#f8fafc' }}>
-                        <tr style={{ textAlign: 'left', color: '#64748b', fontSize: '0.9rem' }}>
+                    <thead style={{ backgroundColor: 'var(--color-bg-app)' }}>
+                        <tr style={{ textAlign: 'left', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
                             <th style={{ padding: '1.2rem' }}>Service</th>
                             <th style={{ padding: '1.2rem' }}>Date</th>
                             <th style={{ padding: '1.2rem' }}>Status</th>
@@ -36,9 +36,9 @@ const ClientBookings = () => {
                     </thead>
                     <tbody>
                         {bookings.map(booking => (
-                            <tr key={booking.id} style={{ borderBottom: '1px solid #e2e8f0' }}>
-                                <td style={{ padding: '1.2rem', fontWeight: '600', color: '#334155' }}>{booking.serviceName}</td>
-                                <td style={{ padding: '1.2rem', color: '#64748b' }}>{booking.date}</td>
+                            <tr key={booking.id} style={{ borderBottom: '1px solid var(--color-border)' }}>
+                                <td style={{ padding: '1.2rem', fontWeight: '600', color: 'var(--color-text-main)' }}>{booking.serviceName}</td>
+                                <td style={{ padding: '1.2rem', color: 'var(--color-text-muted)' }}>{booking.date}</td>
                                 <td style={{ padding: '1.2rem' }}>
                                     <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusColor(booking.status)}`}
                                         style={{
@@ -53,11 +53,11 @@ const ClientBookings = () => {
                                         {booking.status}
                                     </span>
                                 </td>
-                                <td style={{ padding: '1.2rem', color: '#334155', fontWeight: '500' }}>{booking.price}</td>
-                                <td style={{ padding: '1.2rem', color: '#64748b', fontSize: '0.9rem', maxWidth: '200px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={booking.description}>
+                                <td style={{ padding: '1.2rem', color: 'var(--color-text-main)', fontWeight: '500' }}>{booking.price}</td>
+                                <td style={{ padding: '1.2rem', color: 'var(--color-text-muted)', fontSize: '0.9rem', maxWidth: '200px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={booking.description}>
                                     {booking.description || '-'}
                                 </td>
-                                <td style={{ padding: '1.2rem', color: '#94a3b8', fontSize: '0.9rem' }}>{booking.notes || '-'}</td>
+                                <td style={{ padding: '1.2rem', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>{booking.notes || '-'}</td>
                             </tr>
                         ))}
                     </tbody>

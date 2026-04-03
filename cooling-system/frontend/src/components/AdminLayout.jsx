@@ -117,7 +117,7 @@ const AdminLayout = () => {
                 </nav>
 
                 <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.2)' }}>
-                    <div style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: '#e2e8f0' }}>Role: Super Admin</div>
+                    <div style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--color-border)' }}>Role: Super Admin</div>
                     <button style={{
                         background: 'rgba(255, 255, 255, 0.2)',
                         border: '1px solid rgba(255,255,255,0.3)',

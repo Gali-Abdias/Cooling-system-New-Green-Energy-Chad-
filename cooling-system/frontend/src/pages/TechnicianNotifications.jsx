@@ -26,10 +26,10 @@ const TechnicianNotifications = () => {
 
             {/* Header */}
             <header style={{ marginBottom: '2rem' }}>
-                <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginBottom: '0.25rem' }}>
+                <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.25rem' }}>
                     Hello, {firstName}! 👋
                 </h1>
-                <p style={{ color: '#64748b', fontSize: '1rem' }}>{today}</p>
+                <p style={{ color: 'var(--color-text-muted)', fontSize: '1rem' }}>{today}</p>
             </header>
 
             {/* KPI Cards Row */}
@@ -94,26 +94,26 @@ const TechnicianNotifications = () => {
             {/* Notifications Section */}
             <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#334155', margin: 0 }}>Recent Updates</h3>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--color-text-main)', margin: 0 }}>Recent Updates</h3>
                     <span style={{ backgroundColor: '#ef4444', color: 'white', fontSize: '0.75rem', padding: '0.1rem 0.5rem', borderRadius: '10px', fontWeight: 'bold' }}>{notifications.length} New</span>
                 </div>
 
                 <div style={{ display: 'grid', gap: '1rem' }}>
                     {notifications.map(note => (
                         <div key={note.id} style={{
-                            backgroundColor: 'white',
+                            backgroundColor: 'var(--color-surface)',
                             padding: '1.25rem',
                             borderRadius: '12px',
                             boxShadow: '0 2px 4px rgba(0,0,0,0.02)',
-                            border: '1px solid #e2e8f0',
-                            borderLeft: note.important ? '4px solid #ef4444' : '4px solid #cbd5e1',
+                            border: '1px solid var(--color-border)',
+                            borderLeft: note.important ? '4px solid #ef4444' : '4px solid var(--color-border)',
                             display: 'flex',
                             gap: '1rem',
                             alignItems: 'flex-start'
                         }}>
                             <div style={{
-                                backgroundColor: note.important ? '#fee2e2' : '#f1f5f9',
-                                color: note.important ? '#ef4444' : '#64748b',
+                                backgroundColor: note.important ? '#fee2e2' : 'var(--color-border)',
+                                color: note.important ? '#ef4444' : 'var(--color-text-muted)',
                                 padding: '0.5rem',
                                 borderRadius: '8px',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center'
@@ -122,10 +122,10 @@ const TechnicianNotifications = () => {
                             </div>
                             <div style={{ flex: 1 }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-                                    <span style={{ fontWeight: '600', color: '#1e293b' }}>{note.title}</span>
-                                    <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>{note.time}</span>
+                                    <span style={{ fontWeight: '600', color: 'var(--color-text-main)' }}>{note.title}</span>
+                                    <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>{note.time}</span>
                                 </div>
-                                <p style={{ margin: 0, color: '#64748b', fontSize: '0.9rem' }}>{note.message}</p>
+                                <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>{note.message}</p>
                             </div>
                         </div>
                     ))}

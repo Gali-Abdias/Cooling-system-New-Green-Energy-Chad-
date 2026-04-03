@@ -53,22 +53,22 @@ const Services = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {services.map(service => (
                     <div key={service.id} style={{
-                        backgroundColor: 'white',
+                        backgroundColor: 'var(--color-surface)',
                         padding: '1.5rem',
                         borderRadius: '0.5rem',
                         boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
-                        border: '1px solid #e2e8f0',
+                        border: '1px solid var(--color-border)',
                         display: 'flex',
                         flexDirection: 'column'
                     }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
-                            <span style={{ fontSize: '0.75rem', fontWeight: '600', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{service.category}</span>
+                            <span style={{ fontSize: '0.75rem', fontWeight: '600', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{service.category}</span>
                             <button onClick={() => handleDelete(service.id)} style={{ color: '#ef4444', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.2rem', lineHeight: 0.5 }}>&times;</button>
                         </div>
                         <h3 style={{ fontSize: '1.1rem', fontWeight: 'bold', marginBottom: '0.5rem', marginTop: '0.5rem' }}>{service.name}</h3>
-                        <p style={{ color: '#64748b', marginBottom: '1rem', flex: 1 }}>{service.description}</p>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid #f1f5f9' }}>
-                            <span style={{ fontWeight: '600', color: '#0f172a' }}>{service.price}</span>
+                        <p style={{ color: 'var(--color-text-muted)', marginBottom: '1rem', flex: 1 }}>{service.description}</p>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid var(--color-border)' }}>
+                            <span style={{ fontWeight: '600', color: 'var(--color-text-main)' }}>{service.price}</span>
                             <button onClick={() => handleEdit(service)} style={{ color: '#059669', fontWeight: '500', background: 'none', border: 'none', cursor: 'pointer' }}>Edit</button>
                         </div>
                     </div>
@@ -81,7 +81,7 @@ const Services = () => {
                     position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
                     backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 50
                 }}>
-                    <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '0.5rem', width: '100%', maxWidth: '500px' }}>
+                    <div style={{ backgroundColor: 'var(--color-surface)', padding: '2rem', borderRadius: '0.5rem', width: '100%', maxWidth: '500px' }}>
                         <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '1.5rem' }}>
                             {editingService ? 'Edit Service' : 'Add New Service'}
                         </h3>
@@ -89,12 +89,12 @@ const Services = () => {
                             <div style={{ marginBottom: '1rem' }}>
                                 <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Service Name</label>
                                 <input type="text" name="name" value={formData.name} onChange={handleChange} required
-                                    style={{ width: '100%', padding: '0.5rem', border: '1px solid #e2e8f0', borderRadius: '0.25rem' }} />
+                                    style={{ width: '100%', padding: '0.5rem', border: '1px solid var(--color-border)', borderRadius: '0.25rem' }} />
                             </div>
                             <div style={{ marginBottom: '1rem' }}>
                                 <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Category</label>
                                 <select name="category" value={formData.category} onChange={handleChange}
-                                    style={{ width: '100%', padding: '0.5rem', border: '1px solid #e2e8f0', borderRadius: '0.25rem' }}>
+                                    style={{ width: '100%', padding: '0.5rem', border: '1px solid var(--color-border)', borderRadius: '0.25rem' }}>
                                     <option value="Installation">Installation</option>
                                     <option value="Maintenance">Maintenance</option>
                                     <option value="Repair">Repair</option>
@@ -103,15 +103,15 @@ const Services = () => {
                             <div style={{ marginBottom: '1rem' }}>
                                 <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Price</label>
                                 <input type="text" name="price" value={formData.price} onChange={handleChange} placeholder="XAF 0.00"
-                                    style={{ width: '100%', padding: '0.5rem', border: '1px solid #e2e8f0', borderRadius: '0.25rem' }} />
+                                    style={{ width: '100%', padding: '0.5rem', border: '1px solid var(--color-border)', borderRadius: '0.25rem' }} />
                             </div>
                             <div style={{ marginBottom: '1.5rem' }}>
                                 <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>Description</label>
                                 <textarea name="description" value={formData.description} onChange={handleChange} rows="3"
-                                    style={{ width: '100%', padding: '0.5rem', border: '1px solid #e2e8f0', borderRadius: '0.25rem' }}></textarea>
+                                    style={{ width: '100%', padding: '0.5rem', border: '1px solid var(--color-border)', borderRadius: '0.25rem' }}></textarea>
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
-                                <button type="button" onClick={() => setIsModalOpen(false)} style={{ padding: '0.5rem 1rem', background: 'none', border: '1px solid #e2e8f0', borderRadius: '0.25rem', cursor: 'pointer' }}>Cancel</button>
+                                <button type="button" onClick={() => setIsModalOpen(false)} style={{ padding: '0.5rem 1rem', background: 'none', border: '1px solid var(--color-border)', borderRadius: '0.25rem', cursor: 'pointer' }}>Cancel</button>
                                 <button type="submit" className="btn btn-primary">Save Service</button>
                             </div>
                         </form>

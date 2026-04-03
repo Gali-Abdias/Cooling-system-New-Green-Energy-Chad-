@@ -52,25 +52,25 @@ const AdminLogs = () => {
             case 'SUCCESS': return { backgroundColor: '#dcfce7', color: '#16a34a' };
             case 'WARNING': return { backgroundColor: '#fef3c7', color: '#d97706' };
             case 'ERROR': return { backgroundColor: '#fee2e2', color: '#dc2626' };
-            default: return { backgroundColor: '#f1f5f9', color: '#64748b' };
+            default: return { backgroundColor: 'var(--color-border)', color: 'var(--color-text-muted)' };
         }
     };
 
     return (
         <div style={{ padding: '0 1rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', borderLeft: '4px solid #64748b', paddingLeft: '1rem' }}>System Audit Logs</h2>
+                <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', borderLeft: '4px solid var(--color-text-muted)', paddingLeft: '1rem' }}>System Audit Logs</h2>
                 <div style={{ display: 'flex', gap: '1rem' }}>
                     <button
                         className="btn"
-                        style={{ backgroundColor: 'white', border: '1px solid #e2e8f0', cursor: 'pointer', padding: '0.5rem 1rem', borderRadius: '6px' }}
+                        style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', cursor: 'pointer', padding: '0.5rem 1rem', borderRadius: '6px' }}
                         onClick={handleExportCSV}
                     >
                         Export CSV
                     </button>
                     <button
                         className="btn"
-                        style={{ backgroundColor: 'white', border: '1px solid #e2e8f0', color: '#dc2626', cursor: 'pointer', padding: '0.5rem 1rem', borderRadius: '6px' }}
+                        style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', color: '#dc2626', cursor: 'pointer', padding: '0.5rem 1rem', borderRadius: '6px' }}
                         onClick={handleClearLogs}
                     >
                         Clear Logs
@@ -80,20 +80,20 @@ const AdminLogs = () => {
 
             <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.95rem' }}>
-                    <thead style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+                    <thead style={{ backgroundColor: 'var(--color-bg-app)', borderBottom: '1px solid var(--color-border)' }}>
                         <tr>
-                            <th style={{ textAlign: 'left', padding: '1rem', color: '#64748b', fontWeight: '600' }}>Timestamp</th>
-                            <th style={{ textAlign: 'left', padding: '1rem', color: '#64748b', fontWeight: '600' }}>Level</th>
-                            <th style={{ textAlign: 'left', padding: '1rem', color: '#64748b', fontWeight: '600' }}>Action</th>
-                            <th style={{ textAlign: 'left', padding: '1rem', color: '#64748b', fontWeight: '600' }}>User</th>
-                            <th style={{ textAlign: 'left', padding: '1rem', color: '#64748b', fontWeight: '600' }}>Details</th>
+                            <th style={{ textAlign: 'left', padding: '1rem', color: 'var(--color-text-muted)', fontWeight: '600' }}>Timestamp</th>
+                            <th style={{ textAlign: 'left', padding: '1rem', color: 'var(--color-text-muted)', fontWeight: '600' }}>Level</th>
+                            <th style={{ textAlign: 'left', padding: '1rem', color: 'var(--color-text-muted)', fontWeight: '600' }}>Action</th>
+                            <th style={{ textAlign: 'left', padding: '1rem', color: 'var(--color-text-muted)', fontWeight: '600' }}>User</th>
+                            <th style={{ textAlign: 'left', padding: '1rem', color: 'var(--color-text-muted)', fontWeight: '600' }}>Details</th>
                         </tr>
                     </thead>
                     <tbody>
                         {logs.length > 0 ? (
                             logs.map(log => (
-                                <tr key={log.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                                    <td style={{ padding: '1rem', fontFamily: 'monospace', color: '#64748b' }}>{log.timestamp}</td>
+                                <tr key={log.id} style={{ borderBottom: '1px solid var(--color-border)' }}>
+                                    <td style={{ padding: '1rem', fontFamily: 'monospace', color: 'var(--color-text-muted)' }}>{log.timestamp}</td>
                                     <td style={{ padding: '1rem' }}>
                                         <span style={{
                                             ...getBadgeStyle(log.type),
@@ -106,16 +106,16 @@ const AdminLogs = () => {
                                         </span>
                                     </td>
                                     <td style={{ padding: '1rem', fontWeight: '500' }}>{log.action}</td>
-                                    <td style={{ padding: '1rem', color: '#334155' }}>
+                                    <td style={{ padding: '1rem', color: 'var(--color-text-main)' }}>
                                         {log.user}
-                                        <span style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8' }}>IP: {log.ip}</span>
+                                        <span style={{ display: 'block', fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>IP: {log.ip}</span>
                                     </td>
-                                    <td style={{ padding: '1rem', color: '#64748b' }}>{log.details}</td>
+                                    <td style={{ padding: '1rem', color: 'var(--color-text-muted)' }}>{log.details}</td>
                                 </tr>
                             ))
                         ) : (
                             <tr>
-                                <td colSpan="5" style={{ padding: '3rem', textAlign: 'center', color: '#94a3b8' }}>
+                                <td colSpan="5" style={{ padding: '3rem', textAlign: 'center', color: 'var(--color-text-muted)' }}>
                                     No logs available.
                                 </td>
                             </tr>

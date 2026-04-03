@@ -81,8 +81,8 @@ const ClientProfile = () => {
     return (
         <div>
             <header style={{ marginBottom: '2.5rem' }}>
-                <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginBottom: '0.5rem' }}>Profile Settings</h1>
-                <p style={{ color: '#64748b' }}>Manage your account details and security.</p>
+                <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>Profile Settings</h1>
+                <p style={{ color: 'var(--color-text-muted)' }}>Manage your account details and security.</p>
             </header>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem' }}>
@@ -91,11 +91,11 @@ const ClientProfile = () => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
                     {/* Profile Picture Card */}
                     <div className="card" style={{
-                        backgroundColor: 'white',
+                        backgroundColor: 'var(--color-surface)',
                         borderRadius: '16px',
                         padding: '2rem',
                         boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
-                        border: '1px solid #f1f5f9',
+                        border: '1px solid var(--color-border)',
                         textAlign: 'center',
                         height: 'fit-content'
                     }}>
@@ -119,14 +119,14 @@ const ClientProfile = () => {
                             {!previewUrl && getInitials(user.fullName || user.username)}
                         </div>
 
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#1e293b', marginBottom: '0.25rem' }}>{user.fullName || user.username}</h3>
-                        <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '1.5rem' }}>Premium Client</p>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '0.25rem' }}>{user.fullName || user.username}</h3>
+                        <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>Premium Client</p>
 
                         <label className="btn-shine" style={{
                             display: 'inline-block',
                             padding: '0.75rem 1.5rem',
-                            backgroundColor: '#e2e8f0',
-                            color: '#475569',
+                            backgroundColor: 'var(--color-border)',
+                            color: 'var(--color-text-muted)',
                             borderRadius: '8px',
                             fontWeight: '600',
                             cursor: 'pointer',
@@ -144,47 +144,47 @@ const ClientProfile = () => {
 
                     {/* Personal Information Card */}
                     <div className="card" style={{
-                        backgroundColor: 'white',
+                        backgroundColor: 'var(--color-surface)',
                         borderRadius: '16px',
                         padding: '2rem',
                         boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
-                        border: '1px solid #f1f5f9'
+                        border: '1px solid var(--color-border)'
                     }}>
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#1e293b', marginBottom: '1.5rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem' }}>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '1.5rem', borderBottom: '1px solid var(--color-border)', paddingBottom: '1rem' }}>
                             Personal Information
                         </h3>
 
                         <form onSubmit={handleUpdateProfile}>
                             <div style={{ marginBottom: '1rem' }}>
-                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Full Name</label>
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-muted)' }}>Full Name</label>
                                 <input
                                     type="text"
                                     name="fullName"
                                     value={personalInfo.fullName}
                                     onChange={handlePersonalInfoChange}
-                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#f8fafc' }}
+                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)' }}
                                 />
                             </div>
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
                                 <div>
-                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Phone Number</label>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-muted)' }}>Phone Number</label>
                                     <input
                                         type="tel"
                                         name="phone"
                                         value={personalInfo.phone}
                                         onChange={handlePersonalInfoChange}
-                                        style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#f8fafc' }}
+                                        style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)' }}
                                     />
                                 </div>
                                 <div>
-                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Address</label>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-muted)' }}>Address</label>
                                     <input
                                         type="text"
                                         name="address"
                                         value={personalInfo.address}
                                         onChange={handlePersonalInfoChange}
                                         placeholder="e.g. 123 Main St"
-                                        style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#f8fafc' }}
+                                        style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)' }}
                                     />
                                 </div>
                             </div>
@@ -204,19 +204,19 @@ const ClientProfile = () => {
 
                     {/* Payment History Card */}
                     <div className="card" style={{
-                        backgroundColor: 'white',
+                        backgroundColor: 'var(--color-surface)',
                         borderRadius: '16px',
                         padding: '2rem',
                         boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
-                        border: '1px solid #f1f5f9'
+                        border: '1px solid var(--color-border)'
                     }}>
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#1e293b', marginBottom: '1.5rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem' }}>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '1.5rem', borderBottom: '1px solid var(--color-border)', paddingBottom: '1rem' }}>
                             Payment History
                         </h3>
                         {paidInvoices.length > 0 ? (
                             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                                 <thead>
-                                    <tr style={{ textAlign: 'left', color: '#64748b', fontSize: '0.9rem', borderBottom: '1px solid #e2e8f0' }}>
+                                    <tr style={{ textAlign: 'left', color: 'var(--color-text-muted)', fontSize: '0.9rem', borderBottom: '1px solid var(--color-border)' }}>
                                         <th style={{ padding: '0.75rem 0' }}>Invoice/Service</th>
                                         <th style={{ padding: '0.75rem 0' }}>Date Paid</th>
                                         <th style={{ padding: '0.75rem 0' }}>Amount</th>
@@ -224,11 +224,11 @@ const ClientProfile = () => {
                                 </thead>
                                 <tbody>
                                     {paidInvoices.map(invoice => (
-                                        <tr key={invoice.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                                            <td style={{ padding: '1rem 0', color: '#1e293b', fontWeight: '500' }}>
+                                        <tr key={invoice.id} style={{ borderBottom: '1px solid var(--color-border)' }}>
+                                            <td style={{ padding: '1rem 0', color: 'var(--color-text-main)', fontWeight: '500' }}>
                                                 {invoice.serviceName || invoice.details || `Invoice #${invoice.id}`}
                                             </td>
-                                            <td style={{ padding: '1rem 0', color: '#64748b' }}>
+                                            <td style={{ padding: '1rem 0', color: 'var(--color-text-muted)' }}>
                                                 {invoice.date || 'N/A'}
                                             </td>
                                             <td style={{ padding: '1rem 0', color: '#059669', fontWeight: '600' }}>
@@ -239,25 +239,25 @@ const ClientProfile = () => {
                                 </tbody>
                             </table>
                         ) : (
-                            <p style={{ color: '#64748b', fontSize: '0.95rem' }}>No past payments found.</p>
+                            <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>No past payments found.</p>
                         )}
                     </div>
 
                     {/* Security Settings Card */}
                     <div className="card" style={{
-                        backgroundColor: 'white',
+                        backgroundColor: 'var(--color-surface)',
                         borderRadius: '16px',
                         padding: '2rem',
                         boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
-                        border: '1px solid #f1f5f9'
+                        border: '1px solid var(--color-border)'
                     }}>
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#1e293b', marginBottom: '1.5rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '1rem' }}>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '1.5rem', borderBottom: '1px solid var(--color-border)', paddingBottom: '1rem' }}>
                             Security Settings
                         </h3>
 
                         <form onSubmit={handleUpdatePassword}>
                             <div style={{ marginBottom: '1.5rem' }}>
-                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Current Password</label>
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-muted)' }}>Current Password</label>
                                 <input
                                     type="password"
                                     name="current"
@@ -267,8 +267,8 @@ const ClientProfile = () => {
                                         width: '100%',
                                         padding: '0.75rem',
                                         borderRadius: '8px',
-                                        border: '1px solid #cbd5e1',
-                                        backgroundColor: '#f8fafc',
+                                        border: '1px solid var(--color-border)',
+                                        backgroundColor: 'var(--color-bg-app)',
                                         outline: 'none'
                                     }}
                                 />
@@ -276,7 +276,7 @@ const ClientProfile = () => {
 
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '2rem' }}>
                                 <div>
-                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>New Password</label>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-muted)' }}>New Password</label>
                                     <input
                                         type="password"
                                         name="new"
@@ -286,14 +286,14 @@ const ClientProfile = () => {
                                             width: '100%',
                                             padding: '0.75rem',
                                             borderRadius: '8px',
-                                            border: '1px solid #cbd5e1',
-                                            backgroundColor: '#f8fafc',
+                                            border: '1px solid var(--color-border)',
+                                            backgroundColor: 'var(--color-bg-app)',
                                             outline: 'none'
                                         }}
                                     />
                                 </div>
                                 <div>
-                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Confirm Password</label>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-muted)' }}>Confirm Password</label>
                                     <input
                                         type="password"
                                         name="confirm"
@@ -303,8 +303,8 @@ const ClientProfile = () => {
                                             width: '100%',
                                             padding: '0.75rem',
                                             borderRadius: '8px',
-                                            border: '1px solid #cbd5e1',
-                                            backgroundColor: '#f8fafc',
+                                            border: '1px solid var(--color-border)',
+                                            backgroundColor: 'var(--color-bg-app)',
                                             outline: 'none'
                                         }}
                                     />

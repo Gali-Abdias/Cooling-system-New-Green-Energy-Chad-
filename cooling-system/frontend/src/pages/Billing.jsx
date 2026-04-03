@@ -48,7 +48,7 @@ const Billing = () => {
                     <tbody>
                         {invoices.map(inv => (
                             <tr key={inv.id} style={{ borderBottom: '1px solid var(--border)' }}>
-                                <td style={{ padding: '1rem', fontFamily: 'monospace', color: '#64748b' }}>#{inv.id}</td>
+                                <td style={{ padding: '1rem', fontFamily: 'monospace', color: 'var(--color-text-muted)' }}>#{inv.id}</td>
                                 <td style={{ padding: '1rem', fontWeight: '600' }}>{inv.client?.name}</td>
                                 <td style={{ padding: '1rem' }}>{inv.serviceName}</td>
                                 <td style={{ padding: '1rem' }}>{formatDate(inv.date)}</td>
@@ -94,7 +94,7 @@ const Billing = () => {
                     backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000
                 }} onClick={() => setSelectedInvoice(null)}>
                     <div style={{
-                        backgroundColor: 'white', padding: '2.5rem', borderRadius: '8px', width: '600px', maxWidth: '90%',
+                        backgroundColor: 'var(--color-surface)', padding: '2.5rem', borderRadius: '8px', width: '600px', maxWidth: '90%',
                         boxShadow: '0 10px 25px rgba(0,0,0,0.2)', fontFamily: 'serif'
                     }} onClick={e => e.stopPropagation()}>
 
@@ -167,7 +167,7 @@ const Billing = () => {
                             <div style={{ display: 'flex', gap: '1rem' }}>
                                 <button
                                     onClick={() => setSelectedInvoice(null)}
-                                    style={{ padding: '0.5rem 1.5rem', border: '1px solid #ddd', backgroundColor: 'white', borderRadius: '6px', cursor: 'pointer' }}
+                                    style={{ padding: '0.5rem 1.5rem', border: '1px solid #ddd', backgroundColor: 'var(--color-surface)', borderRadius: '6px', cursor: 'pointer' }}
                                 >
                                     Close
                                 </button>

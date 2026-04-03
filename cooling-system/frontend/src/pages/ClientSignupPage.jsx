@@ -150,7 +150,7 @@ const ClientSignupPage = () => {
 
 const InputGroup = ({ label, type, name, placeholder, value, onChange }) => (
     <div>
-        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#cbd5e1', fontSize: '0.9rem' }}>{label}</label>
+        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-border)', fontSize: '0.9rem' }}>{label}</label>
         <input
             type={type}
             name={name}

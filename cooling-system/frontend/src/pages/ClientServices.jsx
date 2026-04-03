@@ -130,8 +130,8 @@ const ClientServices = () => {
         <div>
             <header style={{ marginBottom: '2.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                    <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#1e293b', marginBottom: '0.5rem' }}>Service Catalogue</h1>
-                    <p style={{ color: '#64748b' }}>Browse and book professional cooling services.</p>
+                    <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>Service Catalogue</h1>
+                    <p style={{ color: 'var(--color-text-muted)' }}>Browse and book professional cooling services.</p>
                 </div>
                 <button
                     onClick={() => handleBook(null)}
@@ -154,11 +154,11 @@ const ClientServices = () => {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
                 {services.map(service => (
                     <div key={service.id} style={{
-                        backgroundColor: 'white',
+                        backgroundColor: 'var(--color-surface)',
                         borderRadius: '16px',
                         padding: '1.5rem',
-                        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)',
-                        border: '1px solid #f1f5f9',
+                        boxShadow: 'var(--shadow-md)',
+                        border: '1px solid var(--color-border)',
                         display: 'flex',
                         flexDirection: 'column',
                         transition: 'transform 0.2s',
@@ -166,8 +166,8 @@ const ClientServices = () => {
                     }}>
                         <div style={{ marginBottom: '1rem' }}>
                             <span style={{
-                                backgroundColor: '#dbeafe',
-                                color: '#059669',
+                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                color: '#10b981',
                                 padding: '0.25rem 0.75rem',
                                 borderRadius: '999px',
                                 fontSize: '0.75rem',
@@ -178,13 +178,13 @@ const ClientServices = () => {
                             </span>
                         </div>
 
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#1e293b', marginBottom: '0.5rem' }}>{service.name}</h3>
-                        <p style={{ color: '#64748b', fontSize: '0.95rem', lineHeight: '1.5', flex: 1, marginBottom: '1.5rem' }}>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>{service.name}</h3>
+                        <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', lineHeight: '1.5', flex: 1, marginBottom: '1.5rem' }}>
                             {service.description}
                         </p>
 
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid #f1f5f9' }}>
-                            <span style={{ fontSize: '1.1rem', fontWeight: '700', color: '#0f172a' }}>{service.price}</span>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid var(--color-border)' }}>
+                            <span style={{ fontSize: '1.1rem', fontWeight: '700', color: 'var(--color-text-main)' }}>{service.price}</span>
                             <button
                                 onClick={() => handleBook(service)}
                                 className="btn-shine"
@@ -212,17 +212,17 @@ const ClientServices = () => {
                     position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
                     backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 100
                 }}>
-                    <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '12px', width: '500px', maxWidth: '90%' }}>
-                        <h3 style={{ marginTop: 0, marginBottom: '1.5rem', color: '#1e293b' }}>
+                    <div style={{ backgroundColor: 'var(--color-surface)', padding: '2rem', borderRadius: '12px', width: '500px', maxWidth: '90%', border: '1px solid var(--color-border)' }}>
+                        <h3 style={{ marginTop: 0, marginBottom: '1.5rem', color: 'var(--color-text-main)' }}>
                             {selectedService ? `Request Service: ${selectedService.name}` : 'Request a Service'}
                         </h3>
                         <form onSubmit={handleSubmitRequest}>
                             {!selectedService && (
                                 <div style={{ marginBottom: '1rem' }}>
-                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Select Service</label>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-muted)' }}>Select Service</label>
                                     <select
                                         required
-                                        style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                                        style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)' }}
                                         value={formData.serviceId}
                                         onChange={e => setFormData({ ...formData, serviceId: e.target.value })}
                                     >
@@ -235,39 +235,39 @@ const ClientServices = () => {
                             )}
 
                             <div style={{ marginBottom: '1rem' }}>
-                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Preferred Date</label>
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-muted)' }}>Preferred Date</label>
                                 <input
                                     required
                                     type="date"
-                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)' }}
                                     value={formData.date}
                                     onChange={e => setFormData({ ...formData, date: e.target.value })}
                                 />
                             </div>
                             <div style={{ marginBottom: '1rem' }}>
-                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Service Address</label>
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-muted)' }}>Service Address</label>
                                 <input
                                     required
                                     type="text"
-                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)' }}
                                     value={formData.address}
                                     onChange={e => setFormData({ ...formData, address: e.target.value })}
                                     placeholder="Enter your address"
                                 />
                             </div>
                             <div style={{ marginBottom: '1.5rem' }}>
-                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' }}>Description / Specific Requirements</label>
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-muted)' }}>Description / Specific Requirements</label>
                                 <textarea
                                     required
                                     rows="4"
-                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', resize: 'vertical' }}
+                                    style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', resize: 'vertical' }}
                                     value={formData.description}
                                     onChange={e => setFormData({ ...formData, description: e.target.value })}
                                     placeholder="Please describe the issue or any specific requests..."
                                 />
                             </div>
                             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
-                                <button type="button" onClick={handleCloseModal} style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#cbd5e1', cursor: 'pointer' }}>Cancel</button>
+                                <button type="button" onClick={handleCloseModal} style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--color-border)', cursor: 'pointer' }}>Cancel</button>
                                 <button type="submit" style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#10b981', color: 'white', fontWeight: '600', cursor: 'pointer' }}>
                                     Submit Request
                                 </button>

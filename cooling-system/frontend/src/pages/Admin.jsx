@@ -112,8 +112,8 @@ const Admin = () => {
         <div style={{ padding: '2rem', fontFamily: "'Segoe UI', sans-serif" }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
                 <div>
-                    <h2 style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#1e293b', margin: 0 }}>System Administration</h2>
-                    <p style={{ color: '#64748b' }}>Manage internal staff and view client base.</p>
+                    <h2 style={{ fontSize: '1.8rem', fontWeight: 'bold', color: 'var(--color-text-main)', margin: 0 }}>System Administration</h2>
+                    <p style={{ color: 'var(--color-text-muted)' }}>Manage internal staff and view client base.</p>
                 </div>
                 {activeTab === 'staff' && (
                     <button
@@ -133,16 +133,16 @@ const Admin = () => {
             </div>
 
             {/* Tabs */}
-            <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid #e2e8f0', marginBottom: '1.5rem' }}>
+            <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid var(--color-border)', marginBottom: '1.5rem' }}>
                 <TabButton label="Staff Management" active={activeTab === 'staff'} onClick={() => setActiveTab('staff')} />
                 <TabButton label="Client Overview" active={activeTab === 'clients'} onClick={() => setActiveTab('clients')} />
             </div>
 
             {/* Tables */}
-            <div className="card" style={{ backgroundColor: 'white', borderRadius: '12px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', overflow: 'hidden' }}>
+            <div className="card" style={{ backgroundColor: 'var(--color-surface)', borderRadius: '12px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', overflow: 'hidden' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <thead style={{ backgroundColor: '#f8fafc' }}>
-                        <tr style={{ textAlign: 'left', color: '#64748b', fontSize: '0.9rem' }}>
+                    <thead style={{ backgroundColor: 'var(--color-bg-app)' }}>
+                        <tr style={{ textAlign: 'left', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
                             <th style={{ padding: '1rem' }}>User / Company</th>
                             <th style={{ padding: '1rem' }}>Role</th>
                             <th style={{ padding: '1rem' }}>Email / Contact</th>
@@ -152,10 +152,10 @@ const Admin = () => {
                     </thead>
                     <tbody>
                         {(activeTab === 'staff' ? staffMembers : clients).map(user => (
-                            <tr key={user.id} style={{ borderBottom: '1px solid #e2e8f0' }}>
+                            <tr key={user.id} style={{ borderBottom: '1px solid var(--color-border)' }}>
                                 <td style={{ padding: '1rem' }}>
-                                    <div style={{ fontWeight: '600', color: '#334155' }}>{user.fullName || user.username}</div>
-                                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>@{user.username}</div>
+                                    <div style={{ fontWeight: '600', color: 'var(--color-text-main)' }}>{user.fullName || user.username}</div>
+                                    <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>@{user.username}</div>
                                 </td>
                                 <td style={{ padding: '1rem' }}>
                                     <span style={{
@@ -169,7 +169,7 @@ const Admin = () => {
                                         {user.role}
                                     </span>
                                 </td>
-                                <td style={{ padding: '1rem', color: '#475569' }}>{user.email}</td>
+                                <td style={{ padding: '1rem', color: 'var(--color-text-muted)' }}>{user.email}</td>
                                 <td style={{ padding: '1rem' }}>
                                     <span style={{ color: user.active ? '#10b981' : '#ef4444', fontWeight: '500', fontSize: '0.9rem' }}>
                                         {user.active ? '● Active' : '● Inactive'}
@@ -180,9 +180,9 @@ const Admin = () => {
                                         <button
                                             onClick={() => handleEditClick(user)}
                                             style={{
-                                                border: '1px solid #e2e8f0',
-                                                background: 'white',
-                                                color: '#334155',
+                                                border: '1px solid var(--color-border)',
+                                                background: 'var(--color-surface)',
+                                                color: 'var(--color-text-main)',
                                                 cursor: 'pointer',
                                                 padding: '0.4rem 0.8rem',
                                                 borderRadius: '6px',
@@ -196,7 +196,7 @@ const Admin = () => {
                             </tr>
                         ))}
                         {(activeTab === 'staff' ? staffMembers : clients).length === 0 && (
-                            <tr><td colSpan="5" style={{ padding: '2rem', textAlign: 'center', color: '#94a3b8' }}>No users found.</td></tr>
+                            <tr><td colSpan="5" style={{ padding: '2rem', textAlign: 'center', color: 'var(--color-text-muted)' }}>No users found.</td></tr>
                         )}
                     </tbody>
                 </table>
@@ -205,10 +205,10 @@ const Admin = () => {
             {/* Add User Modal */}
             {showModal && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 100 }}>
-                    <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '12px', width: '450px', maxWidth: '90%' }}>
+                    <div style={{ backgroundColor: 'var(--color-surface)', padding: '2rem', borderRadius: '12px', width: '450px', maxWidth: '90%' }}>
                         {!generatedCreds ? (
                             <form onSubmit={handleCreateUser}>
-                                <h3 style={{ marginTop: 0, marginBottom: '1.5rem', color: '#1e293b' }}>Create New Staff Member</h3>
+                                <h3 style={{ marginTop: 0, marginBottom: '1.5rem', color: 'var(--color-text-main)' }}>Create New Staff Member</h3>
 
                                 <div style={{ marginBottom: '1rem' }}>
                                     <label style={labelStyle}>Full Name</label>
@@ -245,7 +245,7 @@ const Admin = () => {
                                 </div>
 
                                 <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
-                                    <button type="button" onClick={() => setShowModal(false)} style={{ ...btnStyle, backgroundColor: '#cbd5e1', color: '#334155' }}>Cancel</button>
+                                    <button type="button" onClick={() => setShowModal(false)} style={{ ...btnStyle, backgroundColor: 'var(--color-border)', color: 'var(--color-text-main)' }}>Cancel</button>
                                     <button type="submit" style={{ ...btnStyle, backgroundColor: '#10b981', color: 'white' }}>Create User</button>
                                 </div>
                             </form>
@@ -253,12 +253,12 @@ const Admin = () => {
                             <div style={{ textAlign: 'center' }}>
                                 <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
                                 <h3 style={{ color: '#10b981', margin: 0 }}>User Created!</h3>
-                                <p style={{ color: '#64748b' }}>Please share these temporary credentials:</p>
+                                <p style={{ color: 'var(--color-text-muted)' }}>Please share these temporary credentials:</p>
 
-                                <div style={{ backgroundColor: '#f1f5f9', padding: '1.5rem', borderRadius: '8px', textAlign: 'left', marginBottom: '1.5rem' }}>
+                                <div style={{ backgroundColor: 'var(--color-border)', padding: '1.5rem', borderRadius: '8px', textAlign: 'left', marginBottom: '1.5rem' }}>
                                     <div style={{ marginBottom: '0.5rem' }}><strong>Role:</strong> {generatedCreds.role}</div>
                                     <div style={{ marginBottom: '0.5rem' }}><strong>Username:</strong> {generatedCreds.username}</div>
-                                    <div><strong>Password:</strong> <span style={{ fontFamily: 'monospace', backgroundColor: '#e2e8f0', padding: '2px 4px', borderRadius: '4px' }}>{generatedCreds.password}</span></div>
+                                    <div><strong>Password:</strong> <span style={{ fontFamily: 'monospace', backgroundColor: 'var(--color-border)', padding: '2px 4px', borderRadius: '4px' }}>{generatedCreds.password}</span></div>
                                 </div>
 
                                 <button
@@ -276,9 +276,9 @@ const Admin = () => {
             {/* Edit User Modal */}
             {editingUser && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 100 }}>
-                    <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '12px', width: '450px', maxWidth: '90%' }}>
+                    <div style={{ backgroundColor: 'var(--color-surface)', padding: '2rem', borderRadius: '12px', width: '450px', maxWidth: '90%' }}>
                         <form onSubmit={handleUpdateUser}>
-                            <h3 style={{ marginTop: 0, marginBottom: '1.5rem', color: '#1e293b' }}>Edit Staff Member</h3>
+                            <h3 style={{ marginTop: 0, marginBottom: '1.5rem', color: 'var(--color-text-main)' }}>Edit Staff Member</h3>
 
                             <div style={{ marginBottom: '1rem' }}>
                                 <label style={labelStyle}>Full Name</label>
@@ -294,7 +294,7 @@ const Admin = () => {
                                 <label style={labelStyle}>Role</label>
                                 <input
                                     type="text"
-                                    style={{ ...inputStyle, backgroundColor: '#f1f5f9', color: '#64748b' }}
+                                    style={{ ...inputStyle, backgroundColor: 'var(--color-border)', color: 'var(--color-text-muted)' }}
                                     value={editingUser.role}
                                     readOnly
                                 />
@@ -303,9 +303,9 @@ const Admin = () => {
                             <div style={{
                                 marginBottom: '1.5rem',
                                 padding: '1.25rem',
-                                border: !editingUser.active ? '2px solid #ef4444' : '1px solid #e2e8f0',
+                                border: !editingUser.active ? '2px solid #ef4444' : '1px solid var(--color-border)',
                                 borderRadius: '8px',
-                                backgroundColor: !editingUser.active ? '#fef2f2' : '#f8fafc',
+                                backgroundColor: !editingUser.active ? '#fef2f2' : 'var(--color-bg-app)',
                                 transition: 'all 0.2s ease-in-out'
                             }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', opacity: editingUser.role === 'ADMIN' ? 0.6 : 1 }}>
@@ -318,11 +318,11 @@ const Admin = () => {
                                         />
                                         <span className="slider" style={!editingUser.active ? { backgroundColor: '#ef4444' } : {}}></span>
                                     </label>
-                                    <span style={{ fontWeight: '600', fontSize: '1.05rem', color: !editingUser.active ? '#ef4444' : '#334155' }}>
+                                    <span style={{ fontWeight: '600', fontSize: '1.05rem', color: !editingUser.active ? '#ef4444' : 'var(--color-text-main)' }}>
                                         Block Account
                                     </span>
                                 </div>
-                                <p style={{ margin: '0.75rem 0 0', fontSize: '0.9rem', color: !editingUser.active ? '#b91c1c' : '#64748b', transition: 'color 0.2s ease-in-out', marginLeft: '4.1rem' }}>
+                                <p style={{ margin: '0.75rem 0 0', fontSize: '0.9rem', color: !editingUser.active ? '#b91c1c' : 'var(--color-text-muted)', transition: 'color 0.2s ease-in-out', marginLeft: '4.1rem' }}>
                                     {editingUser.role === 'ADMIN'
                                         ? "Administrators cannot be blocked."
                                         : !editingUser.active
@@ -341,7 +341,7 @@ const Admin = () => {
                                     Delete Account
                                 </button>
                                 <div style={{ display: 'flex', gap: '1rem' }}>
-                                    <button type="button" onClick={() => setEditingUser(null)} style={{ ...btnStyle, backgroundColor: '#cbd5e1', color: '#334155' }}>Cancel</button>
+                                    <button type="button" onClick={() => setEditingUser(null)} style={{ ...btnStyle, backgroundColor: 'var(--color-border)', color: 'var(--color-text-main)' }}>Cancel</button>
                                     <button type="submit" style={{ ...btnStyle, backgroundColor: '#10b981', color: 'white' }}>Save Changes</button>
                                 </div>
                             </div>
@@ -355,9 +355,9 @@ const Admin = () => {
 
 // Sub-components & Styles
 const KpiCard = ({ title, value, color }) => (
-    <div style={{ flex: 1, backgroundColor: 'white', padding: '1.5rem', borderRadius: '12px', borderTop: `4px solid ${color}`, boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
-        <div style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '0.5rem' }}>{title}</div>
-        <div style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1e293b' }}>{value}</div>
+    <div style={{ flex: 1, backgroundColor: 'var(--color-surface)', padding: '1.5rem', borderRadius: '12px', borderTop: `4px solid ${color}`, boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
+        <div style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginBottom: '0.5rem' }}>{title}</div>
+        <div style={{ fontSize: '2rem', fontWeight: 'bold', color: 'var(--color-text-main)' }}>{value}</div>
     </div>
 );
 
@@ -368,7 +368,7 @@ const TabButton = ({ label, active, onClick }) => (
             padding: '1rem 1.5rem',
             cursor: 'pointer',
             borderBottom: active ? '2px solid #10b981' : '2px solid transparent',
-            color: active ? '#10b981' : '#64748b',
+            color: active ? '#10b981' : 'var(--color-text-muted)',
             fontWeight: active ? '600' : '400'
         }}
     >
@@ -383,12 +383,12 @@ const getRoleColor = (role) => {
         case 'TECHNICIAN': return '#f59e0b';
 
         case 'CLIENT': return '#3b82f6';
-        default: return '#64748b';
+        default: return 'var(--color-text-muted)';
     }
 };
 
-const labelStyle = { display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: '#475569' };
-const inputStyle = { width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', boxSizing: 'border-box' };
+const labelStyle = { display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-muted)' };
+const inputStyle = { width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', outline: 'none', boxSizing: 'border-box' };
 const btnStyle = { padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: '600' };
 
 export default Admin;

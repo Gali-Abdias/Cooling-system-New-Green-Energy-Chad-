@@ -174,9 +174,9 @@ const ClientBilling = () => {
                                             onClick={() => handleDownload(inv.id)}
                                             style={{
                                                 padding: '0.5rem 1rem',
-                                                backgroundColor: '#f1f5f9',
-                                                color: '#475569',
-                                                border: '1px solid #cbd5e1',
+                                                backgroundColor: 'var(--color-border)',
+                                                color: 'var(--color-text-muted)',
+                                                border: '1px solid var(--color-border)',
                                                 borderRadius: '6px',
                                                 fontWeight: '600',
                                                 cursor: 'pointer',
@@ -191,7 +191,7 @@ const ClientBilling = () => {
                         ))}
                         {invoices.length === 0 && (
                             <tr>
-                                <td colSpan="6" style={{ padding: '3rem', textAlign: 'center', color: '#94a3b8' }}>
+                                <td colSpan="6" style={{ padding: '3rem', textAlign: 'center', color: 'var(--color-text-muted)' }}>
                                     No invoices yet. Book a service to generate an invoice.
                                 </td>
                             </tr>

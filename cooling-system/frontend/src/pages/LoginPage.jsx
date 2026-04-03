@@ -142,8 +142,8 @@ const LoginPage = () => {
                                     width: '100%',
                                     padding: '0.75rem 1rem 0.75rem 2.5rem',
                                     borderRadius: 'var(--radius-md)',
-                                    border: '1px solid #e2e8f0',
-                                    backgroundColor: '#f1f5f9', // Light blue-grey background
+                                    border: '1px solid var(--color-border)',
+                                    backgroundColor: 'var(--color-border)', // Light blue-grey background
                                     outline: 'none',
                                     fontSize: '1rem',
                                     transition: 'border-color 0.2s'

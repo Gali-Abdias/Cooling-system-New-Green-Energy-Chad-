@@ -117,7 +117,7 @@ const ManagerLayout = () => {
 
                 {/* Reverted bottom section to just Role and Logout */}
                 <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.2)' }}>
-                    <div style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: '#e2e8f0' }}>Role: Manager</div>
+                    <div style={{ fontSize: '0.9rem', marginBottom: '0.5rem', color: 'var(--color-border)' }}>Role: Manager</div>
                     <button style={{
                         background: 'rgba(255, 255, 255, 0.2)',
                         border: '1px solid rgba(255,255,255,0.3)',

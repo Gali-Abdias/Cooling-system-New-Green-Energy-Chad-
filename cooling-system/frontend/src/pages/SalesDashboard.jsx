@@ -58,11 +58,11 @@ const SalesDashboard = () => {
 };
 
 const statCard = {
-    backgroundColor: 'white',
+    backgroundColor: 'var(--color-surface)',
     padding: '1.5rem',
     borderRadius: '8px',
     boxShadow: '0 2px 4px rgba(0,0,0,0.05)',
-    border: '1px solid #e2e8f0'
+    border: '1px solid var(--color-border)'
 };
 
 const badgeNew = {

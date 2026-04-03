@@ -35,7 +35,7 @@ const AdminSettings = () => {
 
                 {/* General Settings */}
                 <div className="card">
-                    <h3 style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem', marginBottom: '1.5rem' }}>General Configuration</h3>
+                    <h3 style={{ borderBottom: '1px solid var(--color-border)', paddingBottom: '1rem', marginBottom: '1.5rem' }}>General Configuration</h3>
 
                     <div style={{ marginBottom: '1.5rem' }}>
                         <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>System Name</label>
@@ -45,13 +45,13 @@ const AdminSettings = () => {
                             value={settings.systemName}
                             onChange={handleChange}
                         />
-                        <small style={{ color: '#64748b', display: 'block', marginTop: '0.25rem' }}>The name displayed in the header and emails.</small>
+                        <small style={{ color: 'var(--color-text-muted)', display: 'block', marginTop: '0.25rem' }}>The name displayed in the header and emails.</small>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <div>
                             <label style={{ display: 'block', fontWeight: '500' }}>Maintenance Mode</label>
-                            <small style={{ color: '#64748b' }}>Prevents non-admin users from logging in.</small>
+                            <small style={{ color: 'var(--color-text-muted)' }}>Prevents non-admin users from logging in.</small>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center' }}>
                             <span style={{ marginRight: '0.75rem', fontSize: '0.9rem', color: settings.maintenanceMode ? 'var(--primary-600)' : 'var(--slate-500)', fontWeight: '600' }}>
@@ -72,12 +72,12 @@ const AdminSettings = () => {
 
                 {/* Notifications & Automation */}
                 <div className="card">
-                    <h3 style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem', marginBottom: '1.5rem' }}>Automation & Notifications</h3>
+                    <h3 style={{ borderBottom: '1px solid var(--color-border)', paddingBottom: '1rem', marginBottom: '1.5rem' }}>Automation & Notifications</h3>
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
                         <div>
                             <label style={{ display: 'block', fontWeight: '500' }}>Email Notifications</label>
-                            <small style={{ color: '#64748b' }}>Send system alerts to admins.</small>
+                            <small style={{ color: 'var(--color-text-muted)' }}>Send system alerts to admins.</small>
                         </div>
                         <label className="switch">
                             <input
@@ -93,7 +93,7 @@ const AdminSettings = () => {
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
                         <div>
                             <label style={{ display: 'block', fontWeight: '500' }}>Daily Auto-Backup</label>
-                            <small style={{ color: '#64748b' }}>Backup database every night at 00:00.</small>
+                            <small style={{ color: 'var(--color-text-muted)' }}>Backup database every night at 00:00.</small>
                         </div>
                         <label className="switch">
                             <input

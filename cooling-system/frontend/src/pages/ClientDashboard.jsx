@@ -170,19 +170,19 @@ const Bar = ({ label, val1, val2, highlight }) => (
             <div style={{
                 width: '24px',
                 height: `${val1}%`,
-                background: highlight ? 'linear-gradient(to top, #10b981, #60a5fa)' : '#cbd5e1',
+                background: highlight ? 'linear-gradient(to top, #10b981, #60a5fa)' : 'var(--color-border)',
                 borderRadius: '4px 4px 0 0',
                 transition: 'height 0.5s ease-out',
                 position: 'relative'
             }}>
-                {highlight && <div style={{ position: 'absolute', top: '-35px', left: '50%', transform: 'translateX(-50%)', background: '#1e293b', color: 'white', padding: '4px 8px', borderRadius: '4px', fontSize: '0.75rem', whiteSpace: 'nowrap' }}>Eff: {val1}%</div>}
+                {highlight && <div style={{ position: 'absolute', top: '-35px', left: '50%', transform: 'translateX(-50%)', background: 'var(--color-text-main)', color: 'white', padding: '4px 8px', borderRadius: '4px', fontSize: '0.75rem', whiteSpace: 'nowrap' }}>Eff: {val1}%</div>}
             </div>
 
             {/* Bar 2 - Load */}
             <div style={{
                 width: '24px',
                 height: `${val2}%`,
-                background: highlight ? 'linear-gradient(to top, #8b5cf6, #a78bfa)' : '#e2e8f0',
+                background: highlight ? 'linear-gradient(to top, #8b5cf6, #a78bfa)' : 'var(--color-border)',
                 borderRadius: '4px 4px 0 0',
                 transition: 'height 0.5s ease-out 0.1s'
             }}></div>
