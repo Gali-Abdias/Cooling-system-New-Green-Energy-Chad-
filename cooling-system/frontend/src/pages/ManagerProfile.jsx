@@ -187,7 +187,7 @@ const ManagerProfile = () => {
                             type="submit"
                             style={{
                                 width: '100%', padding: '1rem', borderRadius: '8px',
-                                backgroundColor: 'var(--color-text-main)', color: 'white', border: 'none',
+                                backgroundColor: 'var(--color-primary)', color: 'white', border: 'none',
                                 fontWeight: '600', fontSize: '1rem', cursor: 'pointer',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem'
                             }}
