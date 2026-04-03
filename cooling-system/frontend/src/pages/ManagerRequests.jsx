@@ -92,38 +92,48 @@ const ManagerRequests = () => {
                                     </span>
                                 </td>
                                 <td style={{ padding: '1rem 1.5rem' }}>
-                                    {req.status === 'PENDING' ? (
-                                        <div style={{ display: 'flex', gap: '0.5rem' }}>
-                                            <button 
-                                                onClick={() => handleAccept(req)}
-                                                style={{ padding: '0.4rem 0.8rem', backgroundColor: '#10b981', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: '0.8rem', transition: 'transform 0.1s' }}
-                                                onMouseDown={e => e.currentTarget.style.transform = 'scale(0.95)'}
-                                                onMouseUp={e => e.currentTarget.style.transform = 'scale(1)'}
-                                            >
-                                                {t('manager_requests.btn_accept') || 'Accept Request'}
-                                            </button>
-                                            <button 
-                                                onClick={() => handleDecline(req)}
-                                                style={{ padding: '0.4rem 0.8rem', backgroundColor: 'transparent', color: '#ef4444', border: '1px solid #ef4444', borderRadius: '6px', cursor: 'pointer', fontWeight: '600', fontSize: '0.8rem', transition: 'transform 0.1s' }}
-                                                onMouseDown={e => e.currentTarget.style.transform = 'scale(0.95)'}
-                                                onMouseUp={e => e.currentTarget.style.transform = 'scale(1)'}
-                                            >
-                                                {t('manager_requests.btn_decline') || 'Decline'}
-                                            </button>
-                                        </div>
-                                    ) : req.status === 'ACCEPTED' ? (
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#10b981', fontWeight: 'bold', fontSize: '0.85rem' }}>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                            Verified & Accepted
-                                        </div>
-                                    ) : req.status === 'CANCELLED' ? (
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#ef4444', fontWeight: 'bold', fontSize: '0.85rem' }}>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                            Declined
-                                        </div>
-                                    ) : (
-                                        <span style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem', fontStyle: 'italic', fontWeight: '600' }}>{req.status}</span>
-                                    )}
+                                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                        <button 
+                                            onClick={() => handleAccept(req)}
+                                            disabled={req.status !== 'PENDING'}
+                                            style={{ 
+                                                padding: '0.4rem 0.8rem', 
+                                                backgroundColor: req.status === 'PENDING' ? '#10b981' : '#9ca3af', 
+                                                color: 'white', 
+                                                border: 'none', 
+                                                borderRadius: '6px', 
+                                                cursor: req.status === 'PENDING' ? 'pointer' : 'not-allowed', 
+                                                fontWeight: '600', 
+                                                fontSize: '0.8rem', 
+                                                transition: 'transform 0.1s',
+                                                opacity: req.status === 'PENDING' ? 1 : 0.6
+                                            }}
+                                            onMouseDown={e => { if (req.status === 'PENDING') e.currentTarget.style.transform = 'scale(0.95)'; }}
+                                            onMouseUp={e => { if (req.status === 'PENDING') e.currentTarget.style.transform = 'scale(1)'; }}
+                                        >
+                                            {req.status === 'ACCEPTED' ? (t('manager_requests.btn_accepted') || 'Accepted') : (t('manager_requests.btn_accept') || 'Accept Request')}
+                                        </button>
+                                        <button 
+                                            onClick={() => handleDecline(req)}
+                                            disabled={req.status !== 'PENDING'}
+                                            style={{ 
+                                                padding: '0.4rem 0.8rem', 
+                                                backgroundColor: 'transparent', 
+                                                color: req.status === 'PENDING' ? '#ef4444' : '#9ca3af', 
+                                                border: `1px solid ${req.status === 'PENDING' ? '#ef4444' : '#9ca3af'}`, 
+                                                borderRadius: '6px', 
+                                                cursor: req.status === 'PENDING' ? 'pointer' : 'not-allowed', 
+                                                fontWeight: '600', 
+                                                fontSize: '0.8rem', 
+                                                transition: 'transform 0.1s',
+                                                opacity: req.status === 'PENDING' ? 1 : 0.6
+                                            }}
+                                            onMouseDown={e => { if (req.status === 'PENDING') e.currentTarget.style.transform = 'scale(0.95)'; }}
+                                            onMouseUp={e => { if (req.status === 'PENDING') e.currentTarget.style.transform = 'scale(1)'; }}
+                                        >
+                                            {req.status === 'CANCELLED' ? (t('manager_requests.btn_declined') || 'Declined') : (t('manager_requests.btn_decline') || 'Decline')}
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         ))}
