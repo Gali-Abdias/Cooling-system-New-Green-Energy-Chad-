@@ -240,7 +240,7 @@ const ClientBilling = () => {
                             </div>
                         </div>
 
-                        <div style={{ marginBottom: '2rem' }}>
+                        <div style={{ marginBottom: '1.5rem' }}>
                             <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.5rem' }}>Select Bank/Provider</label>
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.5rem' }}>
                                 {['UBA', 'Ecobank', 'Airtel'].map((b) => (
@@ -250,6 +250,25 @@ const ClientBilling = () => {
                                     </div>
                                 ))}
                             </div>
+                        </div>
+
+                        <div style={{ marginBottom: '2rem' }}>
+                            {payMethod === 'card' ? (
+                                <div>
+                                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.5rem' }}>Card Details</label>
+                                    <input type="text" placeholder="Cardholder Name" style={{ width: '100%', padding: '0.75rem', marginBottom: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', fontSize: '0.9rem', boxSizing: 'border-box', outline: 'none' }} />
+                                    <input type="text" placeholder="Card Number (XXXX XXXX XXXX XXXX)" style={{ width: '100%', padding: '0.75rem', marginBottom: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', fontSize: '0.9rem', boxSizing: 'border-box', outline: 'none' }} />
+                                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                                        <input type="text" placeholder="MM/YY" style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', fontSize: '0.9rem', boxSizing: 'border-box', outline: 'none' }} />
+                                        <input type="text" placeholder="CVV" style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', fontSize: '0.9rem', boxSizing: 'border-box', outline: 'none' }} />
+                                    </div>
+                                </div>
+                            ) : (
+                                <div>
+                                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.5rem' }}>Mobile Money Number</label>
+                                    <input type="tel" placeholder="Enter phone number (e.g., +235 XXX XXXX)" style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', fontSize: '0.9rem', boxSizing: 'border-box', outline: 'none' }} />
+                                </div>
+                            )}
                         </div>
 
                         <button onClick={confirmPayment} style={{ width: '100%', padding: '1rem', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '8px', fontWeight: '600', fontSize: '1rem', cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
