@@ -111,7 +111,7 @@ const ManagerRequests = () => {
                                             onMouseDown={e => { if (req.status === 'PENDING') e.currentTarget.style.transform = 'scale(0.95)'; }}
                                             onMouseUp={e => { if (req.status === 'PENDING') e.currentTarget.style.transform = 'scale(1)'; }}
                                         >
-                                            {req.status === 'ACCEPTED' ? (t('manager_requests.btn_accepted') || 'Accepted') : (t('manager_requests.btn_accept') || 'Accept Request')}
+                                            {t('manager_requests.btn_accept') || 'Accept Request'}
                                         </button>
                                         <button 
                                             onClick={() => handleDecline(req)}
@@ -131,7 +131,7 @@ const ManagerRequests = () => {
                                             onMouseDown={e => { if (req.status === 'PENDING') e.currentTarget.style.transform = 'scale(0.95)'; }}
                                             onMouseUp={e => { if (req.status === 'PENDING') e.currentTarget.style.transform = 'scale(1)'; }}
                                         >
-                                            {req.status === 'CANCELLED' ? (t('manager_requests.btn_declined') || 'Declined') : (t('manager_requests.btn_decline') || 'Decline')}
+                                            {t('manager_requests.btn_decline') || 'Decline'}
                                         </button>
                                     </div>
                                 </td>
