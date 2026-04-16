@@ -23,6 +23,18 @@ const TechnicianJob = () => {
     const currentJob = myJobs.length > 0 ? myJobs[0] : null;
     const upcomingJobs = myJobs.length > 1 ? myJobs.slice(1) : [];
 
+    // Also include completed jobs for the history section
+    const completedJobs = useMemo(() => {
+        return bookings.filter(b =>
+            b.technicianId === currentTechId && b.status === 'COMPLETED'
+        ).slice(0, 5); // Show last 5 completed
+    }, [bookings, currentTechId]);
+
+    // Split upcoming jobs into assigned-to-me and unassigned
+    const assignedUpcoming = upcomingJobs.filter(j => j.technicianId === currentTechId);
+    const openUpcoming = upcomingJobs.filter(j => !j.technicianId);
+
+
     const handleViewDetails = (job) => {
         setSelectedJob(job);
     };
@@ -161,26 +173,64 @@ const TechnicianJob = () => {
                     )}
                 </div>
 
-                {/* Right Column: Up Next */}
+                {/* Right Column: Job Queue */}
                 <div style={{ flex: 1 }}>
-                    <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '1rem' }}>Up Next</h3>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                        {upcomingJobs.length > 0 ? (
-                            upcomingJobs.map(job => (
-                                <JobCard key={job.id} job={job} onClick={() => handleViewDetails(job)} />
-                            ))
-                        ) : (
-                            <div style={{
-                                padding: '1.5rem', backgroundColor: 'var(--color-border)', borderRadius: '12px',
-                                color: 'var(--color-text-muted)', textAlign: 'center', fontSize: '0.9rem'
-                            }}>
-                                No upcoming jobs scheduled.
+                    <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '1rem' }}>Job Queue</h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+
+                        {/* Assigned to me - pending */}
+                        {assignedUpcoming.length > 0 && (
+                            <div>
+                                <div style={{ fontSize: '0.72rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#3b82f6', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#3b82f6', display: 'inline-block' }} />
+                                    My Assigned Jobs
+                                </div>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                                    {assignedUpcoming.map(job => (
+                                        <JobCard key={job.id} job={job} variant="assigned" onClick={() => handleViewDetails(job)} />
+                                    ))}
+                                </div>
                             </div>
                         )}
 
+                        {/* Open / unassigned */}
+                        {openUpcoming.length > 0 && (
+                            <div>
+                                <div style={{ fontSize: '0.72rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#9ca3af', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#9ca3af', display: 'inline-block' }} />
+                                    Open to Claim
+                                </div>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                                    {openUpcoming.map(job => (
+                                        <JobCard key={job.id} job={job} variant="open" onClick={() => handleViewDetails(job)} />
+                                    ))}
+                                </div>
+                            </div>
+                        )}
 
+                        {/* Completed history */}
+                        {completedJobs.length > 0 && (
+                            <div>
+                                <div style={{ fontSize: '0.72rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#10b981', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10b981', display: 'inline-block' }} />
+                                    Completed
+                                </div>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                                    {completedJobs.map(job => (
+                                        <JobCard key={job.id} job={job} variant="completed" onClick={() => handleViewDetails(job)} />
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {assignedUpcoming.length === 0 && openUpcoming.length === 0 && completedJobs.length === 0 && (
+                            <div style={{ padding: '1.5rem', backgroundColor: 'var(--color-border)', borderRadius: '12px', color: 'var(--color-text-muted)', textAlign: 'center', fontSize: '0.9rem' }}>
+                                No jobs in queue.
+                            </div>
+                        )}
                     </div>
                 </div>
+
             </div>
 
             {/* Job Details Modal */}
@@ -289,22 +339,59 @@ const TechnicianJob = () => {
     );
 };
 
-const JobCard = ({ job, onClick }) => (
-    <div onClick={onClick} style={{
-        backgroundColor: 'var(--color-surface)', padding: '1rem', borderRadius: '12px',
-        border: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', gap: '1rem',
-        cursor: 'pointer', transition: 'background-color 0.2s'
-    }}
-        onMouseOver={e => e.currentTarget.style.backgroundColor = 'var(--color-bg-app)'}
-        onMouseOut={e => e.currentTarget.style.backgroundColor = 'white'}
-    >
-        <div style={{ fontWeight: 'bold', minWidth: '80px', fontSize: '0.9rem', color: '#10b981' }}>{job.date}</div>
-        <div style={{ height: '30px', width: '2px', backgroundColor: 'var(--color-border)' }}></div>
-        <div>
-            <div style={{ fontWeight: '600', color: 'var(--color-text-main)' }}>{job.serviceName}</div>
-            <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{job.address ? job.address.split(',')[0] : 'Pending Assignment'}</div>
+const JobCard = ({ job, onClick, variant = 'open' }) => {
+    const styleMap = {
+        assigned: {
+            border: '1px solid rgba(59,130,246,0.4)',
+            dateColor: '#3b82f6',
+            badge: { text: 'Assigned to Me', bg: '#dbeafe', color: '#1e40af' },
+        },
+        open: {
+            border: '1px solid var(--color-border)',
+            dateColor: '#9ca3af',
+            badge: { text: 'Unassigned', bg: '#f3f4f6', color: '#6b7280' },
+        },
+        completed: {
+            border: '1px solid rgba(16,185,129,0.3)',
+            dateColor: '#10b981',
+            badge: { text: '✓ Done', bg: '#dcfce7', color: '#166534' },
+            dimmed: true,
+        },
+    };
+    const s = styleMap[variant] || styleMap.open;
+    return (
+        <div onClick={onClick} style={{
+            backgroundColor: 'var(--color-surface)',
+            padding: '0.85rem 1rem',
+            borderRadius: '12px',
+            border: s.border,
+            display: 'flex', alignItems: 'center', gap: '0.85rem',
+            cursor: 'pointer', transition: 'background-color 0.2s',
+            opacity: s.dimmed ? 0.7 : 1,
+        }}
+            onMouseOver={e => e.currentTarget.style.backgroundColor = 'var(--color-bg-app)'}
+            onMouseOut={e => e.currentTarget.style.backgroundColor = 'var(--color-surface)'}
+        >
+            <div style={{ fontWeight: 'bold', minWidth: '75px', fontSize: '0.82rem', color: s.dateColor }}>{job.date}</div>
+            <div style={{ height: '28px', width: '2px', backgroundColor: 'var(--color-border)', flexShrink: 0 }}></div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                    <div style={{
+                        fontWeight: '600', color: s.dimmed ? 'var(--color-text-muted)' : 'var(--color-text-main)',
+                        fontSize: '0.9rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'
+                    }}>{job.serviceName}</div>
+                    <span style={{
+                        fontSize: '0.65rem', backgroundColor: s.badge.bg, color: s.badge.color,
+                        padding: '0.15rem 0.5rem', borderRadius: '99px', fontWeight: '700', whiteSpace: 'nowrap', flexShrink: 0
+                    }}>{s.badge.text}</span>
+                </div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', marginTop: '0.2rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {job.address ? job.address.split(',')[0] : 'No address'}
+                </div>
+            </div>
         </div>
-    </div>
-);
+    );
+};
+
 
 export default TechnicianJob;
