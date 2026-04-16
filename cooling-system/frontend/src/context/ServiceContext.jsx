@@ -115,7 +115,7 @@ export const ServiceProvider = ({ children }) => {
             await api.put(`/interventions/${updatedBooking.id}`, payload);
             
             // Immediately update the local state array so React re-renders instantly
-            setBookings(prev => prev.map(b => b.id === updatedBooking.id ? { ...b, status: updatedBooking.status } : b));
+            setBookings(prev => prev.map(b => b.id === updatedBooking.id ? { ...b, ...updatedBooking } : b));
             
             await fetchInterventions();
         } catch (error) {
