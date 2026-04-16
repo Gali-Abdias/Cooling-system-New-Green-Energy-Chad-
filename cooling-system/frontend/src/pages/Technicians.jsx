@@ -169,28 +169,34 @@ const Technicians = () => {
                                         return (
                                             <div key={booking.id} style={{
                                                 padding: '1rem', border: '1px solid var(--color-border)', borderRadius: '8px',
-                                                cursor: 'pointer', transition: 'all 0.2s', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                                                cursor: isAssigned ? 'default' : 'pointer', transition: 'all 0.2s', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                                                 backgroundColor: isAssigned ? 'var(--color-bg-app)' : 'transparent',
-                                                opacity: isAssigned ? 0.8 : 1
+                                                opacity: isAssigned ? 0.7 : 1
                                             }}
-                                                onClick={() => handleAssignJob(booking)}
-                                                onMouseOver={e => { e.currentTarget.style.borderColor = isAssigned ? '#f59e0b' : '#10b981'; e.currentTarget.style.backgroundColor = 'var(--color-surface)'; }}
-                                                onMouseOut={e => { e.currentTarget.style.borderColor = 'var(--color-border)'; e.currentTarget.style.backgroundColor = isAssigned ? 'var(--color-bg-app)' : 'transparent'; }}
+                                                onClick={() => !isAssigned && handleAssignJob(booking)}
+                                                onMouseOver={e => {
+                                                    if (!isAssigned) { e.currentTarget.style.borderColor = '#10b981'; e.currentTarget.style.backgroundColor = 'var(--color-surface)'; }
+                                                }}
+                                                onMouseOut={e => {
+                                                    if (!isAssigned) { e.currentTarget.style.borderColor = 'var(--color-border)'; e.currentTarget.style.backgroundColor = 'transparent'; }
+                                                }}
                                             >
                                                 <div>
                                                     <div style={{ fontWeight: '600', color: 'var(--color-text-main)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                                                         {booking.serviceName}
                                                         {isAssigned && (
-                                                            <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.4rem', backgroundColor: '#fef3c7', color: '#92400e', borderRadius: '4px', fontWeight: 'bold' }}>
+                                                            <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.4rem', backgroundColor: '#e5e7eb', color: '#4b5563', borderRadius: '4px', fontWeight: 'bold' }}>
                                                                 Assigned
                                                             </span>
                                                         )}
                                                     </div>
                                                     <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', marginTop: '0.2rem' }}>{booking.date}</div>
                                                 </div>
-                                                <div style={{ fontWeight: 'bold', color: isAssigned ? '#f59e0b' : '#10b981', fontSize: '0.9rem' }}>
-                                                    {isAssigned ? 'Reassign →' : 'Assign →'}
-                                                </div>
+                                                {!isAssigned && (
+                                                    <div style={{ fontWeight: 'bold', color: '#10b981', fontSize: '0.9rem' }}>
+                                                        Assign →
+                                                    </div>
+                                                )}
                                             </div>
                                         );
                                     })}
