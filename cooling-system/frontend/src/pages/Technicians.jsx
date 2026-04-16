@@ -85,8 +85,8 @@ const Technicians = () => {
         setSelectedTech(null);
     };
 
-    // Filter only pending bookings
-    const pendingBookings = bookings.filter(b => b.status === 'PENDING');
+    // Filter assignable bookings (PENDING or ACCEPTED)
+    const assignableBookings = bookings.filter(b => b.status === 'PENDING' || b.status === 'ACCEPTED');
 
     return (
         <div style={{ padding: '2rem', fontFamily: "'Segoe UI', sans-serif" }}>
@@ -157,14 +157,14 @@ const Technicians = () => {
                     }} onClick={e => e.stopPropagation()}>
                         <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--color-border)' }}>
                             <h3 style={{ margin: 0 }}>Assign Job to {selectedTech.name}</h3>
-                            <p style={{ margin: '0.5rem 0 0', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>Select a pending service request.</p>
+                            <p style={{ margin: '0.5rem 0 0', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>Select a service request to assign.</p>
                         </div>
                         <div style={{ padding: '1rem' }}>
-                            {pendingBookings.length === 0 ? (
-                                <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--color-text-muted)' }}>No pending jobs available.</div>
+                            {assignableBookings.length === 0 ? (
+                                <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--color-text-muted)' }}>No jobs available to assign.</div>
                             ) : (
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                                    {pendingBookings.map(booking => (
+                                    {assignableBookings.map(booking => (
                                         <div key={booking.id} style={{
                                             padding: '1rem', border: '1px solid var(--color-border)', borderRadius: '8px',
                                             cursor: 'pointer', transition: 'border-color 0.2s', display: 'flex', justifyContent: 'space-between', alignItems: 'center'
