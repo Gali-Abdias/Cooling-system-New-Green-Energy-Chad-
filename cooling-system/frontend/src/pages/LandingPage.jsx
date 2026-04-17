@@ -174,7 +174,7 @@ const LandingPage = () => {
             {/* ── PAGE: SERVICES ── */}
             {page === 'services' && (
                 <div style={{ flex: 1, backgroundColor: 'var(--color-bg-app)', padding: '4rem 2rem' }}>
-                    <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+                    <div style={{ maxWidth: '100%', margin: '0 auto' }}>
                         {/* Header */}
                         <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
                             <span style={{
@@ -205,12 +205,6 @@ const LandingPage = () => {
                                     <div style={{ position: 'relative', height: '200px', overflow: 'hidden' }}>
                                         <img src={service.img} alt={service.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '4px', background: service.accent }} />
-                                        <div style={{
-                                            position: 'absolute', top: '1rem', left: '1rem', width: '40px', height: '40px',
-                                            backgroundColor: service.accent, borderRadius: '10px',
-                                            display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem',
-                                            boxShadow: '0 4px 10px rgba(0,0,0,0.2)'
-                                        }}>{service.icon}</div>
                                     </div>
                                     <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                                         <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--color-text-main)', margin: 0 }}>{service.title}</h3>
