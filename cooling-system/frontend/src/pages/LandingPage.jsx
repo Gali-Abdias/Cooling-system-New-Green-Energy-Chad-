@@ -118,22 +118,22 @@ const LandingPage = () => {
             {/* ── PAGE: HOME ── */}
             {page === 'home' && (
                 <header style={{ flex: 1, background: heroBg, padding: '6rem 2rem 5rem', position: 'relative', overflow: 'hidden', minHeight: '80vh', display: 'flex', alignItems: 'center' }}>
-                    <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6rem', alignItems: 'center', width: '100%' }}>
+                    <div style={{ maxWidth: '1250px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '6rem', alignItems: 'center', width: '100%' }}>
 
                         {/* Left: Logo + Company name stacked */}
                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                                <img src={logo} alt="Logo" style={{ width: '90px', height: '90px', objectFit: 'contain' }} />
-                                <span style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--color-text-main)', lineHeight: 1.2 }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+                                <img src={logo} alt="Logo" style={{ width: '100px', height: '100px', objectFit: 'contain' }} />
+                                <span style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', lineHeight: 1.2 }}>
                                     New Green Energy Chad
                                 </span>
                             </div>
                         </div>
 
                         {/* Right: Headline, subtitle, description, buttons */}
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', minWidth: '600px', paddingLeft: '2rem' }}>
                             <h1 style={{
-                                fontSize: '2.6rem', fontWeight: '800', lineHeight: 1.15, margin: 0,
+                                fontSize: '2.55rem', fontWeight: '800', lineHeight: 1.15, margin: 0,
                                 color: theme === 'dark' ? '#6ee7b7' : '#065f46'
                             }}>
                                 {t('landing_page.headline_pt1')}<br />{t('landing_page.headline_pt2')}
