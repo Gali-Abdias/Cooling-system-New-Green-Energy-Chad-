@@ -164,7 +164,7 @@ const LoginPage = () => {
                             <input type="checkbox" name="remember" style={{ width: 'auto' }} />
                             Remember me
                         </label>
-                        <a href="#" style={{ color: 'var(--primary)', fontSize: '0.9rem', fontWeight: '600', textDecoration: 'none' }}>Forgot password?</a>
+                        <Link to="/forgot-password" style={{ color: 'var(--primary)', fontSize: '0.9rem', fontWeight: '600', textDecoration: 'none' }}>Forgot password?</Link>
                     </div>
 
                     <button

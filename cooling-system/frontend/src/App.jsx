@@ -40,6 +40,9 @@ import { BillingProvider } from './context/BillingContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
 
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import ResetPasswordPage from './pages/ResetPasswordPage';
+
 function App() {
   return (
     <ThemeProvider>
@@ -50,6 +53,8 @@ function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/client-signup" element={<ClientSignupPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
           {/* Client Portal Routes */}
           <Route path="/client" element={<ClientLayout />}>
             <Route index element={<ClientDashboard />} />

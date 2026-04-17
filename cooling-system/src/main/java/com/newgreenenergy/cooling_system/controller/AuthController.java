@@ -39,4 +39,55 @@ public class AuthController {
             return ResponseEntity.badRequest().body("Error registering user: " + e.getMessage());
         }
     }
+
+    @Autowired
+    private com.newgreenenergy.cooling_system.service.PasswordResetService passwordResetService;
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<?> forgotPassword(@RequestBody Map<String, String> request) {
+        String email = request.get("email");
+        if (email == null || email.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Email is required"));
+        }
+
+        try {
+            passwordResetService.processForgotPassword(email);
+            return ResponseEntity.ok().body(Map.of("message", "A password reset link has been successfully sent to " + email + "."));
+        } catch (RuntimeException e) {
+            String message = e.getMessage();
+            HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
+            
+            if (message.contains("not registered")) {
+                status = HttpStatus.NOT_FOUND;
+            }
+            
+            return ResponseEntity.status(status).body(Map.of("message", message));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("message", "An unexpected error occurred. Please try again later."));
+        }
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<?> resetPassword(@RequestBody Map<String, String> request) {
+        String token = request.get("token");
+        String newPassword = request.get("password");
+
+        if (token == null || newPassword == null) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Token and new password are required"));
+        }
+
+        try {
+            boolean success = passwordResetService.updatePassword(token, newPassword);
+            if (success) {
+                return ResponseEntity.ok().body(Map.of("message", "Password has been successfully updated."));
+            } else {
+                return ResponseEntity.badRequest().body(Map.of("message", "Invalid or expired password reset token."));
+            }
+        } catch (Exception e) {
+            System.err.println("Error processing password reset: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("message", "An error occurred while processing your request."));
+        }
+    }
 }
