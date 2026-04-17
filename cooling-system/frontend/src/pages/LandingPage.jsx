@@ -1,186 +1,371 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import logo from '../assets/logo.png';
-import { Globe, Moon, Sun } from 'lucide-react';
+import serviceInstallation from '../assets/service_installation.png';
+import serviceRepair from '../assets/service_repair.png';
+import serviceContract from '../assets/service_contract.png';
+import serviceMaintenance from '../assets/service_maintenance.png';
+import { Moon, Sun } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 
+/* ─── Data ─── */
+const SERVICES = [
+    {
+        img: serviceInstallation, icon: '🔧', accent: '#3b82f6',
+        title: 'Professional AC Installation',
+        desc: 'Upgrade your space with expert installation services. We handle everything from site assessment to electrical setup, ensuring peak efficiency from day one.',
+        bestFor: 'New constructions, office upgrades, and replacing outdated units.',
+        full: 'Our installation team performs a full site assessment to determine the best unit type and placement. We handle all mounting, refrigerant piping, electrical connections, and initial commissioning — leaving you with a fully tested, perfectly calibrated system.'
+    },
+    {
+        img: serviceRepair, icon: '⚡', accent: '#ef4444',
+        title: 'Emergency & General AC Repair',
+        desc: 'Warm air, strange noises, or leaks? Our certified technicians are dispatched with the right tools to diagnose and fix any issue fast.',
+        bestFor: 'Sudden breakdowns, gas leaks (R22/R410a), and compressor failures.',
+        full: 'We operate a rapid-response dispatch system so a qualified technician reaches you as quickly as possible. Our vans are stocked with common spare parts covering compressors, capacitors, fan motors, and refrigerant top-ups — so most repairs are completed in a single visit.'
+    },
+    {
+        img: serviceContract, icon: '📋', accent: '#8b5cf6',
+        title: 'Annual Maintenance Contracts (AMC)',
+        desc: 'Protect your investment with scheduled, proactive servicing that keeps your units running smoothly all year round.',
+        bestFor: 'Corporate offices, server rooms, and homeowners seeking peace of mind.',
+        full: 'An AMC gives you priority scheduling, discounted labour rates, and two to four planned maintenance visits per year. Our engineers clean coils, check electrical connections, verify refrigerant charge, and complete a full-system health report after every visit.'
+    },
+    {
+        img: serviceMaintenance, icon: '🌿', accent: '#10b981',
+        title: 'Routine Servicing & Filter Replacement',
+        desc: 'Improve indoor air quality and lower energy bills with regular cleaning of filters, coils, and refrigerant checks.',
+        bestFor: 'Seasonal check-ups and maintaining healthy air quality.',
+        full: 'Dirty filters and clogged condenser coils can increase energy consumption by up to 30%. Our routine servicing removes contaminants, sanitises the indoor unit, and verifies that every component is operating within manufacturer tolerances — extending the life of your system.'
+    },
+];
+
+/* ─── Component ─── */
 const LandingPage = () => {
     const navigate = useNavigate();
     const { language, toggleLanguage, t } = useLanguage();
     const { theme, toggleTheme } = useTheme();
+    const [page, setPage] = useState('home');
+
+    const navLinks = [
+        { key: 'home',    label: t('landing_page.home')     },
+        { key: 'services',label: t('landing_page.services') },
+        { key: 'about',   label: t('landing_page.about_us') },
+        { key: 'contact', label: t('landing_page.contact')  },
+    ];
+
+    /* shared gradient for hero-style backgrounds */
+    const heroBg = theme === 'dark'
+        ? 'linear-gradient(180deg, #052e16 0%, var(--color-bg-app) 100%)'
+        : 'linear-gradient(180deg, #d1fae5 0%, #ffffff 100%)';
 
     return (
         <div style={{ fontFamily: 'var(--font-sans)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-            {/* Navigation Bar */}
+
+            {/* ── Nav ── */}
             <nav style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr auto 1fr',
-                alignItems: 'center',
-                padding: '1.5rem 2rem',
+                display: 'grid', gridTemplateColumns: '1fr auto 1fr',
+                alignItems: 'center', padding: '1rem 2rem',
                 backgroundColor: 'var(--color-surface)',
-                boxShadow: '0 2px 10px rgba(0,0,0,0.05)'
+                boxShadow: '0 2px 10px rgba(0,0,0,0.07)',
+                position: 'sticky', top: 0, zIndex: 50
             }}>
-                {/* Left Side: Brand */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <img src={logo} alt="New Green Energy Chad Logo" style={{ height: '40px' }} />
-                    <span style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--primary-dark)', whiteSpace: 'nowrap' }}>
+                {/* Brand */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer' }} onClick={() => setPage('home')}>
+                    <img src={logo} alt="Logo" style={{ height: '38px' }} />
+                    <span style={{ fontSize: '1.1rem', fontWeight: '700', color: 'var(--color-primary)', whiteSpace: 'nowrap' }}>
                         New Green Energy Chad
                     </span>
                 </div>
 
-                {/* Center: Links */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '2.5rem', justifyContent: 'center' }}>
-                    <a href="#" style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.95rem', textDecoration: 'none' }}>{t('landing_page.home')}</a>
-                    <a href="#features" style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.95rem', textDecoration: 'none' }}>{t('landing_page.services')}</a>
-                    <a href="#about" style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.95rem', textDecoration: 'none' }}>{t('landing_page.about_us')}</a>
-                    <a href="#contact" style={{ color: 'var(--color-text-main)', fontWeight: '600', fontSize: '0.95rem', textDecoration: 'none' }}>{t('landing_page.contact')}</a>
+                {/* Center links */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                    {navLinks.map(link => (
+                        <button key={link.key} onClick={() => setPage(link.key)} style={{
+                            background: 'none', border: 'none', cursor: 'pointer',
+                            padding: '0.5rem 1rem', borderRadius: '8px',
+                            fontWeight: page === link.key ? '700' : '500',
+                            fontSize: '0.95rem',
+                            color: page === link.key ? 'var(--color-primary)' : 'var(--color-text-muted)',
+                            borderBottom: page === link.key ? '2px solid var(--color-primary)' : '2px solid transparent',
+                            transition: 'all 0.15s'
+                        }}>
+                            {link.label}
+                        </button>
+                    ))}
                 </div>
-                
-                {/* Right Side: Actions */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', justifyContent: 'flex-end' }}>
-                    <button onClick={toggleTheme} style={{
-                        background: 'transparent', border: 'none',
-                        color: 'var(--color-text-main)', display: 'flex', alignItems: 'center', cursor: 'pointer', padding: '0'
-                    }}>
-                        {theme === 'light' ? <Moon size={22} /> : <Sun size={22} />}
+
+                {/* Right actions */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', justifyContent: 'flex-end' }}>
+                    <button onClick={toggleTheme} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-main)', display: 'flex' }}>
+                        {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
                     </button>
-                    
-                    <button 
-                        onClick={() => navigate('/login')}
-                        className="btn btn-primary"
-                        style={{ borderRadius: '8px', padding: '0.5rem 1.2rem', fontWeight: '600', fontSize: '0.95rem', cursor: 'pointer' }}
-                    >
+                    <button onClick={() => navigate('/login')} className="btn btn-primary"
+                        style={{ borderRadius: '8px', padding: '0.5rem 1.2rem', fontWeight: '600', fontSize: '0.9rem', cursor: 'pointer' }}>
                         {t('landing_page.login_portal')}
                     </button>
-
                     <button onClick={toggleLanguage} style={{
-                        background: 'transparent', border: '1px solid var(--color-border)', borderRadius: '8px',
-                        padding: '0.5rem 1rem', color: 'var(--color-text-main)', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '0.9rem'
+                        background: 'none', border: '1px solid var(--color-border)', borderRadius: '8px',
+                        padding: '0.45rem 0.9rem', color: 'var(--color-text-main)', fontWeight: '500',
+                        cursor: 'pointer', fontSize: '0.85rem'
                     }}>
-                        {language.toUpperCase()} <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>▼</span>
+                        {language.toUpperCase()} <span style={{ fontSize: '0.65rem' }}>▼</span>
                     </button>
                 </div>
             </nav>
 
-            {/* Hero Section */}
-            <header style={{
-                flex: 1,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '4rem 2rem',
-        background: theme === 'dark'
-                    ? 'linear-gradient(180deg, #052e16 0%, var(--color-bg-app) 100%)'
-                    : 'linear-gradient(180deg, #d1fae5 0%, #ffffff 100%)',
-                position: 'relative',
-                overflow: 'hidden'
-            }}>
-                <div className="container" style={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
-                    gap: '8rem',
-                    alignItems: 'center',
-                    zIndex: 1,
-                    width: '100%',
-                    maxWidth: '95%',
-                    margin: '0 auto',
-                    padding: '2rem 4rem'
-                }}>
+            {/* ── PAGE: HOME ── */}
+            {page === 'home' && (
+                <header style={{ flex: 1, background: heroBg, padding: '6rem 2rem 5rem', position: 'relative', overflow: 'hidden', minHeight: '80vh', display: 'flex', alignItems: 'center' }}>
+                    <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6rem', alignItems: 'center', width: '100%' }}>
 
-                    {/* Left Side: Brand Identity (Logo + Name) */}
-                    <div style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '1.5rem',
-                        padding: '2rem',
-                    }}>
-                        <img src={logo} alt="New Green Energy Chad Logo" style={{
-                            width: '120px',
-                            height: 'auto',
-                            filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.1))',
-                            mixBlendMode: 'multiply'
-                        }} />
-                        <div style={{ display: 'flex', flexDirection: 'column' }}>
-                            <span style={{
-                                fontSize: '2.5rem',
-                                fontWeight: '800',
-                                color: 'var(--color-text-main)',
-                                lineHeight: '1.1'
-                            }}>
-                                New Green Energy Chad
-                            </span>
+                        {/* Left: Logo + Company name stacked */}
+                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                                <img src={logo} alt="Logo" style={{ width: '90px', height: '90px', objectFit: 'contain' }} />
+                                <span style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--color-text-main)', lineHeight: 1.2 }}>
+                                    New Green Energy Chad
+                                </span>
+                            </div>
                         </div>
-                    </div>
 
-                    {/* Right Side: Hero Content (Headline + Actions) */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', paddingLeft: '2rem' }}>
-                        <div>
+                        {/* Right: Headline, subtitle, description, buttons */}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             <h1 style={{
-                                fontSize: '3rem',
-                                lineHeight: '1.1',
-                                fontWeight: '700',
-                                marginBottom: '1rem',
-                                color: 'var(--color-primary)', /* Dark mode compatible replacement for primary-600 */
+                                fontSize: '2.6rem', fontWeight: '800', lineHeight: 1.15, margin: 0,
+                                color: theme === 'dark' ? '#6ee7b7' : '#065f46'
                             }}>
-                                {t('landing_page.headline_pt1')} <br /> {t('landing_page.headline_pt2')}
+                                {t('landing_page.headline_pt1')}<br />{t('landing_page.headline_pt2')}
                             </h1>
-                            <h2 style={{
-                                fontSize: '2rem',
-                                fontWeight: '800',
-                                color: 'var(--color-text-main)', /* Make sure subtitle relies on theme */
-                                margin: 0,
-                                marginBottom: '1rem'
-                            }}>
+                            <h2 style={{ fontSize: '1.15rem', fontWeight: '700', color: 'var(--color-text-main)', margin: 0 }}>
                                 {t('landing_page.subheadline')}
                             </h2>
+                            <p style={{
+                                color: 'var(--color-text-muted)', fontSize: '0.95rem', lineHeight: 1.7, margin: 0,
+                                maxWidth: '540px'
+                            }}>
+                                {t('landing_page.description')}
+                            </p>
+                            <div style={{ display: 'flex', gap: '1rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
+                                <button onClick={() => navigate('/login')} className="btn btn-primary"
+                                    style={{ padding: '0.75rem 2rem', fontSize: '0.95rem', borderRadius: '50px', fontWeight: '700', cursor: 'pointer' }}>
+                                    {t('landing_page.get_started')}
+                                </button>
+                                <button onClick={() => setPage('services')}
+                                    style={{ padding: '0.75rem 2rem', fontSize: '0.95rem', borderRadius: '50px', fontWeight: '700',
+                                        backgroundColor: '#4b5563', color: 'white', border: 'none', cursor: 'pointer' }}>
+                                    {t('landing_page.see_demo')}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Wave */}
+                    <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', lineHeight: 0 }}>
+                        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg">
+                            <path fill="var(--color-bg-app)" d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" />
+                        </svg>
+                    </div>
+                </header>
+            )}
+
+
+            {/* ── PAGE: SERVICES ── */}
+            {page === 'services' && (
+                <div style={{ flex: 1, backgroundColor: 'var(--color-bg-app)', padding: '4rem 2rem' }}>
+                    <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+                        {/* Header */}
+                        <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+                            <span style={{
+                                display: 'inline-block', backgroundColor: 'rgba(16,185,129,0.12)', color: '#10b981',
+                                fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase',
+                                padding: '0.35rem 1rem', borderRadius: '99px', marginBottom: '1rem'
+                            }}>What We Offer</span>
+                            <h1 style={{ fontSize: '2.4rem', fontWeight: '800', color: 'var(--color-text-main)', margin: '0 0 1rem', letterSpacing: '-0.02em' }}>
+                                Our Cooling &amp; Air-Conditioning Services
+                            </h1>
+                            <p style={{ fontSize: '1.05rem', color: 'var(--color-text-muted)', maxWidth: '600px', margin: '0 auto', lineHeight: 1.7 }}>
+                                Expert climate control solutions for your home and business. At New Green Energy Chad, we provide
+                                comprehensive HVAC services to keep your environment comfortable, efficient, and safe.
+                            </p>
                         </div>
 
-                        <p style={{ fontSize: '1.125rem', color: 'var(--color-text-muted)', marginBottom: '1rem', lineHeight: '1.6' }}>
-                            {t('landing_page.description')}
-                        </p>
+                        {/* Cards */}
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(265px,1fr))', gap: '2rem' }}>
+                            {SERVICES.map((service, i) => (
+                                <div key={i} style={{
+                                    backgroundColor: 'var(--color-surface)', borderRadius: '20px', overflow: 'hidden',
+                                    border: '1px solid var(--color-border)', boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
+                                    transition: 'transform 0.25s, box-shadow 0.25s', display: 'flex', flexDirection: 'column'
+                                }}
+                                    onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 14px 36px rgba(0,0,0,0.13)'; }}
+                                    onMouseOut={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.06)'; }}
+                                >
+                                    <div style={{ position: 'relative', height: '200px', overflow: 'hidden' }}>
+                                        <img src={service.img} alt={service.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '4px', background: service.accent }} />
+                                        <div style={{
+                                            position: 'absolute', top: '1rem', left: '1rem', width: '40px', height: '40px',
+                                            backgroundColor: service.accent, borderRadius: '10px',
+                                            display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem',
+                                            boxShadow: '0 4px 10px rgba(0,0,0,0.2)'
+                                        }}>{service.icon}</div>
+                                    </div>
+                                    <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                                        <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--color-text-main)', margin: 0 }}>{service.title}</h3>
+                                        <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', lineHeight: 1.65, margin: 0, flex: 1 }}>{service.full}</p>
+                                        <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '0.75rem', fontSize: '0.8rem' }}>
+                                            <span style={{ fontWeight: '700', color: service.accent }}>Best for: </span>
+                                            <span style={{ color: 'var(--color-text-muted)' }}>{service.bestFor}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
 
-                        <div style={{ display: 'flex', gap: '1rem' }}>
-                            <button
-                                onClick={() => navigate('/login')}
-                                className="btn btn-primary"
-                                style={{
-                                    padding: '0.875rem 2.5rem',
-                                    fontSize: '1rem',
-                                    borderRadius: '50px',
-                                    fontWeight: '600'
-                                }}
-                            >
-                                {t('landing_page.get_started')}
-                            </button>
-                            <button
-                                className="btn"
-                                style={{
-                                    padding: '0.875rem 2.5rem',
-                                    fontSize: '1rem',
-                                    borderRadius: '50px',
-                                    fontWeight: '600',
-                                    backgroundColor: '#4b5563',
-                                    color: 'white',
-                                    borderColor: '#4b5563',
-                                    border: 'none',
-                                    cursor: 'pointer'
-                                }}
-                            >
-                                {t('landing_page.see_demo')}
-                            </button>
+                        {/* CTA */}
+                        <div style={{ textAlign: 'center', marginTop: '3.5rem' }}>
+                            <p style={{ color: 'var(--color-text-muted)', marginBottom: '1.25rem' }}>
+                                Ready to get started? Log in to your client portal and request an intervention today.
+                            </p>
+                            <button onClick={() => navigate('/login')} style={{
+                                padding: '0.9rem 2.5rem', background: 'linear-gradient(135deg,#10b981,#059669)',
+                                color: 'white', border: 'none', borderRadius: '50px', fontSize: '1rem',
+                                fontWeight: '700', cursor: 'pointer', boxShadow: '0 4px 15px rgba(16,185,129,0.4)'
+                            }}>Book a Service →</button>
                         </div>
                     </div>
                 </div>
+            )}
 
-                {/* Decorative Wave at the bottom */}
-                <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', lineHeight: 0 }}>
-                    <svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
-                        <path fill="var(--primary-light)" fillOpacity="0.2" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-                    </svg>
+            {/* ── PAGE: ABOUT ── */}
+            {page === 'about' && (
+                <div style={{ flex: 1, background: heroBg, padding: '5rem 2rem' }}>
+                    <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+                        <span style={{
+                            display: 'inline-block', backgroundColor: 'rgba(59,130,246,0.12)', color: '#3b82f6',
+                            fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase',
+                            padding: '0.35rem 1rem', borderRadius: '99px', marginBottom: '1.25rem'
+                        }}>Our Story</span>
+                        <h1 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '1.5rem', lineHeight: 1.15 }}>
+                            About New Green Energy Chad
+                        </h1>
+
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start', marginBottom: '3rem' }}>
+                            <div>
+                                <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '1rem', marginBottom: '1.25rem' }}>
+                                    New Green Energy Chad is a leading HVAC service provider based in N'Djamena, Chad. Founded over a decade ago, we have built a reputation for technical excellence, reliability, and a genuine commitment to our clients' comfort.
+                                </p>
+                                <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '1rem' }}>
+                                    Our team of certified technicians serves residential, commercial, and industrial clients across the country — from simple filter replacements to complex multi-unit installations for corporate campuses.
+                                </p>
+                            </div>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                                {[
+                                    { icon: '🎯', title: 'Our Mission', text: 'To deliver world-class climate control solutions that are reliable, energy-efficient, and accessible to every client in Chad.' },
+                                    { icon: '👁️', title: 'Our Vision', text: 'To be the most trusted HVAC partner in Central Africa, driving sustainable comfort through green technology.' },
+                                    { icon: '💚', title: 'Our Values', text: 'Integrity, technical excellence, customer-first service, and a deep respect for the environment.' },
+                                ].map((item, i) => (
+                                    <div key={i} style={{ backgroundColor: 'var(--color-surface)', borderRadius: '14px', padding: '1.25rem', border: '1px solid var(--color-border)', display: 'flex', gap: '1rem' }}>
+                                        <span style={{ fontSize: '1.5rem' }}>{item.icon}</span>
+                                        <div>
+                                            <div style={{ fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '0.3rem' }}>{item.title}</div>
+                                            <div style={{ fontSize: '0.87rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>{item.text}</div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '1.5rem', textAlign: 'center' }}>
+                            {[
+                                { value: '500+', label: 'Happy Clients' },
+                                { value: '10+',  label: 'Years in Business' },
+                                { value: '24/7', label: 'Emergency Response' },
+                            ].map((s, i) => (
+                                <div key={i} style={{ backgroundColor: 'var(--color-surface)', borderRadius: '16px', padding: '1.75rem', border: '1px solid var(--color-border)' }}>
+                                    <div style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--color-primary)' }}>{s.value}</div>
+                                    <div style={{ color: 'var(--color-text-muted)', fontWeight: '500', marginTop: '0.4rem' }}>{s.label}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
                 </div>
-            </header >
-        </div >
+            )}
+
+            {/* ── PAGE: CONTACT ── */}
+            {page === 'contact' && (
+                <div style={{ flex: 1, backgroundColor: 'var(--color-bg-app)', padding: '5rem 2rem' }}>
+                    <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+                        <span style={{
+                            display: 'inline-block', backgroundColor: 'rgba(239,68,68,0.1)', color: '#ef4444',
+                            fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase',
+                            padding: '0.35rem 1rem', borderRadius: '99px', marginBottom: '1.25rem'
+                        }}>Get In Touch</span>
+                        <h1 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.75rem' }}>Contact Us</h1>
+                        <p style={{ color: 'var(--color-text-muted)', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '3rem' }}>
+                            Have a question, want a quote, or need emergency support? Reach out to our team and we will get back to you quickly.
+                        </p>
+
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2.5rem', alignItems: 'start' }}>
+                            {/* Contact Info */}
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                                {[
+                                    { icon: '📍', label: 'Address',   value: "N'Djamena, Chad" },
+                                    { icon: '📞', label: 'Phone',     value: '+235 XX XX XX XX' },
+                                    { icon: '✉️', label: 'Email',     value: 'contact@newgreenenergychad.com' },
+                                    { icon: '🕐', label: 'Hours',     value: 'Mon – Sat: 8:00 AM – 6:00 PM\nEmergency: 24/7' },
+                                ].map((item, i) => (
+                                    <div key={i} style={{ backgroundColor: 'var(--color-surface)', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid var(--color-border)', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
+                                        <span style={{ fontSize: '1.4rem', flexShrink: 0 }}>{item.icon}</span>
+                                        <div>
+                                            <div style={{ fontWeight: '700', fontSize: '0.8rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.25rem' }}>{item.label}</div>
+                                            <div style={{ color: 'var(--color-text-main)', fontWeight: '600', whiteSpace: 'pre-line' }}>{item.value}</div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Simple form */}
+                            <div style={{ backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem', border: '1px solid var(--color-border)' }}>
+                                <h3 style={{ margin: '0 0 1.5rem', fontWeight: '700', color: 'var(--color-text-main)', fontSize: '1.15rem' }}>Send a Message</h3>
+                                {[
+                                    { id: 'cf-name',    label: 'Full Name',     type: 'text',  placeholder: 'Your name' },
+                                    { id: 'cf-email',   label: 'Email Address', type: 'email', placeholder: 'you@example.com' },
+                                    { id: 'cf-phone',   label: 'Phone Number',  type: 'tel',   placeholder: '+235 ...' },
+                                ].map(field => (
+                                    <div key={field.id} style={{ marginBottom: '1rem' }}>
+                                        <label htmlFor={field.id} style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.35rem' }}>{field.label}</label>
+                                        <input id={field.id} type={field.type} placeholder={field.placeholder} style={{
+                                            width: '100%', padding: '0.7rem 1rem', borderRadius: '8px',
+                                            border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)',
+                                            color: 'var(--color-text-main)', fontSize: '0.92rem', boxSizing: 'border-box',
+                                            outline: 'none'
+                                        }} />
+                                    </div>
+                                ))}
+                                <div style={{ marginBottom: '1.25rem' }}>
+                                    <label htmlFor="cf-msg" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.35rem' }}>Message</label>
+                                    <textarea id="cf-msg" rows={4} placeholder="How can we help you?" style={{
+                                        width: '100%', padding: '0.7rem 1rem', borderRadius: '8px',
+                                        border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)',
+                                        color: 'var(--color-text-main)', fontSize: '0.92rem', resize: 'vertical',
+                                        boxSizing: 'border-box', outline: 'none', fontFamily: 'inherit'
+                                    }} />
+                                </div>
+                                <button style={{
+                                    width: '100%', padding: '0.85rem', background: 'linear-gradient(135deg,#10b981,#059669)',
+                                    color: 'white', border: 'none', borderRadius: '10px', fontWeight: '700',
+                                    fontSize: '1rem', cursor: 'pointer', boxShadow: '0 4px 14px rgba(16,185,129,0.35)'
+                                }}>Send Message ✉️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+        </div>
     );
 };
 
