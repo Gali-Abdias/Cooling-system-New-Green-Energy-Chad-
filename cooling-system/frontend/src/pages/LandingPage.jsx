@@ -429,6 +429,16 @@ const LandingPage = () => {
                 </div>
             )}
 
+            {/* ── Footer (all pages) ── */}
+            <footer style={{
+                backgroundColor: 'var(--color-surface)', borderTop: '1px solid var(--color-border)',
+                padding: '1.5rem 2rem', textAlign: 'center'
+            }}>
+                <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--color-text-muted)', fontWeight: '500' }}>
+                    Copyright © {new Date().getFullYear()} New Green Energy Chad. All Rights Reserved.
+                </p>
+            </footer>
+
         </div>
     );
 };
