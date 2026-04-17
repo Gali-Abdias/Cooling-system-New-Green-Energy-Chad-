@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import logo from '../assets/logo.png';
 import serviceInstallation from '../assets/service_installation.png';
@@ -41,12 +41,46 @@ const SERVICES = [
     },
 ];
 
+/* ─── Inject CSS Animations Once ─── */
+const ABOUT_ANIM_STYLE = `
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.anim-fade-up   { animation: fadeInUp   0.6s ease both; }
+.anim-fade-left { animation: fadeInLeft 0.6s ease both; }
+.anim-fade-in   { animation: fadeIn     0.6s ease both; }
+.anim-d1 { animation-delay: 0.05s; }
+.anim-d2 { animation-delay: 0.15s; }
+.anim-d3 { animation-delay: 0.25s; }
+.anim-d4 { animation-delay: 0.35s; }
+.anim-d5 { animation-delay: 0.45s; }
+`;
+
 /* ─── Component ─── */
 const LandingPage = () => {
     const navigate = useNavigate();
     const { language, toggleLanguage, t } = useLanguage();
     const { theme, toggleTheme } = useTheme();
     const [page, setPage] = useState('home');
+
+    /* inject animation styles once */
+    useEffect(() => {
+        if (!document.getElementById('about-anim-style')) {
+            const el = document.createElement('style');
+            el.id = 'about-anim-style';
+            el.textContent = ABOUT_ANIM_STYLE;
+            document.head.appendChild(el);
+        }
+    }, []);
 
     const navLinks = [
         { key: 'home',    label: t('landing_page.home')     },
@@ -238,16 +272,16 @@ const LandingPage = () => {
                 <div style={{ flex: 1 }}>
 
                     {/* Hero banner */}
-                    <div style={{ background: heroBg, padding: '4rem 2rem 3rem', textAlign: 'center' }}>
-                        <span style={{
+                    <div className="anim-fade-in" style={{ background: heroBg, padding: '4rem 2rem 3rem', textAlign: 'center' }}>
+                        <span className="anim-fade-up anim-d1" style={{
                             display: 'inline-block', backgroundColor: 'rgba(59,130,246,0.12)', color: '#3b82f6',
                             fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase',
                             padding: '0.35rem 1rem', borderRadius: '99px', marginBottom: '1rem'
                         }}>About Us</span>
-                        <h1 style={{ fontSize: '2.4rem', fontWeight: '800', color: 'var(--color-text-main)', margin: '0 0 0.75rem', lineHeight: 1.15 }}>
+                        <h1 className="anim-fade-up anim-d2" style={{ fontSize: '2.4rem', fontWeight: '800', color: 'var(--color-text-main)', margin: '0 0 0.75rem', lineHeight: 1.15 }}>
                             New Green Energy Chad
                         </h1>
-                        <p style={{ color: 'var(--color-text-muted)', fontSize: '1.05rem', maxWidth: '550px', margin: '0 auto', lineHeight: 1.7 }}>
+                        <p className="anim-fade-up anim-d3" style={{ color: 'var(--color-text-muted)', fontSize: '1.05rem', maxWidth: '550px', margin: '0 auto', lineHeight: 1.7 }}>
                             Premier HVAC solutions for homes and businesses across Chad.
                         </p>
                     </div>
@@ -259,7 +293,7 @@ const LandingPage = () => {
                             {/* ── Who We Are + Mission + Vision (side by side) ── */}
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem', marginBottom: '3rem' }}>
                                 {/* Who We Are */}
-                                <div style={{
+                                <div className="anim-fade-up anim-d1" style={{
                                     backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
                                     border: '1px solid var(--color-border)', borderTop: '4px solid #3b82f6'
                                 }}>
@@ -270,7 +304,7 @@ const LandingPage = () => {
                                 </div>
 
                                 {/* Our Mission */}
-                                <div style={{
+                                <div className="anim-fade-up anim-d2" style={{
                                     backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
                                     border: '1px solid var(--color-border)', borderTop: '4px solid #10b981'
                                 }}>
@@ -281,7 +315,7 @@ const LandingPage = () => {
                                 </div>
 
                                 {/* Our Vision */}
-                                <div style={{
+                                <div className="anim-fade-up anim-d3" style={{
                                     backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
                                     border: '1px solid var(--color-border)', borderTop: '4px solid #f59e0b'
                                 }}>
@@ -300,7 +334,7 @@ const LandingPage = () => {
                                 backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2.5rem',
                                 border: '1px solid var(--color-border)', marginBottom: '3rem',
                                 borderLeft: '5px solid #8b5cf6'
-                            }}>
+                            }} className="anim-fade-left anim-d1">
                                 <h2 style={{ margin: '0 0 0.75rem', fontSize: '1.3rem', fontWeight: '800', color: 'var(--color-text-main)' }}>The Digital Edge: Why Choose Us?</h2>
                                 <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.75, fontSize: '0.92rem', marginBottom: '1.75rem' }}>
                                     We don't just fix air conditioners; we are revolutionizing how cooling services are delivered in Chad. We have recently upgraded our operations with a state-of-the-art Intelligent Field Service Management System. What does this mean for you as a client?
@@ -333,7 +367,9 @@ const LandingPage = () => {
                                     { accent: '#10b981', title: 'Transparency', text: 'Clear communication, honest pricing, and digital receipts for every intervention.' },
                                     { accent: '#8b5cf6', title: 'Innovation', text: 'Continuously adopting modern technology to improve our service speed and environmental footprint.' },
                                 ].map((item, i) => (
-                                    <div key={i} style={{
+                                    <div key={i}
+                                        className={`anim-fade-up anim-d${i + 1}`}
+                                        style={{
                                         backgroundColor: 'var(--color-surface)', borderRadius: '16px', padding: '1.75rem',
                                         border: '1px solid var(--color-border)', textAlign: 'center',
                                         borderTop: `4px solid ${item.accent}`,
@@ -427,7 +463,7 @@ const LandingPage = () => {
             {/* ── Footer (all pages) ── */}
             <footer style={{
                 backgroundColor: 'var(--color-surface)', borderTop: '1px solid var(--color-border)',
-                padding: '1.5rem 2rem', textAlign: 'center'
+                padding: '1.5rem 2rem', textAlign: 'left'
             }}>
                 <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--color-text-muted)', fontWeight: '500' }}>
                     Copyright © {new Date().getFullYear()} New Green Energy Chad. All Rights Reserved.
