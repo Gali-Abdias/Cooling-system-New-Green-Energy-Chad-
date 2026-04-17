@@ -383,8 +383,8 @@ const LandingPage = () => {
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                                 {[
                                     { icon: '📍', label: 'Address',   value: "N'Djamena, Chad" },
-                                    { icon: '📞', label: 'Phone',     value: '+235 XX XX XX XX' },
-                                    { icon: '✉️', label: 'Email',     value: 'contact@newgreenenergychad.com' },
+                                    { icon: '📞', label: 'Phone',     value: '(+235) 60 95 07 26 / 68 28 24 02' },
+                                    { icon: '✉️', label: 'Email',     value: 'newgreenenergy@gmail.com' },
                                     { icon: '🕐', label: 'Hours',     value: 'Mon – Sat: 8:00 AM – 6:00 PM\nEmergency: 24/7' },
                                 ].map((item, i) => (
                                     <div key={i} style={{ backgroundColor: 'var(--color-surface)', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid var(--color-border)', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
