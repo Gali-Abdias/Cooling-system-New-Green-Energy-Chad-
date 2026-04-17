@@ -342,7 +342,7 @@ const LandingPage = () => {
                                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.25rem' }}>
                                     {[
                                         { accent: '#ef4444', title: 'Faster Response Times', text: 'Our digital dispatch system ensures the closest available technician reaches you in record time.' },
-                                        { accent: '#f59e0b', title: 'Transparent Billing', text: 'Automated invoicing and real-time spare part tracking mean you only ever pay for exactly what was used—no surprises.' },
+                                        { accent: '#f59e0b', title: 'Transparent Billing', text: 'Automated invoicing and real-time spare part tracking mean you only ever pay for exactly what was used no surprises.' },
                                         { accent: '#3b82f6', title: 'Complete Service History', text: 'We maintain a secure digital logbook of your equipment, allowing us to diagnose recurring issues instantly and extend the lifespan of your AC units.' },
                                     ].map((item, i) => (
                                         <div key={i} style={{
