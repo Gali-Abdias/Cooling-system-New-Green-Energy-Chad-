@@ -70,7 +70,9 @@ const LandingPage = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 padding: '4rem 2rem',
-                background: 'linear-gradient(180deg, #d1fae5 0%, #ffffff 100%)',
+        background: theme === 'dark'
+                    ? 'linear-gradient(180deg, #052e16 0%, var(--color-bg-app) 100%)'
+                    : 'linear-gradient(180deg, #d1fae5 0%, #ffffff 100%)',
                 position: 'relative',
                 overflow: 'hidden'
             }}>
@@ -103,7 +105,7 @@ const LandingPage = () => {
                             <span style={{
                                 fontSize: '2.5rem',
                                 fontWeight: '800',
-                                color: 'var(--slate-800)',
+                                color: 'var(--color-text-main)',
                                 lineHeight: '1.1'
                             }}>
                                 New Green Energy Chad
