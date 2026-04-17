@@ -299,7 +299,7 @@ const LandingPage = () => {
                                 }}>
                                     <h2 style={{ margin: '0 0 1rem', fontSize: '1.3rem', fontWeight: '800', color: '#3b82f6' }}>Who We Are</h2>
                                     <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '0.92rem', margin: 0 }}>
-                                        Founded in 2023 and based in N'Djamena, New Green Energy Chad is a premier provider of Heating, Ventilation, and Air-Conditioning (HVAC) services. In a climate where temperatures routinely exceed 45°C, we understand that reliable air conditioning is not a luxury—it is a critical necessity for health, productivity, and comfort. We specialize in everything from residential split-unit installations to complex corporate climate control systems.
+                                        Founded in 2023 and based in N'Djamena, New Green Energy Chad is a premier provider of Heating, Ventilation, and Air-Conditioning (HVAC) services. In a climate where temperatures routinely exceed 45°C, we understand that reliable air conditioning is not a luxury, it is a critical necessity for health, productivity, and comfort. We specialize in everything from residential split-unit installations to complex corporate climate control systems.
                                     </p>
                                 </div>
 
