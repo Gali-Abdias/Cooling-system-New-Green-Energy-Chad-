@@ -263,10 +263,7 @@ const LandingPage = () => {
                                     backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
                                     border: '1px solid var(--color-border)', borderTop: '4px solid #3b82f6'
                                 }}>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                                        <span style={{ fontSize: '1.5rem' }}>🏢</span>
-                                        <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: '800', color: 'var(--color-text-main)' }}>Who We Are</h2>
-                                    </div>
+                                    <h2 style={{ margin: '0 0 1rem', fontSize: '1.3rem', fontWeight: '800', color: '#3b82f6' }}>Who We Are</h2>
                                     <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '0.92rem', margin: 0 }}>
                                         Founded in 2023 and based in N'Djamena, New Green Energy Chad is a premier provider of Heating, Ventilation, and Air-Conditioning (HVAC) services. In a climate where temperatures routinely exceed 45°C, we understand that reliable air conditioning is not a luxury—it is a critical necessity for health, productivity, and comfort. We specialize in everything from residential split-unit installations to complex corporate climate control systems.
                                     </p>
@@ -277,10 +274,7 @@ const LandingPage = () => {
                                     backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
                                     border: '1px solid var(--color-border)', borderTop: '4px solid #10b981'
                                 }}>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                                        <span style={{ fontSize: '1.5rem' }}>🎯</span>
-                                        <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: '800', color: 'var(--color-text-main)' }}>Our Mission</h2>
-                                    </div>
+                                    <h2 style={{ margin: '0 0 1rem', fontSize: '1.3rem', fontWeight: '800', color: '#10b981' }}>Our Mission</h2>
                                     <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '0.92rem', margin: 0 }}>
                                         To deliver high-quality, reliable, and eco-friendly air-conditioning maintenance and installation solutions. We empower our skilled technicians with streamlined digital tools to serve our community with excellence, ensuring that every home and office remains a comfortable oasis.
                                     </p>
@@ -291,10 +285,7 @@ const LandingPage = () => {
                                     backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
                                     border: '1px solid var(--color-border)', borderTop: '4px solid #f59e0b'
                                 }}>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                                        <span style={{ fontSize: '1.5rem' }}>👁️</span>
-                                        <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: '800', color: 'var(--color-text-main)' }}>Our Vision</h2>
-                                    </div>
+                                    <h2 style={{ margin: '0 0 1rem', fontSize: '1.3rem', fontWeight: '800', color: '#f59e0b' }}>Our Vision</h2>
                                     <p style={{
                                         color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '0.92rem', margin: 0,
                                         fontStyle: 'italic'
@@ -310,26 +301,22 @@ const LandingPage = () => {
                                 border: '1px solid var(--color-border)', marginBottom: '3rem',
                                 borderLeft: '5px solid #8b5cf6'
                             }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                                    <span style={{ fontSize: '1.5rem' }}>🚀</span>
-                                    <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: '800', color: 'var(--color-text-main)' }}>The Digital Edge: Why Choose Us?</h2>
-                                </div>
+                                <h2 style={{ margin: '0 0 0.75rem', fontSize: '1.3rem', fontWeight: '800', color: 'var(--color-text-main)' }}>The Digital Edge: Why Choose Us?</h2>
                                 <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.75, fontSize: '0.92rem', marginBottom: '1.75rem' }}>
                                     We don't just fix air conditioners; we are revolutionizing how cooling services are delivered in Chad. We have recently upgraded our operations with a state-of-the-art Intelligent Field Service Management System. What does this mean for you as a client?
                                 </p>
                                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.25rem' }}>
                                     {[
-                                        { icon: '⚡', accent: '#ef4444', title: 'Faster Response Times', text: 'Our digital dispatch system ensures the closest available technician reaches you in record time.' },
-                                        { icon: '💰', accent: '#f59e0b', title: 'Transparent Billing', text: 'Automated invoicing and real-time spare part tracking mean you only ever pay for exactly what was used—no surprises.' },
-                                        { icon: '📊', accent: '#3b82f6', title: 'Complete Service History', text: 'We maintain a secure digital logbook of your equipment, allowing us to diagnose recurring issues instantly and extend the lifespan of your AC units.' },
+                                        { accent: '#ef4444', title: 'Faster Response Times', text: 'Our digital dispatch system ensures the closest available technician reaches you in record time.' },
+                                        { accent: '#f59e0b', title: 'Transparent Billing', text: 'Automated invoicing and real-time spare part tracking mean you only ever pay for exactly what was used—no surprises.' },
+                                        { accent: '#3b82f6', title: 'Complete Service History', text: 'We maintain a secure digital logbook of your equipment, allowing us to diagnose recurring issues instantly and extend the lifespan of your AC units.' },
                                     ].map((item, i) => (
                                         <div key={i} style={{
                                             backgroundColor: 'var(--color-bg-app)', borderRadius: '14px', padding: '1.25rem',
                                             border: '1px solid var(--color-border)',
                                             borderTop: `3px solid ${item.accent}`
                                         }}>
-                                            <div style={{ fontSize: '1.6rem', marginBottom: '0.6rem' }}>{item.icon}</div>
-                                            <div style={{ fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '0.4rem', fontSize: '0.95rem' }}>{item.title}</div>
+                                            <div style={{ fontWeight: '700', color: item.accent, marginBottom: '0.5rem', fontSize: '0.95rem' }}>{item.title}</div>
                                             <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: 1.65 }}>{item.text}</div>
                                         </div>
                                     ))}
@@ -338,33 +325,24 @@ const LandingPage = () => {
 
                             {/* ── Core Values ── */}
                             <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-                                <span style={{
-                                    display: 'inline-block', backgroundColor: 'rgba(16,185,129,0.12)', color: '#10b981',
-                                    fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase',
-                                    padding: '0.35rem 1rem', borderRadius: '99px', marginBottom: '0.75rem'
-                                }}>What Drives Us</span>
                                 <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--color-text-main)', margin: 0 }}>Our Core Values</h2>
                             </div>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem' }}>
                                 {[
-                                    { icon: '🛡️', accent: '#3b82f6', title: 'Reliability', text: 'When the heat is on, you can count on us to show up and get the job done right the first time.' },
-                                    { icon: '🔍', accent: '#10b981', title: 'Transparency', text: 'Clear communication, honest pricing, and digital receipts for every intervention.' },
-                                    { icon: '💡', accent: '#8b5cf6', title: 'Innovation', text: 'Continuously adopting modern technology to improve our service speed and environmental footprint.' },
+                                    { accent: '#3b82f6', title: 'Reliability', text: 'When the heat is on, you can count on us to show up and get the job done right the first time.' },
+                                    { accent: '#10b981', title: 'Transparency', text: 'Clear communication, honest pricing, and digital receipts for every intervention.' },
+                                    { accent: '#8b5cf6', title: 'Innovation', text: 'Continuously adopting modern technology to improve our service speed and environmental footprint.' },
                                 ].map((item, i) => (
                                     <div key={i} style={{
                                         backgroundColor: 'var(--color-surface)', borderRadius: '16px', padding: '1.75rem',
                                         border: '1px solid var(--color-border)', textAlign: 'center',
+                                        borderTop: `4px solid ${item.accent}`,
                                         transition: 'transform 0.2s'
                                     }}
                                         onMouseOver={e => e.currentTarget.style.transform = 'translateY(-4px)'}
                                         onMouseOut={e => e.currentTarget.style.transform = 'translateY(0)'}
                                     >
-                                        <div style={{
-                                            width: '50px', height: '50px', borderRadius: '14px',
-                                            backgroundColor: `${item.accent}18`, display: 'flex', alignItems: 'center',
-                                            justifyContent: 'center', fontSize: '1.5rem', margin: '0 auto 1rem'
-                                        }}>{item.icon}</div>
-                                        <div style={{ fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.5rem', fontSize: '1.05rem' }}>{item.title}</div>
+                                        <div style={{ fontWeight: '800', color: item.accent, marginBottom: '0.5rem', fontSize: '1.05rem' }}>{item.title}</div>
                                         <div style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', lineHeight: 1.65 }}>{item.text}</div>
                                     </div>
                                 ))}
