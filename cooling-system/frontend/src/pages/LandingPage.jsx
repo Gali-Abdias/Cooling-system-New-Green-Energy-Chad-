@@ -254,10 +254,10 @@ const LandingPage = () => {
 
                     {/* Main content */}
                     <div style={{ backgroundColor: 'var(--color-bg-app)', padding: '3rem 2rem 5rem' }}>
-                        <div style={{ maxWidth: '1050px', margin: '0 auto' }}>
+                        <div style={{ maxWidth: '100%', margin: '0 auto' }}>
 
-                            {/* ── Who We Are + Mission (side by side) ── */}
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '3rem' }}>
+                            {/* ── Who We Are + Mission + Vision (side by side) ── */}
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem', marginBottom: '3rem' }}>
                                 {/* Who We Are */}
                                 <div style={{
                                     backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
@@ -283,6 +283,23 @@ const LandingPage = () => {
                                     </div>
                                     <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '0.92rem', margin: 0 }}>
                                         To deliver high-quality, reliable, and eco-friendly air-conditioning maintenance and installation solutions. We empower our skilled technicians with streamlined digital tools to serve our community with excellence, ensuring that every home and office remains a comfortable oasis.
+                                    </p>
+                                </div>
+
+                                {/* Our Vision */}
+                                <div style={{
+                                    backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
+                                    border: '1px solid var(--color-border)', borderTop: '4px solid #f59e0b'
+                                }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+                                        <span style={{ fontSize: '1.5rem' }}>👁️</span>
+                                        <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: '800', color: 'var(--color-text-main)' }}>Our Vision</h2>
+                                    </div>
+                                    <p style={{
+                                        color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '0.92rem', margin: 0,
+                                        fontStyle: 'italic'
+                                    }}>
+                                        "To transform the climate control landscape in the Sahel region by bridging technical expertise with digital innovation. We envision a future where every home and business in Chad enjoys seamless, eco-friendly, and perfectly managed cooling solutions, backed by a fully transparent and efficient service ecosystem."
                                     </p>
                                 </div>
                             </div>
