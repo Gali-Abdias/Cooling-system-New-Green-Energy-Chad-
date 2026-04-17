@@ -241,54 +241,124 @@ const LandingPage = () => {
 
             {/* ── PAGE: ABOUT ── */}
             {page === 'about' && (
-                <div style={{ flex: 1, background: heroBg, padding: '5rem 2rem' }}>
-                    <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+                <div style={{ flex: 1 }}>
+
+                    {/* Hero banner */}
+                    <div style={{ background: heroBg, padding: '4rem 2rem 3rem', textAlign: 'center' }}>
                         <span style={{
                             display: 'inline-block', backgroundColor: 'rgba(59,130,246,0.12)', color: '#3b82f6',
                             fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase',
-                            padding: '0.35rem 1rem', borderRadius: '99px', marginBottom: '1.25rem'
-                        }}>Our Story</span>
-                        <h1 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '1.5rem', lineHeight: 1.15 }}>
-                            About New Green Energy Chad
+                            padding: '0.35rem 1rem', borderRadius: '99px', marginBottom: '1rem'
+                        }}>About Us</span>
+                        <h1 style={{ fontSize: '2.4rem', fontWeight: '800', color: 'var(--color-text-main)', margin: '0 0 0.75rem', lineHeight: 1.15 }}>
+                            New Green Energy Chad
                         </h1>
+                        <p style={{ color: 'var(--color-text-muted)', fontSize: '1.05rem', maxWidth: '550px', margin: '0 auto', lineHeight: 1.7 }}>
+                            Premier HVAC solutions for homes and businesses across Chad.
+                        </p>
+                    </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start', marginBottom: '3rem' }}>
-                            <div>
-                                <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '1rem', marginBottom: '1.25rem' }}>
-                                    New Green Energy Chad is a leading HVAC service provider based in N'Djamena, Chad. Founded over a decade ago, we have built a reputation for technical excellence, reliability, and a genuine commitment to our clients' comfort.
-                                </p>
-                                <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '1rem' }}>
-                                    Our team of certified technicians serves residential, commercial, and industrial clients across the country — from simple filter replacements to complex multi-unit installations for corporate campuses.
-                                </p>
+                    {/* Main content */}
+                    <div style={{ backgroundColor: 'var(--color-bg-app)', padding: '3rem 2rem 5rem' }}>
+                        <div style={{ maxWidth: '1050px', margin: '0 auto' }}>
+
+                            {/* ── Who We Are + Mission (side by side) ── */}
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '3rem' }}>
+                                {/* Who We Are */}
+                                <div style={{
+                                    backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
+                                    border: '1px solid var(--color-border)', borderTop: '4px solid #3b82f6'
+                                }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+                                        <span style={{ fontSize: '1.5rem' }}>🏢</span>
+                                        <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: '800', color: 'var(--color-text-main)' }}>Who We Are</h2>
+                                    </div>
+                                    <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '0.92rem', margin: 0 }}>
+                                        Founded in 2023 and based in N'Djamena, New Green Energy Chad is a premier provider of Heating, Ventilation, and Air-Conditioning (HVAC) services. In a climate where temperatures routinely exceed 45°C, we understand that reliable air conditioning is not a luxury—it is a critical necessity for health, productivity, and comfort. We specialize in everything from residential split-unit installations to complex corporate climate control systems.
+                                    </p>
+                                </div>
+
+                                {/* Our Mission */}
+                                <div style={{
+                                    backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
+                                    border: '1px solid var(--color-border)', borderTop: '4px solid #10b981'
+                                }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+                                        <span style={{ fontSize: '1.5rem' }}>🎯</span>
+                                        <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: '800', color: 'var(--color-text-main)' }}>Our Mission</h2>
+                                    </div>
+                                    <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '0.92rem', margin: 0 }}>
+                                        To deliver high-quality, reliable, and eco-friendly air-conditioning maintenance and installation solutions. We empower our skilled technicians with streamlined digital tools to serve our community with excellence, ensuring that every home and office remains a comfortable oasis.
+                                    </p>
+                                </div>
                             </div>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                                {[
-                                    { icon: '🎯', title: 'Our Mission', text: 'To deliver world-class climate control solutions that are reliable, energy-efficient, and accessible to every client in Chad.' },
-                                    { icon: '👁️', title: 'Our Vision', text: 'To be the most trusted HVAC partner in Central Africa, driving sustainable comfort through green technology.' },
-                                    { icon: '💚', title: 'Our Values', text: 'Integrity, technical excellence, customer-first service, and a deep respect for the environment.' },
-                                ].map((item, i) => (
-                                    <div key={i} style={{ backgroundColor: 'var(--color-surface)', borderRadius: '14px', padding: '1.25rem', border: '1px solid var(--color-border)', display: 'flex', gap: '1rem' }}>
-                                        <span style={{ fontSize: '1.5rem' }}>{item.icon}</span>
-                                        <div>
-                                            <div style={{ fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '0.3rem' }}>{item.title}</div>
-                                            <div style={{ fontSize: '0.87rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>{item.text}</div>
+
+                            {/* ── The Digital Edge ── */}
+                            <div style={{
+                                backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2.5rem',
+                                border: '1px solid var(--color-border)', marginBottom: '3rem',
+                                borderLeft: '5px solid #8b5cf6'
+                            }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
+                                    <span style={{ fontSize: '1.5rem' }}>🚀</span>
+                                    <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: '800', color: 'var(--color-text-main)' }}>The Digital Edge: Why Choose Us?</h2>
+                                </div>
+                                <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.75, fontSize: '0.92rem', marginBottom: '1.75rem' }}>
+                                    We don't just fix air conditioners; we are revolutionizing how cooling services are delivered in Chad. We have recently upgraded our operations with a state-of-the-art Intelligent Field Service Management System. What does this mean for you as a client?
+                                </p>
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.25rem' }}>
+                                    {[
+                                        { icon: '⚡', accent: '#ef4444', title: 'Faster Response Times', text: 'Our digital dispatch system ensures the closest available technician reaches you in record time.' },
+                                        { icon: '💰', accent: '#f59e0b', title: 'Transparent Billing', text: 'Automated invoicing and real-time spare part tracking mean you only ever pay for exactly what was used—no surprises.' },
+                                        { icon: '📊', accent: '#3b82f6', title: 'Complete Service History', text: 'We maintain a secure digital logbook of your equipment, allowing us to diagnose recurring issues instantly and extend the lifespan of your AC units.' },
+                                    ].map((item, i) => (
+                                        <div key={i} style={{
+                                            backgroundColor: 'var(--color-bg-app)', borderRadius: '14px', padding: '1.25rem',
+                                            border: '1px solid var(--color-border)',
+                                            borderTop: `3px solid ${item.accent}`
+                                        }}>
+                                            <div style={{ fontSize: '1.6rem', marginBottom: '0.6rem' }}>{item.icon}</div>
+                                            <div style={{ fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '0.4rem', fontSize: '0.95rem' }}>{item.title}</div>
+                                            <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: 1.65 }}>{item.text}</div>
                                         </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* ── Core Values ── */}
+                            <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+                                <span style={{
+                                    display: 'inline-block', backgroundColor: 'rgba(16,185,129,0.12)', color: '#10b981',
+                                    fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase',
+                                    padding: '0.35rem 1rem', borderRadius: '99px', marginBottom: '0.75rem'
+                                }}>What Drives Us</span>
+                                <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--color-text-main)', margin: 0 }}>Our Core Values</h2>
+                            </div>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem' }}>
+                                {[
+                                    { icon: '🛡️', accent: '#3b82f6', title: 'Reliability', text: 'When the heat is on, you can count on us to show up and get the job done right the first time.' },
+                                    { icon: '🔍', accent: '#10b981', title: 'Transparency', text: 'Clear communication, honest pricing, and digital receipts for every intervention.' },
+                                    { icon: '💡', accent: '#8b5cf6', title: 'Innovation', text: 'Continuously adopting modern technology to improve our service speed and environmental footprint.' },
+                                ].map((item, i) => (
+                                    <div key={i} style={{
+                                        backgroundColor: 'var(--color-surface)', borderRadius: '16px', padding: '1.75rem',
+                                        border: '1px solid var(--color-border)', textAlign: 'center',
+                                        transition: 'transform 0.2s'
+                                    }}
+                                        onMouseOver={e => e.currentTarget.style.transform = 'translateY(-4px)'}
+                                        onMouseOut={e => e.currentTarget.style.transform = 'translateY(0)'}
+                                    >
+                                        <div style={{
+                                            width: '50px', height: '50px', borderRadius: '14px',
+                                            backgroundColor: `${item.accent}18`, display: 'flex', alignItems: 'center',
+                                            justifyContent: 'center', fontSize: '1.5rem', margin: '0 auto 1rem'
+                                        }}>{item.icon}</div>
+                                        <div style={{ fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.5rem', fontSize: '1.05rem' }}>{item.title}</div>
+                                        <div style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', lineHeight: 1.65 }}>{item.text}</div>
                                     </div>
                                 ))}
                             </div>
-                        </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '1.5rem', textAlign: 'center' }}>
-                            {[
-                                { value: '500+', label: 'Happy Clients' },
-                                { value: '10+',  label: 'Years in Business' },
-                                { value: '24/7', label: 'Emergency Response' },
-                            ].map((s, i) => (
-                                <div key={i} style={{ backgroundColor: 'var(--color-surface)', borderRadius: '16px', padding: '1.75rem', border: '1px solid var(--color-border)' }}>
-                                    <div style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--color-primary)' }}>{s.value}</div>
-                                    <div style={{ color: 'var(--color-text-muted)', fontWeight: '500', marginTop: '0.4rem' }}>{s.label}</div>
-                                </div>
-                            ))}
                         </div>
                     </div>
                 </div>
