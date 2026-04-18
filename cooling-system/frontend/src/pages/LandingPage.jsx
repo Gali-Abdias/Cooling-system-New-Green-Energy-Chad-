@@ -427,7 +427,7 @@ const LandingPage = () => {
                                 <h3 style={{ margin: '0 0 1.5rem', fontWeight: '700', color: 'var(--color-text-main)', fontSize: '1.15rem' }}>Send a Message</h3>
                                 {[
                                     { id: 'cf-name',    label: 'Full Name',     type: 'text',  placeholder: 'Your name' },
-                                    { id: 'cf-email',   label: 'Email Address', type: 'email', placeholder: 'you@example.com' },
+                                    { id: 'cf-email',   label: 'Email Address', type: 'email', placeholder: 'your email.com' },
                                     { id: 'cf-phone',   label: 'Phone Number',  type: 'tel',   placeholder: '+235 ...' },
                                 ].map(field => (
                                     <div key={field.id} style={{ marginBottom: '1rem' }}>
