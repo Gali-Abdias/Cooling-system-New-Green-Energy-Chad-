@@ -16,7 +16,7 @@ const SERVICES = [
         title: 'Professional AC Installation',
         desc: 'Upgrade your space with expert installation services. We handle everything from site assessment to electrical setup, ensuring peak efficiency from day one.',
         bestFor: 'New constructions, office upgrades, and replacing outdated units.',
-        full: 'Our installation team performs a full site assessment to determine the best unit type and placement. We handle all mounting, refrigerant piping, electrical connections, and initial commissioning — leaving you with a fully tested, perfectly calibrated system.'
+        full: 'Our installation team performs a full site assessment to determine the best unit type and placement. We handle all mounting, refrigerant piping, electrical connections, and initial commissioning leaving you with a fully tested, perfectly calibrated system.'
     },
     {
         img: serviceRepair, icon: '⚡', accent: '#ef4444',
