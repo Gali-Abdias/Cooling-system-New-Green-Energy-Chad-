@@ -23,7 +23,7 @@ const SERVICES = [
         title: 'Emergency & General AC Repair',
         desc: 'Warm air, strange noises, or leaks? Our certified technicians are dispatched with the right tools to diagnose and fix any issue fast.',
         bestFor: 'Sudden breakdowns, gas leaks (R22/R410a), and compressor failures.',
-        full: 'We operate a rapid-response dispatch system so a qualified technician reaches you as quickly as possible. Our vans are stocked with common spare parts covering compressors, capacitors, fan motors, and refrigerant top-ups — so most repairs are completed in a single visit.'
+        full: 'We operate a rapid-response dispatch system so a qualified technician reaches you as quickly as possible. Our vans are stocked with common spare parts covering compressors, capacitors, fan motors, and refrigerant top-ups so most repairs are completed in a single visit.'
     },
     {
         img: serviceContract, icon: '📋', accent: '#8b5cf6',
