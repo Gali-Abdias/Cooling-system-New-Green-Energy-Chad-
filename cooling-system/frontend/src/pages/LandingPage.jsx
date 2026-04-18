@@ -37,7 +37,7 @@ const SERVICES = [
         title: 'Routine Servicing & Filter Replacement',
         desc: 'Improve indoor air quality and lower energy bills with regular cleaning of filters, coils, and refrigerant checks.',
         bestFor: 'Seasonal check-ups and maintaining healthy air quality.',
-        full: 'Dirty filters and clogged condenser coils can increase energy consumption by up to 30%. Our routine servicing removes contaminants, sanitises the indoor unit, and verifies that every component is operating within manufacturer tolerances — extending the life of your system.'
+        full: 'Dirty filters and clogged condenser coils can increase energy consumption by up to 30%. Our routine servicing removes contaminants, sanitises the indoor unit, and verifies that every component is operating within manufacturer tolerances extending the life of your system.'
     },
 ];
 
