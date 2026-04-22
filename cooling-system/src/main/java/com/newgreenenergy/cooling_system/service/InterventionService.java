@@ -76,4 +76,8 @@ public class InterventionService {
     public void deleteIntervention(Long id) {
         interventionRepository.deleteById(id);
     }
+
+    public void deleteInterventions(List<Long> ids) {
+        interventionRepository.deleteAllById(ids);
+    }
 }
