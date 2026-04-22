@@ -74,6 +74,35 @@ const LoginPage = () => {
             paddingRight: '10vw',
             position: 'relative'
         }}>
+            {/* Back to Home Link */}
+            <Link to="/" style={{
+                position: 'absolute',
+                top: '2rem',
+                left: '2rem',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                color: 'white',
+                textDecoration: 'none',
+                fontWeight: '600',
+                backgroundColor: 'rgba(13, 148, 136, 0.8)', /* Teal color with opacity */
+                padding: '0.6rem 1.2rem',
+                borderRadius: '2rem',
+                backdropFilter: 'blur(8px)',
+                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                zIndex: 10,
+                transition: 'transform 0.2s, background-color 0.2s'
+            }}
+            onMouseOver={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.backgroundColor = 'rgba(13, 148, 136, 1)';
+            }}
+            onMouseOut={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.backgroundColor = 'rgba(13, 148, 136, 0.8)';
+            }}>
+                <span style={{ fontSize: '1.2rem' }}>←</span> Back to Home
+            </Link>
 
 
             {/* Centered Form Card */}
