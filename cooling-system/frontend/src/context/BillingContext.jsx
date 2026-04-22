@@ -64,12 +64,23 @@ export const BillingProvider = ({ children }) => {
         }
     };
 
+    const deleteInvoice = async (id) => {
+        if (!window.confirm("Are you sure you want to delete this invoice?")) return;
+        try {
+            await api.delete(`/billing/invoices/${id}`);
+            setInvoices(prev => prev.filter(inv => inv.id !== id));
+        } catch (error) {
+            console.error("Error deleting invoice:", error);
+            alert("Failed to delete invoice.");
+        }
+    };
+
     const addInvoice = (invoice) => {
         setInvoices(prev => [...prev, invoice]);
     };
 
     return (
-        <BillingContext.Provider value={{ invoices, payInvoice, addInvoice, refreshInvoices: fetchInvoices }}>
+        <BillingContext.Provider value={{ invoices, payInvoice, deleteInvoice, addInvoice, refreshInvoices: fetchInvoices }}>
             {children}
         </BillingContext.Provider>
     );
