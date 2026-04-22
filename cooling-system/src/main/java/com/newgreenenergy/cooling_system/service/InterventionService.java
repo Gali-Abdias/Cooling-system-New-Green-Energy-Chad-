@@ -45,7 +45,7 @@ public class InterventionService {
             invoice.setIntervention(saved);
             invoice.setIssuedDate(LocalDateTime.now());
             invoice.setDueDate(LocalDateTime.now().plusDays(30));
-            invoice.setTotalAmount(new BigDecimal("100.00")); // Default amount, can be updated later
+            invoice.setTotalAmount(new BigDecimal("0.00")); // Default amount, must be updated by frontend or manager
             invoice.setStatus(InvoiceStatus.ISSUED);
             invoice.setNotes("Auto-generated invoice for: " + saved.getTitle());
             invoiceRepository.save(invoice);
