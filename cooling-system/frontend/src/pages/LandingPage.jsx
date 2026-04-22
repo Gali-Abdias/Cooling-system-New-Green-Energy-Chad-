@@ -37,7 +37,7 @@ const SERVICES = [
         title: 'Routine Servicing & Filter Replacement',
         desc: 'Improve indoor air quality and lower energy bills with regular cleaning of filters, coils, and refrigerant checks.',
         bestFor: 'Seasonal check-ups and maintaining healthy air quality.',
-        full: 'Dirty filters and clogged condenser coils can increase energy consumption by up to 30%. Our routine servicing removes contaminants, sanitises the indoor unit, and verifies that every component is operating within manufacturer tolerances extending the life of your system.'
+        full: 'Dirty filters and clogged condenser coils can increase energy consumption by up to 30%. Our routine servicing removes contaminants, sanitises the indoor unit, and verifies that every component is operating within manufacturer tolerances extending the life of your system.',
     },
 ];
 
@@ -346,7 +346,7 @@ const LandingPage = () => {
                                         { accent: '#3b82f6', title: 'Complete Service History', text: 'We maintain a secure digital logbook of your equipment, allowing us to diagnose recurring issues instantly and extend the lifespan of your AC units.' },
                                     ].map((item, i) => (
                                         <div key={i} style={{
-                                            backgroundColor: 'var(--color-bg-app)', borderRadius: '14px', padding: '1.25rem',
+                                            backgroundColor: 'var(--color-surface)', borderRadius: '14px', padding: '1.25rem',
                                             border: '1px solid var(--color-border)',
                                             borderTop: `3px solid ${item.accent}`
                                         }}>
