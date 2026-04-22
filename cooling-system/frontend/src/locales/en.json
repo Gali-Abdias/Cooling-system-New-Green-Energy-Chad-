@@ -101,5 +101,94 @@
     "btn_decline": "Decline",
     "no_pending": "No pending service requests right now.",
     "no_history": "No accepted or past requests found."
+  },
+  "services_section": {
+    "badge": "What We Offer",
+    "title": "Our Cooling & Air-Conditioning Services",
+    "subtitle": "Expert climate control solutions for your home and business. At New Green Energy Chad, we provide comprehensive HVAC services to keep your environment comfortable, efficient, and safe.",
+    "best_for": "Best for:",
+    "cta_text": "Ready to get started? Log in to your client portal and request an intervention today.",
+    "cta_btn": "Book a Service →",
+    "installation": {
+      "title": "Professional AC Installation",
+      "desc": "Upgrade your space with expert installation services. We handle everything from site assessment to electrical setup, ensuring peak efficiency from day one.",
+      "best_for": "New constructions, office upgrades, and replacing outdated units.",
+      "full": "Our installation team performs a full site assessment to determine the best unit type and placement. We handle all mounting, refrigerant piping, electrical connections, and initial commissioning leaving you with a fully tested, perfectly calibrated system."
+    },
+    "repair": {
+      "title": "Emergency & General AC Repair",
+      "desc": "Warm air, strange noises, or leaks? Our certified technicians are dispatched with the right tools to diagnose and fix any issue fast.",
+      "best_for": "Sudden breakdowns, gas leaks (R22/R410a), and compressor failures.",
+      "full": "We operate a rapid-response dispatch system so a qualified technician reaches you as quickly as possible. Our vans are stocked with common spare parts covering compressors, capacitors, fan motors, and refrigerant top-ups so most repairs are completed in a single visit."
+    },
+    "contract": {
+      "title": "Annual Maintenance Contracts (AMC)",
+      "desc": "Protect your investment with scheduled, proactive servicing that keeps your units running smoothly all year round.",
+      "best_for": "Corporate offices, server rooms, and homeowners seeking peace of mind.",
+      "full": "An AMC gives you priority scheduling, discounted labour rates, and two to four planned maintenance visits per year. Our engineers clean coils, check electrical connections, verify refrigerant charge, and complete a full-system health report after every visit."
+    },
+    "routine": {
+      "title": "Routine Servicing & Filter Replacement",
+      "desc": "Improve indoor air quality and lower energy bills with regular cleaning of filters, coils, and refrigerant checks.",
+      "best_for": "Seasonal check-ups and maintaining healthy air quality.",
+      "full": "Dirty filters and clogged condenser coils can increase energy consumption by up to 30%. Our routine servicing removes contaminants, sanitises the indoor unit, and verifies that every component is operating within manufacturer tolerances extending the life of your system."
+    }
+  },
+  "about_section": {
+    "badge": "About Us",
+    "subtitle": "Premier HVAC solutions for homes and businesses across Chad.",
+    "who_we_are": {
+      "title": "Who We Are",
+      "text": "Founded in 2023 and based in N'Djamena, New Green Energy Chad is a premier provider of Heating, Ventilation, and Air-Conditioning (HVAC) services. In a climate where temperatures routinely exceed 45°C, we understand that reliable air conditioning is not a luxury, it is a critical necessity for health, productivity, and comfort. We specialize in everything from residential split-unit installations to complex corporate climate control systems."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "text": "To deliver high-quality, reliable, and eco-friendly air-conditioning maintenance and installation solutions. We empower our skilled technicians with streamlined digital tools to serve our community with excellence, ensuring that every home and office remains a comfortable oasis."
+    },
+    "vision": {
+      "title": "Our Vision",
+      "text": "\"To transform the climate control landscape in the Sahel region by bridging technical expertise with digital innovation. We envision a future where every home and business in Chad enjoys seamless, eco-friendly, and perfectly managed cooling solutions, backed by a fully transparent and efficient service ecosystem.\""
+    },
+    "digital_edge": {
+      "title": "The Digital Edge: Why Choose Us?",
+      "text": "We don't just fix air conditioners; we are revolutionizing how cooling services are delivered in Chad. We have recently upgraded our operations with a state-of-the-art Intelligent Field Service Management System. What does this mean for you as a client?",
+      "response_time": { "title": "Faster Response Times", "text": "Our digital dispatch system ensures the closest available technician reaches you in record time." },
+      "billing": { "title": "Transparent Billing", "text": "Automated invoicing and real-time spare part tracking mean you only ever pay for exactly what was used - no surprises." },
+      "history": { "title": "Complete Service History", "text": "We maintain a secure digital logbook of your equipment, allowing us to diagnose recurring issues instantly and extend the lifespan of your AC units." }
+    },
+    "core_values": {
+      "title": "Our Core Values",
+      "reliability": { "title": "Reliability", "text": "When the heat is on, you can count on us to show up and get the job done right the first time." },
+      "transparency": { "title": "Transparency", "text": "Clear communication, honest pricing, and digital receipts for every intervention." },
+      "innovation": { "title": "Innovation", "text": "Continuously adopting modern technology to improve our service speed and environmental footprint." }
+    }
+  },
+  "contact_section": {
+    "badge": "Get In Touch",
+    "title": "Contact Us",
+    "subtitle": "Have a question, want a quote, or need emergency support? Reach out to our team and we will get back to you quickly.",
+    "info": {
+      "address_label": "Address",
+      "address_value": "N'Djamena, Chad",
+      "phone_label": "Phone",
+      "email_label": "Email",
+      "hours_label": "Hours",
+      "hours_value": "Mon – Sat: 8:00 AM – 6:00 PM\nEmergency: 24/7"
+    },
+    "form": {
+      "title": "Send a Message",
+      "name_label": "Full Name",
+      "name_placeholder": "Your name",
+      "email_label": "Email Address",
+      "email_placeholder": "your@email.com",
+      "phone_label": "Phone Number",
+      "phone_placeholder": "+235 ...",
+      "message_label": "Message",
+      "message_placeholder": "How can we help you?",
+      "btn_send": "Send Message ✉️"
+    }
+  },
+  "footer": {
+    "rights": "All Rights Reserved."
   }
 }
