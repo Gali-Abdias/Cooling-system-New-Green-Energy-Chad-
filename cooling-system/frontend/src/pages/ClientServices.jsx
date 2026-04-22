@@ -66,14 +66,8 @@ const ClientServices = () => {
             // Since we can't restart the backend to deploy the dynamic price code, 
             // we will fetch the auto-generated invoice and update it with a PUT request.
             try {
-                // Parse price from string (e.g., "XAF 200 - XAF 500" -> 200, "XAF 120" -> 120, "Variable" -> 100)
-                let actualAmount = 100.00;
-                if (serviceToBook.price) {
-                    const priceMatch = serviceToBook.price.match(/XAF\s*(\d+(\.\d{1,2})?)/);
-                    if (priceMatch && priceMatch[1]) {
-                        actualAmount = parseFloat(priceMatch[1]);
-                    }
-                }
+                // Use numeric basePrice from service data (default to 100.00 if missing)
+                let actualAmount = serviceToBook.basePrice || 100.00;
 
                 // Fetch the client's invoices to find the one associated with the new intervention
                 const invoicesRes = await api.get(`/billing/invoices/client/${user.client.id}`);
