@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { useOutletContext } from 'react-router-dom';
+import { useOutletContext, useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import { useBilling } from '../context/BillingContext';
 
 const ClientProfile = () => {
     const { user } = useOutletContext();
+    const navigate = useNavigate();
     const { invoices } = useBilling();
     const [profileImage, setProfileImage] = useState(null);
     const [previewUrl, setPreviewUrl] = useState(null);
@@ -70,6 +71,24 @@ const ClientProfile = () => {
         // Mock API call
         alert("Password updated successfully!");
         setPasswords({ current: '', new: '', confirm: '' });
+    };
+
+    const handleDeleteAccount = async () => {
+        const confirmDelete = window.confirm("WARNING: Are you sure you want to delete your account? This action is permanent and cannot be undone.");
+        if (!confirmDelete) return;
+
+        try {
+            await api.delete(`/users/${user.id}`);
+            alert("Your account has been successfully deleted.");
+            
+            // Clear auth data and redirect
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            navigate('/'); // Redirect to landing page
+        } catch (error) {
+            console.error('Error deleting account:', error);
+            alert("Failed to delete account. Please contact support.");
+        }
     };
 
     const getInitials = (name) => {
@@ -330,6 +349,45 @@ const ClientProfile = () => {
                                 </button>
                             </div>
                         </form>
+                    </div>
+                    
+                    {/* Danger Zone Card */}
+                    <div className="card" style={{
+                        backgroundColor: 'var(--color-surface)',
+                        borderRadius: '16px',
+                        padding: '2rem',
+                        boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
+                        border: '1px solid #fee2e2',
+                        marginTop: '1rem'
+                    }}>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#b91c1c', marginBottom: '1.5rem', borderBottom: '1px solid #fee2e2', paddingBottom: '1rem' }}>
+                            Danger Zone
+                        </h3>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <div>
+                                <h4 style={{ margin: '0 0 0.25rem 0', color: 'var(--color-text-main)' }}>Delete Account</h4>
+                                <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
+                                    Permanently remove your account and all associated data.
+                                </p>
+                            </div>
+                            <button
+                                onClick={handleDeleteAccount}
+                                style={{
+                                    padding: '0.6rem 1.2rem',
+                                    backgroundColor: 'transparent',
+                                    color: '#b91c1c',
+                                    border: '1px solid #b91c1c',
+                                    borderRadius: '8px',
+                                    fontWeight: '600',
+                                    cursor: 'pointer',
+                                    transition: 'all 0.2s'
+                                }}
+                                onMouseOver={e => { e.currentTarget.style.backgroundColor = '#b91c1c'; e.currentTarget.style.color = 'white'; }}
+                                onMouseOut={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#b91c1c'; }}
+                            >
+                                Delete Account
+                            </button>
+                        </div>
                     </div>
 
                 </div>
