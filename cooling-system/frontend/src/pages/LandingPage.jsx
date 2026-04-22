@@ -13,31 +13,31 @@ import { useTheme } from '../context/ThemeContext';
 const SERVICES = [
     {
         img: serviceInstallation, icon: '🔧', accent: '#3b82f6',
-        title: 'Professional AC Installation',
-        desc: 'Upgrade your space with expert installation services. We handle everything from site assessment to electrical setup, ensuring peak efficiency from day one.',
-        bestFor: 'New constructions, office upgrades, and replacing outdated units.',
-        full: 'Our installation team performs a full site assessment to determine the best unit type and placement. We handle all mounting, refrigerant piping, electrical connections, and initial commissioning leaving you with a fully tested, perfectly calibrated system.'
+        titleKey: 'services_section.installation.title',
+        descKey: 'services_section.installation.desc',
+        bestForKey: 'services_section.installation.best_for',
+        fullKey: 'services_section.installation.full'
     },
     {
         img: serviceRepair, icon: '⚡', accent: '#ef4444',
-        title: 'Emergency & General AC Repair',
-        desc: 'Warm air, strange noises, or leaks? Our certified technicians are dispatched with the right tools to diagnose and fix any issue fast.',
-        bestFor: 'Sudden breakdowns, gas leaks (R22/R410a), and compressor failures.',
-        full: 'We operate a rapid-response dispatch system so a qualified technician reaches you as quickly as possible. Our vans are stocked with common spare parts covering compressors, capacitors, fan motors, and refrigerant top-ups so most repairs are completed in a single visit.'
+        titleKey: 'services_section.repair.title',
+        descKey: 'services_section.repair.desc',
+        bestForKey: 'services_section.repair.best_for',
+        fullKey: 'services_section.repair.full'
     },
     {
         img: serviceContract, icon: '📋', accent: '#8b5cf6',
-        title: 'Annual Maintenance Contracts (AMC)',
-        desc: 'Protect your investment with scheduled, proactive servicing that keeps your units running smoothly all year round.',
-        bestFor: 'Corporate offices, server rooms, and homeowners seeking peace of mind.',
-        full: 'An AMC gives you priority scheduling, discounted labour rates, and two to four planned maintenance visits per year. Our engineers clean coils, check electrical connections, verify refrigerant charge, and complete a full-system health report after every visit.'
+        titleKey: 'services_section.contract.title',
+        descKey: 'services_section.contract.desc',
+        bestForKey: 'services_section.contract.best_for',
+        fullKey: 'services_section.contract.full'
     },
     {
         img: serviceMaintenance, icon: '🌿', accent: '#10b981',
-        title: 'Routine Servicing & Filter Replacement',
-        desc: 'Improve indoor air quality and lower energy bills with regular cleaning of filters, coils, and refrigerant checks.',
-        bestFor: 'Seasonal check-ups and maintaining healthy air quality.',
-        full: 'Dirty filters and clogged condenser coils can increase energy consumption by up to 30%. Our routine servicing removes contaminants, sanitises the indoor unit, and verifies that every component is operating within manufacturer tolerances extending the life of your system.',
+        titleKey: 'services_section.routine.title',
+        descKey: 'services_section.routine.desc',
+        bestForKey: 'services_section.routine.best_for',
+        fullKey: 'services_section.routine.full'
     },
 ];
 
@@ -215,13 +215,12 @@ const LandingPage = () => {
                                 display: 'inline-block', backgroundColor: 'rgba(16,185,129,0.12)', color: '#10b981',
                                 fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase',
                                 padding: '0.35rem 1rem', borderRadius: '99px', marginBottom: '1rem'
-                            }}>What We Offer</span>
+                            }}>{t('services_section.badge')}</span>
                             <h1 style={{ fontSize: '2.4rem', fontWeight: '800', color: 'var(--color-text-main)', margin: '0 0 1rem', letterSpacing: '-0.02em' }}>
-                                Our Cooling &amp; Air-Conditioning Services
+                                {t('services_section.title')}
                             </h1>
                             <p style={{ fontSize: '1.05rem', color: 'var(--color-text-muted)', maxWidth: '600px', margin: '0 auto', lineHeight: 1.7 }}>
-                                Expert climate control solutions for your home and business. At New Green Energy Chad, we provide
-                                comprehensive HVAC services to keep your environment comfortable, efficient, and safe.
+                                {t('services_section.subtitle')}
                             </p>
                         </div>
 
@@ -237,15 +236,15 @@ const LandingPage = () => {
                                     onMouseOut={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.06)'; }}
                                 >
                                     <div style={{ position: 'relative', height: '200px', overflow: 'hidden' }}>
-                                        <img src={service.img} alt={service.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                        <img src={service.img} alt={t(service.titleKey)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '4px', background: service.accent }} />
                                     </div>
                                     <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                                        <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--color-text-main)', margin: 0 }}>{service.title}</h3>
-                                        <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', lineHeight: 1.65, margin: 0, flex: 1 }}>{service.full}</p>
+                                        <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--color-text-main)', margin: 0 }}>{t(service.titleKey)}</h3>
+                                        <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', lineHeight: 1.65, margin: 0, flex: 1 }}>{t(service.fullKey)}</p>
                                         <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '0.75rem', fontSize: '0.8rem' }}>
-                                            <span style={{ fontWeight: '700', color: service.accent }}>Best for: </span>
-                                            <span style={{ color: 'var(--color-text-muted)' }}>{service.bestFor}</span>
+                                            <span style={{ fontWeight: '700', color: service.accent }}>{t('services_section.best_for')} </span>
+                                            <span style={{ color: 'var(--color-text-muted)' }}>{t(service.bestForKey)}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -255,13 +254,13 @@ const LandingPage = () => {
                         {/* CTA */}
                         <div style={{ textAlign: 'center', marginTop: '3.5rem' }}>
                             <p style={{ color: 'var(--color-text-muted)', marginBottom: '1.25rem' }}>
-                                Ready to get started? Log in to your client portal and request an intervention today.
+                                {t('services_section.cta_text')}
                             </p>
                             <button onClick={() => navigate('/login')} style={{
                                 padding: '0.9rem 2.5rem', background: 'linear-gradient(135deg,#10b981,#059669)',
                                 color: 'white', border: 'none', borderRadius: '50px', fontSize: '1rem',
                                 fontWeight: '700', cursor: 'pointer', boxShadow: '0 4px 15px rgba(16,185,129,0.4)'
-                            }}>Book a Service →</button>
+                            }}>{t('services_section.cta_btn')}</button>
                         </div>
                     </div>
                 </div>
@@ -277,12 +276,12 @@ const LandingPage = () => {
                             display: 'inline-block', backgroundColor: 'rgba(59,130,246,0.12)', color: '#3b82f6',
                             fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase',
                             padding: '0.35rem 1rem', borderRadius: '99px', marginBottom: '1rem'
-                        }}>About Us</span>
+                        }}>{t('about_section.badge')}</span>
                         <h1 className="anim-fade-up anim-d2" style={{ fontSize: '2.4rem', fontWeight: '800', color: 'var(--color-text-main)', margin: '0 0 0.75rem', lineHeight: 1.15 }}>
                             New Green Energy Chad
                         </h1>
                         <p className="anim-fade-up anim-d3" style={{ color: 'var(--color-text-muted)', fontSize: '1.05rem', maxWidth: '550px', margin: '0 auto', lineHeight: 1.7 }}>
-                            Premier HVAC solutions for homes and businesses across Chad.
+                            {t('about_section.subtitle')}
                         </p>
                     </div>
 
@@ -297,9 +296,9 @@ const LandingPage = () => {
                                     backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
                                     border: '1px solid var(--color-border)', borderTop: '4px solid #3b82f6'
                                 }}>
-                                    <h2 style={{ margin: '0 0 1rem', fontSize: '1.3rem', fontWeight: '800', color: '#3b82f6' }}>Who We Are</h2>
+                                    <h2 style={{ margin: '0 0 1rem', fontSize: '1.3rem', fontWeight: '800', color: '#3b82f6' }}>{t('about_section.who_we_are.title')}</h2>
                                     <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '0.92rem', margin: 0 }}>
-                                        Founded in 2023 and based in N'Djamena, New Green Energy Chad is a premier provider of Heating, Ventilation, and Air-Conditioning (HVAC) services. In a climate where temperatures routinely exceed 45°C, we understand that reliable air conditioning is not a luxury, it is a critical necessity for health, productivity, and comfort. We specialize in everything from residential split-unit installations to complex corporate climate control systems.
+                                        {t('about_section.who_we_are.text')}
                                     </p>
                                 </div>
 
@@ -308,9 +307,9 @@ const LandingPage = () => {
                                     backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
                                     border: '1px solid var(--color-border)', borderTop: '4px solid #10b981'
                                 }}>
-                                    <h2 style={{ margin: '0 0 1rem', fontSize: '1.3rem', fontWeight: '800', color: '#10b981' }}>Our Mission</h2>
+                                    <h2 style={{ margin: '0 0 1rem', fontSize: '1.3rem', fontWeight: '800', color: '#10b981' }}>{t('about_section.mission.title')}</h2>
                                     <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '0.92rem', margin: 0 }}>
-                                        To deliver high-quality, reliable, and eco-friendly air-conditioning maintenance and installation solutions. We empower our skilled technicians with streamlined digital tools to serve our community with excellence, ensuring that every home and office remains a comfortable oasis.
+                                        {t('about_section.mission.text')}
                                     </p>
                                 </div>
 
@@ -319,12 +318,12 @@ const LandingPage = () => {
                                     backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
                                     border: '1px solid var(--color-border)', borderTop: '4px solid #f59e0b'
                                 }}>
-                                    <h2 style={{ margin: '0 0 1rem', fontSize: '1.3rem', fontWeight: '800', color: '#f59e0b' }}>Our Vision</h2>
+                                    <h2 style={{ margin: '0 0 1rem', fontSize: '1.3rem', fontWeight: '800', color: '#f59e0b' }}>{t('about_section.vision.title')}</h2>
                                     <p style={{
                                         color: 'var(--color-text-muted)', lineHeight: 1.8, fontSize: '0.92rem', margin: 0,
                                         fontStyle: 'italic'
                                     }}>
-                                        "To transform the climate control landscape in the Sahel region by bridging technical expertise with digital innovation. We envision a future where every home and business in Chad enjoys seamless, eco-friendly, and perfectly managed cooling solutions, backed by a fully transparent and efficient service ecosystem."
+                                        {t('about_section.vision.text')}
                                     </p>
                                 </div>
                             </div>
@@ -335,15 +334,15 @@ const LandingPage = () => {
                                 border: '1px solid var(--color-border)', marginBottom: '3rem',
                                 borderLeft: '5px solid #8b5cf6'
                             }} className="anim-fade-left anim-d1">
-                                <h2 style={{ margin: '0 0 0.75rem', fontSize: '1.3rem', fontWeight: '800', color: 'var(--color-text-main)' }}>The Digital Edge: Why Choose Us?</h2>
+                                <h2 style={{ margin: '0 0 0.75rem', fontSize: '1.3rem', fontWeight: '800', color: 'var(--color-text-main)' }}>{t('about_section.digital_edge.title')}</h2>
                                 <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.75, fontSize: '0.92rem', marginBottom: '1.75rem' }}>
-                                    We don't just fix air conditioners; we are revolutionizing how cooling services are delivered in Chad. We have recently upgraded our operations with a state-of-the-art Intelligent Field Service Management System. What does this mean for you as a client?
+                                    {t('about_section.digital_edge.text')}
                                 </p>
                                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.25rem' }}>
                                     {[
-                                        { accent: '#ef4444', title: 'Faster Response Times', text: 'Our digital dispatch system ensures the closest available technician reaches you in record time.' },
-                                        { accent: '#f59e0b', title: 'Transparent Billing', text: 'Automated invoicing and real-time spare part tracking mean you only ever pay for exactly what was used no surprises.' },
-                                        { accent: '#3b82f6', title: 'Complete Service History', text: 'We maintain a secure digital logbook of your equipment, allowing us to diagnose recurring issues instantly and extend the lifespan of your AC units.' },
+                                        { accent: '#ef4444', title: t('about_section.digital_edge.response_time.title'), text: t('about_section.digital_edge.response_time.text') },
+                                        { accent: '#f59e0b', title: t('about_section.digital_edge.billing.title'), text: t('about_section.digital_edge.billing.text') },
+                                        { accent: '#3b82f6', title: t('about_section.digital_edge.history.title'), text: t('about_section.digital_edge.history.text') },
                                     ].map((item, i) => (
                                         <div key={i} style={{
                                             backgroundColor: 'var(--color-surface)', borderRadius: '14px', padding: '1.25rem',
@@ -359,13 +358,13 @@ const LandingPage = () => {
 
                             {/* ── Core Values ── */}
                             <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-                                <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--color-text-main)', margin: 0 }}>Our Core Values</h2>
+                                <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--color-text-main)', margin: 0 }}>{t('about_section.core_values.title')}</h2>
                             </div>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem' }}>
                                 {[
-                                    { accent: '#3b82f6', title: 'Reliability', text: 'When the heat is on, you can count on us to show up and get the job done right the first time.' },
-                                    { accent: '#10b981', title: 'Transparency', text: 'Clear communication, honest pricing, and digital receipts for every intervention.' },
-                                    { accent: '#8b5cf6', title: 'Innovation', text: 'Continuously adopting modern technology to improve our service speed and environmental footprint.' },
+                                    { accent: '#3b82f6', title: t('about_section.core_values.reliability.title'), text: t('about_section.core_values.reliability.text') },
+                                    { accent: '#10b981', title: t('about_section.core_values.transparency.title'), text: t('about_section.core_values.transparency.text') },
+                                    { accent: '#8b5cf6', title: t('about_section.core_values.innovation.title'), text: t('about_section.core_values.innovation.text') },
                                 ].map((item, i) => (
                                     <div key={i}
                                         className={`anim-fade-up anim-d${i + 1}`}
@@ -397,20 +396,20 @@ const LandingPage = () => {
                             display: 'inline-block', backgroundColor: 'rgba(239,68,68,0.1)', color: '#ef4444',
                             fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase',
                             padding: '0.35rem 1rem', borderRadius: '99px', marginBottom: '1.25rem'
-                        }}>Get In Touch</span>
-                        <h1 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.75rem' }}>Contact Us</h1>
+                        }}>{t('contact_section.badge')}</span>
+                        <h1 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.75rem' }}>{t('contact_section.title')}</h1>
                         <p style={{ color: 'var(--color-text-muted)', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '3rem' }}>
-                            Have a question, want a quote, or need emergency support? Reach out to our team and we will get back to you quickly.
+                            {t('contact_section.subtitle')}
                         </p>
 
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2.5rem', alignItems: 'start' }}>
                             {/* Contact Info */}
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                                 {[
-                                    { icon: '📍', label: 'Address',   value: "N'Djamena, Chad" },
-                                    { icon: '📞', label: 'Phone',     value: '(+235) 60 95 07 26 / 68 28 24 02' },
-                                    { icon: '✉️', label: 'Email',     value: 'newgreenenergy@gmail.com' },
-                                    { icon: '🕐', label: 'Hours',     value: 'Mon – Sat: 8:00 AM – 6:00 PM\nEmergency: 24/7' },
+                                    { icon: '📍', label: t('contact_section.info.address_label'),   value: t('contact_section.info.address_value') },
+                                    { icon: '📞', label: t('contact_section.info.phone_label'),     value: '(+235) 60 95 07 26 / 68 28 24 02' },
+                                    { icon: '✉️', label: t('contact_section.info.email_label'),     value: 'newgreenenergy@gmail.com' },
+                                    { icon: '🕐', label: t('contact_section.info.hours_label'),     value: t('contact_section.info.hours_value') },
                                 ].map((item, i) => (
                                     <div key={i} style={{ backgroundColor: 'var(--color-surface)', borderRadius: '14px', padding: '1.25rem 1.5rem', border: '1px solid var(--color-border)', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
                                         <span style={{ fontSize: '1.4rem', flexShrink: 0 }}>{item.icon}</span>
@@ -424,11 +423,11 @@ const LandingPage = () => {
 
                             {/* Simple form */}
                             <div style={{ backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem', border: '1px solid var(--color-border)' }}>
-                                <h3 style={{ margin: '0 0 1.5rem', fontWeight: '700', color: 'var(--color-text-main)', fontSize: '1.15rem' }}>Send a Message</h3>
+                                <h3 style={{ margin: '0 0 1.5rem', fontWeight: '700', color: 'var(--color-text-main)', fontSize: '1.15rem' }}>{t('contact_section.form.title')}</h3>
                                 {[
-                                    { id: 'cf-name',    label: 'Full Name',     type: 'text',  placeholder: 'Your name' },
-                                    { id: 'cf-email',   label: 'Email Address', type: 'email', placeholder: 'your email.com' },
-                                    { id: 'cf-phone',   label: 'Phone Number',  type: 'tel',   placeholder: '+235 ...' },
+                                    { id: 'cf-name',    label: t('contact_section.form.name_label'),     type: 'text',  placeholder: t('contact_section.form.name_placeholder') },
+                                    { id: 'cf-email',   label: t('contact_section.form.email_label'),   type: 'email', placeholder: t('contact_section.form.email_placeholder') },
+                                    { id: 'cf-phone',   label: t('contact_section.form.phone_label'),  type: 'tel',   placeholder: t('contact_section.form.phone_placeholder') },
                                 ].map(field => (
                                     <div key={field.id} style={{ marginBottom: '1rem' }}>
                                         <label htmlFor={field.id} style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.35rem' }}>{field.label}</label>
@@ -441,8 +440,8 @@ const LandingPage = () => {
                                     </div>
                                 ))}
                                 <div style={{ marginBottom: '1.25rem' }}>
-                                    <label htmlFor="cf-msg" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.35rem' }}>Message</label>
-                                    <textarea id="cf-msg" rows={4} placeholder="How can we help you?" style={{
+                                    <label htmlFor="cf-msg" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.35rem' }}>{t('contact_section.form.message_label')}</label>
+                                    <textarea id="cf-msg" rows={4} placeholder={t('contact_section.form.message_placeholder')} style={{
                                         width: '100%', padding: '0.7rem 1rem', borderRadius: '8px',
                                         border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)',
                                         color: 'var(--color-text-main)', fontSize: '0.92rem', resize: 'vertical',
@@ -453,7 +452,7 @@ const LandingPage = () => {
                                     width: '100%', padding: '0.85rem', background: 'linear-gradient(135deg,#10b981,#059669)',
                                     color: 'white', border: 'none', borderRadius: '10px', fontWeight: '700',
                                     fontSize: '1rem', cursor: 'pointer', boxShadow: '0 4px 14px rgba(16,185,129,0.35)'
-                                }}>Send Message ✉️</button>
+                                }}>{t('contact_section.form.btn_send')}</button>
                             </div>
                         </div>
                     </div>
@@ -466,7 +465,7 @@ const LandingPage = () => {
                 padding: '1.5rem 2rem', textAlign: 'left'
             }}>
                 <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--color-text-muted)', fontWeight: '500' }}>
-                    Copyright © {new Date().getFullYear()} New Green Energy Chad. All Rights Reserved.
+                    Copyright © {new Date().getFullYear()} New Green Energy Chad. {t('footer.rights')}
                 </p>
             </footer>
 
