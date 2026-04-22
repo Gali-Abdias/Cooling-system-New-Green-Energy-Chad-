@@ -73,7 +73,7 @@ public class BillingService {
                 invoice.setIntervention(intervention);
                 invoice.setIssuedDate(LocalDateTime.now());
                 invoice.setDueDate(LocalDateTime.now().plusDays(30));
-                invoice.setTotalAmount(new BigDecimal("100.00"));
+                invoice.setTotalAmount(new BigDecimal("0.00"));
                 invoice.setStatus(InvoiceStatus.ISSUED);
                 invoice.setNotes("Invoice for: " + intervention.getTitle());
                 invoiceRepository.save(invoice);
