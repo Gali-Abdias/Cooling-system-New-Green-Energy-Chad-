@@ -33,9 +33,14 @@ public class UserService {
         return userRepository.findByUsername(username);
     }
 
+    @Autowired
+    private EmailService emailService;
+
     public User createUser(User user) {
+        String rawPassword = user.getPassword(); // Capture raw password before hashing
+        
         // Hash password before saving
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setPassword(passwordEncoder.encode(rawPassword));
 
         // Automatically create a associated Client profile if the user is a client
         if (UserRole.CLIENT.equals(user.getRole())) {
@@ -52,7 +57,19 @@ public class UserService {
             user.setClient(newClient);
         }
 
-        return userRepository.save(user);
+        User savedUser = userRepository.save(user);
+
+        // Send welcome email for staff (non-clients)
+        if (user.getRole() != UserRole.CLIENT && user.getEmail() != null && !user.getEmail().isEmpty()) {
+            try {
+                String name = user.getFullName() != null ? user.getFullName() : user.getUsername();
+                emailService.sendWelcomeEmail(user.getEmail(), name, user.getUsername(), rawPassword, user.getRole().toString());
+            } catch (Exception e) {
+                System.err.println("Failed to send welcome email to " + user.getEmail() + ": " + e.getMessage());
+            }
+        }
+
+        return savedUser;
     }
 
     public User updateUser(Long id, User details) {
