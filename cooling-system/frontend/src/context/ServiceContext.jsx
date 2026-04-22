@@ -10,7 +10,11 @@ export const ServiceProvider = ({ children }) => {
         const saved = localStorage.getItem('servicesCatalog');
         if (saved) {
             try {
-                return JSON.parse(saved);
+                const parsed = JSON.parse(saved);
+                return parsed.map(s => {
+                    const fresh = servicesData.find(f => f.id === s.id);
+                    return fresh ? { ...s, basePrice: fresh.basePrice || s.basePrice } : s;
+                });
             } catch (e) {
                 console.error("Failed to parse saved services", e);
             }
@@ -125,6 +129,26 @@ export const ServiceProvider = ({ children }) => {
         }
     };
 
+    const deleteBooking = async (id) => {
+        try {
+            await api.delete(`/interventions/${id}`);
+            setBookings(prev => prev.filter(b => b.id !== id));
+        } catch (error) {
+            console.error("Failed to delete booking", error);
+            throw error;
+        }
+    };
+
+    const deleteInterventions = async (ids) => {
+        try {
+            await api.delete('/interventions/batch', { data: ids });
+            setBookings(prev => prev.filter(b => !ids.includes(b.id)));
+        } catch (error) {
+            console.error("Failed to delete bookings", error);
+            throw error;
+        }
+    };
+
     return (
         <ServiceContext.Provider value={{ 
             services, 
@@ -135,6 +159,8 @@ export const ServiceProvider = ({ children }) => {
             deleteService, 
             addBooking, 
             updateBooking, 
+            deleteBooking,
+            deleteInterventions,
             refreshInterventions: fetchInterventions 
         }}>
             {children}
