@@ -55,4 +55,10 @@ public class InterventionController {
         interventionService.deleteIntervention(id);
         return ResponseEntity.ok().build();
     }
+
+    @DeleteMapping("/batch")
+    public ResponseEntity<Void> deleteInterventions(@RequestBody List<Long> ids) {
+        interventionService.deleteInterventions(ids);
+        return ResponseEntity.ok().build();
+    }
 }
