@@ -79,7 +79,7 @@ public class PasswordResetService {
         boolean sent = emailService.sendHtmlEmail(user.getEmail(), subject, htmlBody);
         
         if (!sent) {
-            throw new RuntimeException("We were unable to send the reset email to " + email + ". Please check your connection or try again later.");
+            throw new RuntimeException("We were unable to send the reset email to " + email + ". Please check your connection or try again later. (Check backend logs for details)");
         }
     }
 
