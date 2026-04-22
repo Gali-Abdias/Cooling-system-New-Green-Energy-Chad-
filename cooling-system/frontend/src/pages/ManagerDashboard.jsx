@@ -55,8 +55,8 @@ const ManagerDashboard = () => {
             {/* KPI Cards */}
             <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '2rem' }}>
                 <ColorfulCard title="Active Jobs" value={activeJobsCount} bgColor="#f39c12" icon={Briefcase} />
-                <ColorfulCard title="Revenue (Paid)" value={`XAF ${totalRevenuePaid.toFixed(2)}`} bgColor="#2ecc71" icon={DollarSign} />
-                <ColorfulCard title="Outstanding Revenue" value={`XAF ${totalRevenueOutstanding.toFixed(2)}`} bgColor="#e74c3c" icon={DollarSign} />
+                <ColorfulCard title="Revenue (Paid)" value={`XAF ${totalRevenuePaid.toLocaleString()}`} bgColor="#2ecc71" icon={DollarSign} />
+                <ColorfulCard title="Outstanding Revenue" value={`XAF ${totalRevenueOutstanding.toLocaleString()}`} bgColor="#e74c3c" icon={DollarSign} />
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem' }}>
