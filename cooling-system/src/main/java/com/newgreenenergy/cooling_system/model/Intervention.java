@@ -37,4 +37,8 @@ public class Intervention {
     private InterventionPriority priority; // LOW, MEDIUM, HIGH, EMERGENCY
 
     private String location;
+
+    @OneToOne(mappedBy = "intervention", cascade = CascadeType.ALL, orphanRemoval = true)
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    private Invoice invoice;
 }
