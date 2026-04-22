@@ -101,5 +101,94 @@
     "btn_decline": "Refuser",
     "no_pending": "Aucune demande de service en attente pour le moment.",
     "no_history": "Aucun historique ou demande acceptée trouvé."
+  },
+  "services_section": {
+    "badge": "Ce que nous offrons",
+    "title": "Nos services de refroidissement et de climatisation",
+    "subtitle": "Solutions expertes de contrôle climatique pour votre maison et votre entreprise. Chez New Green Energy Chad, nous fournissons des services CVC complets pour garder votre environnement confortable, efficace et sûr.",
+    "best_for": "Idéal pour :",
+    "cta_text": "Prêt à commencer ? Connectez-vous à votre portail client et demandez une intervention dès aujourd'hui.",
+    "cta_btn": "Réserver un service →",
+    "installation": {
+      "title": "Installation de climatisation professionnelle",
+      "desc": "Améliorez votre espace avec des services d'installation experts. Nous gérons tout, de l'évaluation du site à l'installation électrique, garantissant une efficacité maximale dès le premier jour.",
+      "best_for": "Nouvelles constructions, mises à niveau de bureaux et remplacement d'unités obsolètes.",
+      "full": "Notre équipe d'installation effectue une évaluation complète du site pour déterminer le meilleur type d'unité et son emplacement. Nous gérons tous les montages, la tuyauterie de réfrigérant, les connexions électriques et la mise en service initiale, vous laissant avec un système entièrement testé et parfaitement calibré."
+    },
+    "repair": {
+      "title": "Réparation de climatisation d'urgence et générale",
+      "desc": "Air chaud, bruits étranges ou fuites ? Nos techniciens certifiés sont envoyés avec les bons outils pour diagnostiquer et résoudre tout problème rapidement.",
+      "best_for": "Pannes soudaines, fuites de gaz (R22/R410a) et pannes de compresseur.",
+      "full": "Nous exploitons un système de répartition à réponse rapide afin qu'un technicien qualifié vous rejoigne le plus rapidement possible. Nos fourgons sont stockés avec des pièces de rechange courantes couvrant les compresseurs, les condensateurs, les moteurs de ventilateur et les recharges de réfrigérant afin que la plupart des réparations soient terminées en une seule visite."
+    },
+    "contract": {
+      "title": "Contrats de maintenance annuelle (AMC)",
+      "desc": "Protégez votre investissement avec un entretien programmé et proactif qui permet à vos unités de fonctionner sans problème tout au long de l'année.",
+      "best_for": "Bureaux d'entreprise, salles de serveurs et propriétaires cherchant la tranquillité d'esprit.",
+      "full": "Un AMC vous donne une priorité de planification, des tarifs de main-d'œuvre réduits et deux à quatre visites de maintenance planifiées par an. Nos ingénieurs nettoient les bobines, vérifient les connexions électriques, vérifient la charge de réfrigérant et remplissent un rapport de santé complet du système après chaque visite."
+    },
+    "routine": {
+      "title": "Entretien de routine et remplacement du filtre",
+      "desc": "Améliorez la qualité de l'air intérieur et réduisez vos factures d'énergie grâce au nettoyage régulier des filtres, des bobines et aux vérifications du réfrigérant.",
+      "best_for": "Bilan saisonnier et maintien d'une qualité d'air saine.",
+      "full": "Des filtres sales et des bobines de condenseur obstruées peuvent augmenter la consommation d'énergie jusqu'à 30 %. Notre entretien de routine élimine les contaminants, assainit l'unité intérieure et vérifie que chaque composant fonctionne selon les tolérances du fabricant, prolongeant ainsi la durée de vie de votre système."
+    }
+  },
+  "about_section": {
+    "badge": "À propos de nous",
+    "subtitle": "Solutions CVC de premier plan pour les maisons et les entreprises à travers le Tchad.",
+    "who_we_are": {
+      "title": "Qui sommes-nous",
+      "text": "Fondée en 2023 et basée à N'Djamena, New Green Energy Chad est un fournisseur de premier plan de services de chauffage, de ventilation et de climatisation (CVC). Dans un climat où les températures dépassent régulièrement 45°C, nous comprenons que la climatisation fiable n'est pas un luxe, c'est une nécessité critique pour la santé, la productivité et le confort. Nous sommes spécialisés dans tout, des installations d'unités split résidentielles aux systèmes de contrôle climatique d'entreprise complexes."
+    },
+    "mission": {
+      "title": "Notre mission",
+      "text": "Fournir des solutions de maintenance et d'installation de climatisation de haute qualité, fiables et écologiques. Nous donnons à nos techniciens qualifiés des outils numériques simplifiés pour servir notre communauté avec excellence, en veillant à ce que chaque maison et bureau reste une oasis de confort."
+    },
+    "vision": {
+      "title": "Notre vision",
+      "text": "\"Transformer le paysage du contrôle climatique dans la région du Sahel en associant expertise technique et innovation numérique. Nous envisageons un avenir où chaque maison et entreprise au Tchad bénéficie de solutions de refroidissement transparentes, écologiques et parfaitement gérées, soutenues par un écosystème de service entièrement transparent et efficace.\""
+    },
+    "digital_edge": {
+      "title": "L'avantage numérique : pourquoi nous choisir ?",
+      "text": "Nous ne nous contentons pas de réparer des climatiseurs ; nous révolutionnons la façon dont les services de refroidissement sont fournis au Tchad. Nous avons récemment amélioré nos opérations avec un système intelligent de gestion de service sur le terrain à la pointe de la technologie. Qu'est-ce que cela signifie pour vous en tant que client ?",
+      "response_time": { "title": "Temps de réponse plus rapides", "text": "Notre système de répartition numérique garantit que le technicien disponible le plus proche vous rejoigne en un temps record." },
+      "billing": { "title": "Facturation transparente", "text": "La facturation automatisée et le suivi des pièces de rechange en temps réel signifient que vous ne payez que pour ce qui a été exactement utilisé - pas de surprises." },
+      "history": { "title": "Historique de service complet", "text": "Nous tenons un carnet de bord numérique sécurisé de votre équipement, ce qui nous permet de diagnostiquer instantanément les problèmes récurrents et de prolonger la durée de vie de vos unités de climatisation." }
+    },
+    "core_values": {
+      "title": "Nos valeurs fondamentales",
+      "reliability": { "title": "Fiabilité", "text": "Quand la chaleur monte, vous pouvez compter sur nous pour être là et faire le travail correctement du premier coup." },
+      "transparency": { "title": "Transparence", "text": "Communication claire, prix honnêtes et reçus numériques pour chaque intervention." },
+      "innovation": { "title": "Innovation", "text": "Adoption continue de technologies modernes pour améliorer notre rapidité de service et notre empreinte environnementale." }
+    }
+  },
+  "contact_section": {
+    "badge": "Contactez-nous",
+    "title": "Contactez-nous",
+    "subtitle": "Vous avez une question, vous voulez un devis ou vous avez besoin d'une assistance d'urgence ? Contactez notre équipe et nous vous répondrons rapidement.",
+    "info": {
+      "address_label": "Adresse",
+      "address_value": "N'Djamena, Tchad",
+      "phone_label": "Téléphone",
+      "email_label": "E-mail",
+      "hours_label": "Horaires",
+      "hours_value": "Lun – Sam : 8h00 – 18h00\nUrgence : 24h/24, 7j/7"
+    },
+    "form": {
+      "title": "Envoyer un message",
+      "name_label": "Nom complet",
+      "name_placeholder": "Votre nom",
+      "email_label": "Adresse e-mail",
+      "email_placeholder": "votre@email.com",
+      "phone_label": "Numéro de téléphone",
+      "phone_placeholder": "+235 ...",
+      "message_label": "Message",
+      "message_placeholder": "Comment pouvons-nous vous aider ?",
+      "btn_send": "Envoyer le message ✉️"
+    }
+  },
+  "footer": {
+    "rights": "Tous droits réservés."
   }
 }
