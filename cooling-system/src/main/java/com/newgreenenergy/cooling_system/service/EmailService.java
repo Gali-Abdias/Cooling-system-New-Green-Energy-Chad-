@@ -30,7 +30,8 @@ public class EmailService {
             System.out.println("Email successfully sent to: " + to);
             return true;
         } catch (Exception e) {
-            System.err.println("Failed to send HTML email to " + to);
+            System.err.println("ERROR: Failed to send HTML email to " + to);
+            System.err.println("Error details: " + e.getMessage());
             e.printStackTrace();
             return false;
         }
