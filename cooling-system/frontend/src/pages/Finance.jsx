@@ -4,16 +4,16 @@ import { useLanguage } from '../context/LanguageContext';
 import logoImg from '../assets/logo.png';
 
 const Finance = () => {
-    const { invoices } = useBilling();
+    const { invoices, deleteInvoice, refreshInvoices } = useBilling();
     const { t, language } = useLanguage();
     const [selectedInvoice, setSelectedInvoice] = useState(null);
     const [showDownloadMenu, setShowDownloadMenu] = useState(false);
     const [selectedPeriod, setSelectedPeriod] = useState('all');
 
     // Calculate totals for the main page
-    const totalRevenue = invoices.reduce((acc, inv) => acc + inv.amount, 0);
-    const paidRevenue = invoices.filter(inv => inv.status === 'PAID').reduce((acc, inv) => acc + inv.amount, 0);
-    const pendingRevenue = invoices.filter(inv => inv.status !== 'PAID').reduce((acc, inv) => acc + inv.amount, 0);
+    const totalRevenue = invoices.reduce((acc, inv) => acc + (Number(inv.amount) || 0), 0);
+    const paidRevenue = invoices.filter(inv => inv.status === 'PAID').reduce((acc, inv) => acc + (Number(inv.amount) || 0), 0);
+    const pendingRevenue = invoices.filter(inv => inv.status !== 'PAID').reduce((acc, inv) => acc + (Number(inv.amount) || 0), 0);
 
     const getMonthYear = (dateStr) => {
         if (!dateStr) return null;
@@ -219,7 +219,16 @@ const Finance = () => {
     return (
         <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <h2 style={{ margin: 0, color: 'var(--color-text-main)' }}>{t('finance_page.title') || 'Finance & Revenue'}</h2>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                    <h2 style={{ margin: 0, color: 'var(--color-text-main)' }}>{t('finance_page.title') || 'Finance & Revenue'}</h2>
+                    <button 
+                        onClick={refreshInvoices}
+                        style={{ padding: '0.4rem 0.8rem', cursor: 'pointer', background: 'var(--color-bg-app)', border: '1px solid var(--color-border)', borderRadius: '6px', color: 'var(--color-text-main)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                        Refresh
+                    </button>
+                </div>
                 <div style={{ position: 'relative' }}>
                     <button 
                         onClick={() => setShowDownloadMenu(!showDownloadMenu)}
@@ -308,7 +317,7 @@ const Finance = () => {
                                 <td style={{ padding: '1rem 1.5rem', color: 'var(--color-text-main)', fontWeight: '500' }}>{inv.client?.name}</td>
                                 <td style={{ padding: '1rem', color: 'var(--color-text-main)' }}>{inv.serviceName}</td>
                                 <td style={{ padding: '1rem', color: 'var(--color-text-muted)' }}>{new Date(inv.date).toLocaleDateString()}</td>
-                                <td style={{ padding: '1rem', color: 'var(--color-text-main)', fontWeight: '600' }}>XAF {inv.amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                                <td style={{ padding: '1rem', color: 'var(--color-text-main)', fontWeight: '600' }}>XAF {(Number(inv.amount) || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                                 <td style={{ padding: '1rem' }}>
                                     <span style={{
                                         padding: '0.25rem 0.5rem',
@@ -327,6 +336,12 @@ const Finance = () => {
                                         onClick={() => setSelectedInvoice(inv)}
                                     >
                                         {t('finance_page.btn_view') || 'View'}
+                                    </button>
+                                    <button
+                                        style={{ fontSize: '0.8rem', padding: '0.4rem 0.8rem', cursor: 'pointer', background: 'transparent', border: '1px solid #ef4444', borderRadius: '6px', color: '#ef4444', fontWeight: '500', marginLeft: '0.5rem' }}
+                                        onClick={() => deleteInvoice(inv.id)}
+                                    >
+                                        Delete
                                     </button>
                                 </td>
                             </tr>
