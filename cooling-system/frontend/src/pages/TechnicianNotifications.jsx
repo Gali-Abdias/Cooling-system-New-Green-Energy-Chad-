@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import api from '../services/api';
 
 // Icons
 const JobIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>;
@@ -14,12 +15,57 @@ const TechnicianNotifications = () => {
     const user = JSON.parse(localStorage.getItem('user')) || { fullName: 'Technician' };
     const firstName = user.fullName ? user.fullName.split(' ')[0] : user.username;
 
-    // Mock Notifications
-    const notifications = [
-        { id: 1, title: 'New Job Assigned', message: 'Ticket #1234: AC Repair @ Downtown', time: '10 mins ago', important: true },
-        { id: 2, title: 'Team Meeting', message: 'Sync at 9:00 AM tomorrow', time: '2 hours ago', important: false },
-        { id: 3, title: 'System Maintenance', message: 'App downtime at 2 AM', time: 'Yesterday', important: false },
-    ];
+    const [activeJob, setActiveJob] = useState(null);
+    const [weeklyJobs, setWeeklyJobs] = useState(0);
+    const [notifications, setNotifications] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchDashboardData = async () => {
+            try {
+                const response = await api.get('/interventions');
+                const all = response.data;
+
+                // Filter interventions assigned to this technician
+                const mine = all.filter(i => i.technician && i.technician.id === user.id);
+
+                // Active assignment: first IN_PROGRESS job
+                const active = mine.find(i => i.status === 'IN_PROGRESS') || null;
+                setActiveJob(active);
+
+                // Weekly performance: COMPLETED in the last 7 days
+                const oneWeekAgo = new Date();
+                oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+                const completedThisWeek = mine.filter(i =>
+                    i.status === 'COMPLETED' &&
+                    i.scheduledEnd &&
+                    new Date(i.scheduledEnd) >= oneWeekAgo
+                );
+                setWeeklyJobs(completedThisWeek.length);
+
+                // Notifications: pending jobs assigned to me
+                const pending = mine
+                    .filter(i => i.status === 'PENDING')
+                    .slice(0, 5)
+                    .map(i => ({
+                        id: i.id,
+                        title: 'New Job Assigned',
+                        message: `${i.title || 'Intervention'} — ${i.location || 'Location TBD'}`,
+                        time: i.scheduledStart
+                            ? new Date(i.scheduledStart).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+                            : 'Scheduled',
+                        important: i.priority === 'HIGH' || i.priority === 'EMERGENCY',
+                    }));
+                setNotifications(pending);
+            } catch (error) {
+                console.error('Failed to load dashboard data:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchDashboardData();
+    }, [user.id]);
 
     return (
         <div style={{ maxWidth: '1200px', margin: '0 auto', fontFamily: "'Inter', sans-serif" }}>
@@ -37,13 +83,13 @@ const TechnicianNotifications = () => {
 
                 {/* Active Job Card */}
                 <div
-                    onClick={() => navigate('/technician/job')}
+                    onClick={() => activeJob && navigate('/technician/job')}
                     style={{
                         backgroundColor: '#f59e0b',
                         borderRadius: '10px',
                         padding: '1.5rem',
                         color: 'white',
-                        cursor: 'pointer',
+                        cursor: activeJob ? 'pointer' : 'default',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
@@ -51,8 +97,16 @@ const TechnicianNotifications = () => {
                 >
                     <div>
                         <div style={{ fontSize: '0.85rem', fontWeight: '600', marginBottom: '0.5rem', opacity: 0.9 }}>Active Assignment</div>
-                        <div style={{ fontSize: '1.8rem', fontWeight: '700', marginBottom: '0.25rem' }}>Ticket #1234</div>
-                        <div style={{ fontSize: '0.85rem', opacity: 0.85 }}>AC Repair • Downtown Branch</div>
+                        {loading ? (
+                            <div style={{ fontSize: '1rem', opacity: 0.8 }}>Loading...</div>
+                        ) : activeJob ? (
+                            <>
+                                <div style={{ fontSize: '1.8rem', fontWeight: '700', marginBottom: '0.25rem' }}>Ticket #{activeJob.id}</div>
+                                <div style={{ fontSize: '0.85rem', opacity: 0.85 }}>{activeJob.title}{activeJob.location ? ` • ${activeJob.location}` : ''}</div>
+                            </>
+                        ) : (
+                            <div style={{ fontSize: '1rem', opacity: 0.85 }}>No active job</div>
+                        )}
                     </div>
                     <div style={{
                         width: '44px', height: '44px', borderRadius: '50%',
@@ -63,7 +117,7 @@ const TechnicianNotifications = () => {
                     </div>
                 </div>
 
-                {/* Performance Card */}
+                {/* Weekly Performance Card */}
                 <div style={{
                     backgroundColor: '#10b981',
                     borderRadius: '10px',
@@ -75,25 +129,38 @@ const TechnicianNotifications = () => {
                 }}>
                     <div>
                         <div style={{ fontSize: '0.85rem', fontWeight: '600', marginBottom: '0.5rem', opacity: 0.9 }}>Weekly Performance</div>
-                        <div style={{ fontSize: '1.8rem', fontWeight: '700', marginBottom: '0.25rem' }}>12 Jobs</div>
+                        <div style={{ fontSize: '1.8rem', fontWeight: '700', marginBottom: '0.25rem' }}>
+                            {loading ? '...' : `${weeklyJobs} Jobs`}
+                        </div>
                         <div style={{ fontSize: '0.85rem', opacity: 0.85 }}>Completed this week</div>
                     </div>
-                    <div style={{ textAlign: 'right' }}>
-                        <div style={{ fontSize: '1.3rem', fontWeight: '700' }}>4.8 ★</div>
-                        <div style={{ fontSize: '0.75rem', opacity: 0.85, marginTop: '0.2rem' }}>Avg Rating</div>
+                    <div style={{
+                        width: '44px', height: '44px', borderRadius: '50%',
+                        backgroundColor: 'rgba(255,255,255,0.2)',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+                    }}>
+                        <CheckCircleIcon />
                     </div>
                 </div>
             </div>
 
-            {/* Notifications Section */}
+            {/* Pending Jobs / Notifications Section */}
             <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: '700', color: 'var(--color-text-main)', margin: 0 }}>Recent Updates</h3>
-                    <span style={{ backgroundColor: '#fee2e2', color: '#ef4444', fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '12px', fontWeight: '600' }}>{notifications.length} New</span>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: '700', color: 'var(--color-text-main)', margin: 0 }}>Pending Jobs</h3>
+                    {notifications.length > 0 && (
+                        <span style={{ backgroundColor: '#fee2e2', color: '#ef4444', fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '12px', fontWeight: '600' }}>
+                            {notifications.length} New
+                        </span>
+                    )}
                 </div>
 
                 <div style={{ display: 'grid', gap: '0.75rem' }}>
-                    {notifications.map(note => (
+                    {loading ? (
+                        <p style={{ color: 'var(--color-text-muted)' }}>Loading...</p>
+                    ) : notifications.length === 0 ? (
+                        <p style={{ color: 'var(--color-text-muted)' }}>No pending jobs assigned to you.</p>
+                    ) : notifications.map(note => (
                         <div key={note.id} style={{
                             backgroundColor: 'var(--color-surface, #ffffff)',
                             padding: '1.1rem 1.25rem',
