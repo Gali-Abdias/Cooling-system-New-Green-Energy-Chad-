@@ -100,20 +100,29 @@ export const ServiceProvider = ({ children }) => {
 
     const updateBooking = async (updatedBooking) => {
         try {
-            // Map back to API format
+            // Build a clean payload without spreading originalData to prevent detached entity errors
             const payload = {
-                ...(updatedBooking.originalData || {}),
-                title: updatedBooking.serviceName || updatedBooking.title,
-                status: updatedBooking.status
+                title: updatedBooking.serviceName || updatedBooking.title || updatedBooking.originalData?.title,
+                status: updatedBooking.status,
+                description: updatedBooking.description || updatedBooking.originalData?.description,
+                location: updatedBooking.address || updatedBooking.originalData?.location,
+                scheduledStart: updatedBooking.originalData?.scheduledStart,
+                scheduledEnd: updatedBooking.originalData?.scheduledEnd,
+                priority: updatedBooking.originalData?.priority || 'MEDIUM'
             };
             
-            // Only attach technician if explicitly present, otherwise preserve original or send null
-            if (updatedBooking.technicianId) {
-                payload.technician = { id: updatedBooking.technicianId };
-            } else if (updatedBooking.originalData && updatedBooking.originalData.technician) {
-                payload.technician = updatedBooking.originalData.technician;
+            // Simplify Technician reference to just ID
+            const techId = updatedBooking.technicianId || updatedBooking.originalData?.technician?.id;
+            if (techId) {
+                payload.technician = { id: Number(techId) };
             } else {
                 payload.technician = null;
+            }
+
+            // Simplify Client reference to just ID (CRITICAL: client is usually mandatory)
+            const clientId = updatedBooking.originalData?.client?.id;
+            if (clientId) {
+                payload.client = { id: Number(clientId) };
             }
             
             await api.put(`/interventions/${updatedBooking.id}`, payload);
