@@ -44,8 +44,9 @@ const Interventions = () => {
 
     const fetchTechnicians = async () => {
         try {
-            const response = await api.get('/technicians');
-            setTechnicians(response.data);
+            const response = await api.get('/users');
+            const techUsers = response.data.filter(u => u.role === 'TECHNICIAN');
+            setTechnicians(techUsers);
         } catch (error) {
             console.error('Error fetching technicians:', error);
         }
@@ -65,7 +66,6 @@ const Interventions = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            // Ensure dates are parsed correctly if needed, but standard ISO string usually works with Spring Boot
             await api.post('/interventions', formData);
             fetchInterventions();
             setShowForm(false);
@@ -125,7 +125,11 @@ const Interventions = () => {
                             <label>Technician</label>
                             <select name="technicianId" value={formData.technician.id} onChange={handleChange}>
                                 <option value="">Select Technician</option>
-                                {technicians.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
+                                {technicians.map(t => (
+                                    <option key={t.id} value={t.id}>
+                                        {t.fullName || t.username}
+                                    </option>
+                                ))}
                             </select>
                         </div>
                         <div>
@@ -179,7 +183,9 @@ const Interventions = () => {
                                         {item.status}
                                     </span>
                                 </td>
-                                <td style={{ padding: '1rem' }}>{item.technician?.name || 'Unassigned'}</td>
+                                <td style={{ padding: '1rem' }}>
+                                    {item.technician ? (item.technician.fullName || item.technician.username) : 'Unassigned'}
+                                </td>
                             </tr>
                         ))}
                     </tbody>
