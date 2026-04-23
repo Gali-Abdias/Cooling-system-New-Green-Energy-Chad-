@@ -31,7 +31,7 @@ const TechnicianNotifications = () => {
                 const all = response.data;
 
                 // Filter interventions assigned to this technician
-                const mine = all.filter(i => i.technician && i.technician.id === user.id);
+                const mine = all.filter(i => i.technician && Number(i.technician.id) === Number(user.id));
 
                 // Active assignment: first IN_PROGRESS job
                 const active = mine.find(i => i.status === 'IN_PROGRESS') || null;
@@ -67,9 +67,9 @@ const TechnicianNotifications = () => {
                     .slice(0, 5);
                 setRecentActivity(recent);
 
-                // Notifications: pending jobs assigned to me
+                // Notifications: pending/assigned jobs assigned to me
                 const pending = mine
-                    .filter(i => i.status === 'PENDING')
+                    .filter(i => i.status === 'PENDING' || i.status === 'ACCEPTED')
                     .slice(0, 5)
                     .map(i => ({
                         id: i.id,
