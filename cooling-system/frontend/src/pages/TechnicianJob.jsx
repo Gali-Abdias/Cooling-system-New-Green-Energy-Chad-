@@ -4,18 +4,18 @@ import api from '../services/api';
 
 const TechnicianJob = () => {
     const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-    const { bookings, refreshInterventions } = useServices();
+    const { bookings, refreshInterventions, updateBooking } = useServices();
     const [selectedJob, setSelectedJob] = useState(null);
     const [updating, setUpdating] = useState(false);
 
     // Get current user from localStorage
     const user = JSON.parse(localStorage.getItem('user')) || {};
-    const currentTechId = user.id; // Use real ID
+    const currentTechId = user.id ? Number(user.id) : null;
 
     // Filter jobs assigned to this technician OR available unassigned jobs
     const myJobs = useMemo(() => {
         return bookings.filter(b => 
-            (b.technicianId === currentTechId || !b.technicianId) && 
+            (Number(b.technicianId) === currentTechId || !b.technicianId) && 
             b.status !== 'COMPLETED' && b.status !== 'CANCELLED'
         );
     }, [bookings, currentTechId]);
@@ -26,12 +26,12 @@ const TechnicianJob = () => {
     // Also include completed jobs for the history section
     const completedJobs = useMemo(() => {
         return bookings.filter(b =>
-            b.technicianId === currentTechId && b.status === 'COMPLETED'
+            Number(b.technicianId) === currentTechId && b.status === 'COMPLETED'
         ).slice(0, 5); // Show last 5 completed
     }, [bookings, currentTechId]);
 
     // Split upcoming jobs into assigned-to-me and unassigned
-    const assignedUpcoming = upcomingJobs.filter(j => j.technicianId === currentTechId);
+    const assignedUpcoming = upcomingJobs.filter(j => Number(j.technicianId) === currentTechId);
     const openUpcoming = upcomingJobs.filter(j => !j.technicianId);
 
 
@@ -47,30 +47,22 @@ const TechnicianJob = () => {
         setUpdating(true);
         try {
             const jobToUpdate = bookings.find(b => b.id === jobId);
-            if (!jobToUpdate || !jobToUpdate.originalData) {
+            if (!jobToUpdate) {
                 alert("Cannot update job: missing required data.");
                 setUpdating(false);
                 return;
             }
 
-            // If it was unassigned, assign it to me now!
-            const technicianPayload = jobToUpdate.technicianId ? 
-                { id: jobToUpdate.technicianId } : 
-                { id: currentTechId };
-
-            const payload = {
-                ...jobToUpdate.originalData,
+            const updated = {
+                ...jobToUpdate,
                 status: newStatus,
-                technician: technicianPayload
+                technicianId: jobToUpdate.technicianId || currentTechId
             };
 
-            await api.put(`/interventions/${jobId}`, payload);
+            await updateBooking(updated);
             
-            if (refreshInterventions) {
-                await refreshInterventions();
-            }
             if (selectedJob && selectedJob.id === jobId) {
-                setSelectedJob(prev => ({...prev, status: newStatus, technicianId: currentTechId}));
+                setSelectedJob(prev => ({...prev, status: newStatus, technicianId: updated.technicianId}));
             }
         } catch (error) {
             console.error("Failed to update status", error);
@@ -137,7 +129,7 @@ const TechnicianJob = () => {
                                     }}>
                                     View Full Details
                                 </button>
-                                {['PENDING', 'SCHEDULED'].includes(currentJob.status) ? (
+                                {['PENDING', 'SCHEDULED', 'ACCEPTED'].includes(currentJob.status) ? (
                                     <button 
                                         disabled={updating}
                                         onClick={() => updateJobStatus(currentJob.id, 'IN_PROGRESS')}
@@ -299,7 +291,7 @@ const TechnicianJob = () => {
                         </div>
 
                         <div style={{ display: 'flex', gap: '1rem' }}>
-                            {['PENDING', 'SCHEDULED'].includes(selectedJob.status) ? (
+                            {['PENDING', 'SCHEDULED', 'ACCEPTED'].includes(selectedJob.status) ? (
                                 <button 
                                     disabled={updating}
                                     onClick={() => updateJobStatus(selectedJob.id, 'IN_PROGRESS')}
