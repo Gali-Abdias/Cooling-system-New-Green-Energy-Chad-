@@ -3,6 +3,7 @@ import api from '../services/api';
 import { useServices } from '../context/ServiceContext';
 import { useBilling } from '../context/BillingContext';
 import { Briefcase, DollarSign } from 'lucide-react';
+import DashboardCard from '../components/DashboardCard';
 
 const ManagerDashboard = () => {
     const [technicians, setTechnicians] = useState([]);
@@ -54,9 +55,9 @@ const ManagerDashboard = () => {
 
             {/* KPI Cards */}
             <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '2rem' }}>
-                <ColorfulCard title="Active Jobs" value={activeJobsCount} bgColor="#f39c12" icon={Briefcase} />
-                <ColorfulCard title="Revenue (Paid)" value={`XAF ${totalRevenuePaid.toLocaleString()}`} bgColor="#2ecc71" icon={DollarSign} />
-                <ColorfulCard title="Outstanding Revenue" value={`XAF ${totalRevenueOutstanding.toLocaleString()}`} bgColor="#e74c3c" icon={DollarSign} />
+                <DashboardCard title="Active Jobs" value={activeJobsCount} variant="orange" icon={Briefcase} />
+                <DashboardCard title="Revenue (Paid)" value={`XAF ${totalRevenuePaid.toLocaleString()}`} variant="teal" icon={DollarSign} />
+                <DashboardCard title="Outstanding Revenue" value={`XAF ${totalRevenueOutstanding.toLocaleString()}`} variant="red" icon={DollarSign} />
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem' }}>
@@ -149,34 +150,5 @@ const alertItem = (status) => ({
     borderRadius: '4px'
 });
 
-const ColorfulCard = ({ title, value, bgColor, icon: Icon }) => (
-    <div style={{
-        flex: 1,
-        backgroundColor: bgColor,
-        padding: '1.5rem',
-        borderRadius: '8px',
-        color: 'white',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)'
-    }}>
-        <div>
-            <div style={{ fontSize: '1rem', marginBottom: '0.25rem', fontWeight: '500' }}>{title}</div>
-            <div style={{ fontSize: '2rem', fontWeight: 'bold' }}>{value}</div>
-        </div>
-        <div style={{
-            backgroundColor: 'rgba(255,255,255,0.2)',
-            borderRadius: '50%',
-            width: '48px',
-            height: '48px',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center'
-        }}>
-            <Icon size={24} color="white" />
-        </div>
-    </div>
-);
 
 export default ManagerDashboard;
