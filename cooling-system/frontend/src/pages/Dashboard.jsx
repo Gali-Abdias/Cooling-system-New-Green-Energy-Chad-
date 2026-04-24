@@ -4,6 +4,7 @@ import { useServices } from '../context/ServiceContext';
 import { useBilling } from '../context/BillingContext';
 import { useLanguage } from '../context/LanguageContext';
 import { Users, Briefcase, DollarSign, Clock } from 'lucide-react';
+import DashboardCard from '../components/DashboardCard';
 import { PieChart, Pie, Cell, Tooltip as RechartsTooltip, ResponsiveContainer } from 'recharts';
 
 const Dashboard = () => {
@@ -59,14 +60,14 @@ const Dashboard = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             {/* KPI Section with Colored Cards */}
             <div style={{ display: 'flex', gap: '1.5rem' }}>
-                <ColorfulCard title={t('dashboard.total_clients')} value={stats.clients} bgColor="#1abc9c" icon={Users} />
-                <ColorfulCard title={t('dashboard.internal_staff')} value={stats.staff} bgColor="#3b82f6" icon={Briefcase} />
+                <DashboardCard title={t('dashboard.total_clients')} value={stats.clients} variant="teal" icon={Users} />
+                <DashboardCard title={t('dashboard.internal_staff')} value={stats.staff} variant="blue" icon={Briefcase} />
             </div>
 
             <div className="grid grid-cols-3">
-                <ColorfulCard title={t('dashboard.active_jobs')} value={activeJobs} bgColor="#f39c12" icon={Briefcase} />
-                <ColorfulCard title={t('dashboard.pending_interventions')} value={pendingJobs} bgColor="#e74c3c" icon={Clock} />
-                <ColorfulCard title={t('dashboard.collected_revenue')} value={`XAF ${collectedRevenue.toLocaleString()}`} bgColor="#2ecc71" icon={DollarSign} />
+                <DashboardCard title={t('dashboard.active_jobs')} value={activeJobs} variant="orange" icon={Briefcase} />
+                <DashboardCard title={t('dashboard.pending_interventions')} value={pendingJobs} variant="red" icon={Clock} />
+                <DashboardCard title={t('dashboard.collected_revenue')} value={`XAF ${collectedRevenue.toLocaleString()}`} variant="teal" icon={DollarSign} />
 
                 <div className="card" style={{ gridColumn: 'span 2' }}>
                     <h3>{t('dashboard.recent_activity')}</h3>
@@ -199,34 +200,5 @@ const Dashboard = () => {
     );
 };
 
-const ColorfulCard = ({ title, value, bgColor, icon: Icon }) => (
-    <div style={{
-        flex: 1,
-        backgroundColor: bgColor,
-        padding: '1.5rem',
-        borderRadius: '8px',
-        color: 'white',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)'
-    }}>
-        <div>
-            <div style={{ fontSize: '1rem', marginBottom: '0.25rem', fontWeight: '500' }}>{title}</div>
-            <div style={{ fontSize: '1.75rem', fontWeight: 'bold' }}>{value}</div>
-        </div>
-        <div style={{
-            backgroundColor: 'rgba(255,255,255,0.2)',
-            borderRadius: '50%',
-            width: '48px',
-            height: '48px',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center'
-        }}>
-            <Icon size={24} color="white" />
-        </div>
-    </div>
-);
 
 export default Dashboard;
