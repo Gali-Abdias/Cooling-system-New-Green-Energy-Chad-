@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
 import api from '../services/api';
+import DashboardCard from '../components/DashboardCard';
 
 const UsersIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>;
 const BriefcaseIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>;
@@ -131,8 +131,8 @@ const Admin = () => {
 
             {/* KPI Cards */}
             <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '2rem' }}>
-                <KpiCard title="Total Clients" value={clients.length} color="#20c997" icon={UsersIcon} />
-                <KpiCard title="Internal Staff" value={staffMembers.length} color="#3b82f6" icon={BriefcaseIcon} />
+                <DashboardCard title="Total Clients" value={clients.length} variant="teal" icon={UsersIcon} />
+                <DashboardCard title="Internal Staff" value={staffMembers.length} variant="blue" icon={BriefcaseIcon} />
             </div>
 
             {/* Tabs */}
@@ -357,35 +357,6 @@ const Admin = () => {
 };
 
 // Sub-components & Styles
-const KpiCard = ({ title, value, color, icon: Icon }) => (
-    <div style={{ 
-        flex: 1, 
-        backgroundColor: color, 
-        padding: '1.5rem', 
-        borderRadius: '8px', 
-        boxShadow: '0 2px 4px rgba(0,0,0,0.05)',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        color: 'white'
-    }}>
-        <div>
-            <div style={{ fontSize: '0.9rem', fontWeight: '600', marginBottom: '0.5rem', opacity: 0.9 }}>{title}</div>
-            <div style={{ fontSize: '2rem', fontWeight: 'bold' }}>{value}</div>
-        </div>
-        <div style={{
-            width: '48px',
-            height: '48px',
-            borderRadius: '50%',
-            backgroundColor: 'rgba(255, 255, 255, 0.2)',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center'
-        }}>
-            {Icon && <Icon />}
-        </div>
-    </div>
-);
 
 const TabButton = ({ label, active, onClick }) => (
     <div
