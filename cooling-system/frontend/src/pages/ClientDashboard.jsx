@@ -5,6 +5,7 @@ import { useBilling } from '../context/BillingContext';
 import { useLanguage } from '../context/LanguageContext';
 
 import { Bell, Wrench } from 'lucide-react';
+import DashboardCard from '../components/DashboardCard';
 
 const ClientDashboard = () => {
     // User context is passed from ClientLayout
@@ -67,50 +68,22 @@ const ClientDashboard = () => {
 
             {/* Top Cards Row */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
-
-                {/* Blue Card - My Services */}
-                <div style={{
-                    background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)', // Vibrant Blue
-                    borderRadius: '16px',
-                    padding: '2rem',
-                    color: 'white',
-                    boxShadow: '0 10px 15px -3px rgba(59, 130, 246, 0.4)',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    cursor: 'pointer',
-                    transition: 'transform 0.2s, box-shadow 0.2s'
-                }}
+                <DashboardCard
+                    title={t('client_dashboard.active_contracts')}
+                    value={activeServices}
+                    variant="blue"
+                    icon={Wrench}
+                    subtitle={t('client_dashboard.status')}
                     onClick={() => navigate('/client/bookings')}
-                    onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 20px -3px rgba(59, 130, 246, 0.5)'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(59, 130, 246, 0.4)'; }}>
+                />
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                        <div style={{ padding: '0.6rem', backgroundColor: 'rgba(255, 255, 255, 0.2)', borderRadius: '12px', display: 'flex' }}><Wrench size={26} color="white" /></div>
-                        <span style={{ fontSize: '1.1rem', fontWeight: '500' }}>{t('client_dashboard.active_contracts')}</span>
-                    </div>
-                    <h2 style={{ fontSize: '3rem', fontWeight: '800', margin: 0, letterSpacing: '-0.02em' }}>{activeServices}</h2>
-                    <span style={{ fontSize: '0.9rem', opacity: 0.9 }}>{t('client_dashboard.status')}</span>
-                </div>
-
-                {/* Amber Card - Notifications */}
-                <div style={{
-                    background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)', // Rich Amber
-                    borderRadius: '16px',
-                    padding: '2rem',
-                    color: 'white',
-                    boxShadow: '0 10px 15px -3px rgba(245, 158, 11, 0.4)',
-                    position: 'relative',
-                    transition: 'transform 0.2s, box-shadow 0.2s'
-                }}
-                    onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 20px -3px rgba(245, 158, 11, 0.5)'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(245, 158, 11, 0.4)'; }}>
-
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                        <div style={{ padding: '0.6rem', backgroundColor: 'rgba(255, 255, 255, 0.2)', borderRadius: '12px', display: 'flex' }}><Bell size={26} color="white" /></div>
-                        <span style={{ fontSize: '1.1rem', fontWeight: '500' }}>{t('client_dashboard.recent_activity')}</span>
-                    </div>
-                    <h2 style={{ fontSize: '2.5rem', fontWeight: '800', margin: 0 }}>{notifications[0] === '• ' + t('client_dashboard.no_recent_activity') ? 0 : notifications.length}</h2>
-                    <div style={{ marginTop: '0.75rem', fontSize: '0.95rem', opacity: 0.95, backgroundColor: 'rgba(0, 0, 0, 0.15)', padding: '0.75rem', borderRadius: '8px', minHeight: '60px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                <DashboardCard
+                    title={t('client_dashboard.recent_activity')}
+                    value={notifications[0] === '• ' + t('client_dashboard.no_recent_activity') ? 0 : notifications.length}
+                    variant="orange"
+                    icon={Bell}
+                >
+                    <div style={{ marginTop: '0.25rem', fontSize: '0.95rem', opacity: 0.95, backgroundColor: 'rgba(0, 0, 0, 0.15)', padding: '0.75rem', borderRadius: '8px', minHeight: '60px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
                         {notifications.map((notif, idx) => (
                             <div key={idx} style={{ marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                                 <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.8)' }}></div>
@@ -118,7 +91,7 @@ const ClientDashboard = () => {
                             </div>
                         ))}
                     </div>
-                </div>
+                </DashboardCard>
             </div>
 
             {/* Chart Section */}
