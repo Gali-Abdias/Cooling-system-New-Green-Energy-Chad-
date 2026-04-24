@@ -1,4 +1,6 @@
 import React from 'react';
+import DashboardCard from '../components/DashboardCard';
+import { TrendingUp, CheckCircle, HelpCircle } from 'lucide-react';
 
 const SalesDashboard = () => {
     return (
@@ -9,18 +11,9 @@ const SalesDashboard = () => {
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', marginBottom: '2rem' }}>
-                <div style={statCard}>
-                    <h3>Pipeline Value</h3>
-                    <p style={{ fontSize: '2rem', fontWeight: 'bold' }}>XAF 125k</p>
-                </div>
-                <div style={statCard}>
-                    <h3>Deals Won (Month)</h3>
-                    <p style={{ fontSize: '2rem', fontWeight: 'bold', color: '#16a34a' }}>8</p>
-                </div>
-                <div style={statCard}>
-                    <h3>Open Inquiries</h3>
-                    <p style={{ fontSize: '2rem', fontWeight: 'bold', color: '#ea580c' }}>15</p>
-                </div>
+                <DashboardCard title="Pipeline Value" value="XAF 125k" variant="blue" icon={TrendingUp} />
+                <DashboardCard title="Deals Won (Month)" value="8" variant="teal" icon={CheckCircle} />
+                <DashboardCard title="Open Inquiries" value="15" variant="orange" icon={HelpCircle} />
             </div>
 
             <div className="card">
@@ -57,13 +50,6 @@ const SalesDashboard = () => {
     );
 };
 
-const statCard = {
-    backgroundColor: 'var(--color-surface)',
-    padding: '1.5rem',
-    borderRadius: '8px',
-    boxShadow: '0 2px 4px rgba(0,0,0,0.05)',
-    border: '1px solid var(--color-border)'
-};
 
 const badgeNew = {
     backgroundColor: '#dbeafe',
