@@ -3,8 +3,9 @@ import { useOutletContext, useNavigate } from 'react-router-dom';
 import { useServices } from '../context/ServiceContext';
 import { useBilling } from '../context/BillingContext';
 import { useLanguage } from '../context/LanguageContext';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
-import { Bell, Wrench } from 'lucide-react';
+import { Bell, Wrench, Activity, ShieldCheck, AlertTriangle } from 'lucide-react';
 import DashboardCard from '../components/DashboardCard';
 
 const ClientDashboard = () => {
@@ -20,12 +21,29 @@ const ClientDashboard = () => {
     // Calculations
     const activeServices = bookings ? bookings.filter(b => b.status !== 'COMPLETED' && b.status !== 'CANCELLED').length : 0;
 
-    // Create a simple notification feed from the newest 3 actionable/updated items
+    // Chart Data - Representing trend over the last 7 days
+    const chartData = [
+        { day: 'Mon', efficiency: 82, load: 45 },
+        { day: 'Tue', efficiency: 88, load: 52 },
+        { day: 'Wed', efficiency: 85, load: 48 },
+        { day: 'Thu', efficiency: 92, load: 61 },
+        { day: 'Fri', efficiency: 90, load: 55 },
+        { day: 'Sat', efficiency: 95, load: 42 },
+        { day: 'Sun', efficiency: 93, load: 38 },
+    ];
+
+    const unitHealth = [
+        { id: 'Unit A-01', status: 'Healthy', efficiency: '88%', health: 95, color: '#10b981' },
+        { id: 'Unit A-02', status: 'Optimal', efficiency: '92%', health: 98, color: '#3b82f6' },
+        { id: 'Unit B-01', status: 'Warning', efficiency: '74%', health: 70, color: '#f59e0b' },
+        { id: 'Cooling Twr', status: 'Healthy', efficiency: '85%', health: 90, color: '#8b5cf6' },
+    ];
+
     const generateNotifications = () => {
         const notifs = [];
         if (invoices && invoices.length > 0) {
             const unpaid = invoices.filter(i => i.status !== 'PAID');
-            if (unpaid.length > 0) notifs.push(`• You have ${unpaid.length} unpaid invoice(s)`); // Needs specialized i18n later
+            if (unpaid.length > 0) notifs.push(`• You have ${unpaid.length} unpaid invoice(s)`);
         }
         if (bookings && bookings.length > 0) {
             const recent = bookings[bookings.length - 1];
@@ -40,7 +58,7 @@ const ClientDashboard = () => {
     const notifications = generateNotifications();
 
     return (
-        <div>
+        <div style={{ animation: 'fadeIn 0.5s ease-out' }}>
             <header style={{ marginBottom: '2.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
                     <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>{t('client_dashboard.welcome')}, {user.fullName ? user.fullName.split(' ')[0] : 'Client'}! 👋</h1>
@@ -57,11 +75,15 @@ const ClientDashboard = () => {
                         borderRadius: '8px',
                         fontWeight: '600',
                         cursor: 'pointer',
-                        boxShadow: '0 4px 6px -1px rgba(37, 99, 235, 0.3)',
+                        boxShadow: '0 4px 6px -1px rgba(5, 150, 105, 0.3)',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '0.5rem'
-                    }}>
+                        gap: '0.5rem',
+                        transition: 'transform 0.2s'
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
+                    onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
+                >
                     + Request Support
                 </button>
             </header>
@@ -83,10 +105,10 @@ const ClientDashboard = () => {
                     variant="orange"
                     icon={Bell}
                 >
-                    <div style={{ marginTop: '0.25rem', fontSize: '0.95rem', opacity: 0.95, backgroundColor: 'rgba(0, 0, 0, 0.15)', padding: '0.75rem', borderRadius: '8px', minHeight: '60px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                    <div style={{ marginTop: '0.25rem', fontSize: '0.92rem', opacity: 0.95, backgroundColor: 'rgba(0, 0, 0, 0.12)', padding: '0.75rem', borderRadius: '10px', minHeight: '60px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                         {notifications.map((notif, idx) => (
                             <div key={idx} style={{ marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.8)' }}></div>
+                                <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.7)' }}></div>
                                 {notif.replace('• ', '')}
                             </div>
                         ))}
@@ -94,74 +116,130 @@ const ClientDashboard = () => {
                 </DashboardCard>
             </div>
 
-            {/* Chart Section */}
-            <div style={{ backgroundColor: 'var(--color-surface)', borderRadius: '16px', padding: '2rem', boxShadow: 'var(--shadow-sm)', border: '1px solid var(--color-border)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--color-text-main)', margin: 0 }}>
-                        Equipment Performance
-                    </h3>
-                    <select style={{ padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--color-border)', color: 'var(--color-text-main)', backgroundColor: 'var(--color-surface)' }}>
-                        <option>Last 7 Days</option>
-                        <option>Last 30 Days</option>
-                    </select>
-                </div>
-
-                <div style={{ height: '350px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-around', paddingBottom: '2rem', position: 'relative', marginLeft: '3rem' }}>
-
-                    {/* Y Axis Labels */}
-                    <div style={{ position: 'absolute', left: '-40px', bottom: '32px', top: '0', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', color: 'var(--color-text-muted)', fontSize: '0.8rem', textAlign: 'right', width: '30px' }}>
-                        <span>100%</span>
-                        <span>75%</span>
-                        <span>50%</span>
-                        <span>25%</span>
-                        <span>0%</span>
+            {/* Equipment Health Overview Section */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem', marginBottom: '2.5rem' }}>
+                
+                {/* Main Performance Chart Card */}
+                <div style={{ 
+                    backgroundColor: 'var(--color-surface)', 
+                    borderRadius: '20px', 
+                    padding: '2rem', 
+                    boxShadow: 'var(--shadow-md)', 
+                    border: '1px solid var(--color-border)',
+                    position: 'relative'
+                }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '2.5rem' }}>
+                        <div>
+                            <h3 style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--color-text-main)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                                <Activity size={24} color="#3b82f6" />
+                                System Performance
+                            </h3>
+                            <p style={{ color: 'var(--color-text-muted)', marginTop: '0.25rem', fontSize: '0.9rem' }}>Real-time efficiency vs load monitoring</p>
+                        </div>
+                        <select style={{ padding: '0.6rem 1rem', borderRadius: '10px', border: '1px solid var(--color-border)', color: 'var(--color-text-main)', backgroundColor: 'var(--color-bg-app)', fontSize: '0.85rem', cursor: 'pointer', outline: 'none' }}>
+                            <option>Last 7 Days</option>
+                            <option>Last 30 Days</option>
+                        </select>
                     </div>
 
-                    {/* Grid Lines */}
-                    <div style={{ position: 'absolute', left: '0', right: '0', top: '0', bottom: '32px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', pointerEvents: 'none' }}>
-                        {[1, 2, 3, 4, 5].map(i => <div key={i} style={{ borderBottom: '1px dashed var(--color-border)', width: '100%', height: '1px' }}></div>)}
+                    {/* Quick Health Badges */}
+                    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
+                        {unitHealth.map(unit => (
+                            <div key={unit.id} style={{ 
+                                padding: '0.75rem 1rem', 
+                                backgroundColor: 'var(--color-bg-app)', 
+                                borderRadius: '12px', 
+                                border: `1px solid ${unit.color}33`,
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '0.75rem',
+                                flex: '1',
+                                minWidth: '160px'
+                            }}>
+                                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: unit.color }}></div>
+                                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                                    <span style={{ fontSize: '0.8rem', fontWeight: '700', color: 'var(--color-text-main)' }}>{unit.id}</span>
+                                    <span style={{ fontSize: '0.75rem', color: unit.color }}>{unit.status} • {unit.efficiency}</span>
+                                </div>
+                            </div>
+                        ))}
                     </div>
 
-                    {/* Bars with Gradients */}
-                    <Bar label="Unit A-01" val1={80} val2={60} />
-                    <Bar label="Unit A-02" val1={95} val2={40} />
-                    <Bar label="Unit B-01" val1={50} val2={75} highlight />
-                    <Bar label="Unit B-02" val1={85} val2={65} />
-                    <Bar label="Cooling Twr" val1={70} val2={80} />
+                    {/* Interactive Area Chart */}
+                    <div style={{ width: '100%', height: 350, marginTop: '1rem' }}>
+                        <ResponsiveContainer width="100%" height="100%">
+                            <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                                <defs>
+                                    <linearGradient id="colorEff" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
+                                        <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                                    </linearGradient>
+                                    <linearGradient id="colorLoad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3}/>
+                                        <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
+                                    </linearGradient>
+                                </defs>
+                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-border)" />
+                                <XAxis 
+                                    dataKey="day" 
+                                    axisLine={false} 
+                                    tickLine={false} 
+                                    tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                                    dy={10}
+                                />
+                                <YAxis 
+                                    axisLine={false} 
+                                    tickLine={false} 
+                                    tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                                    unit="%"
+                                />
+                                <Tooltip 
+                                    contentStyle={{ 
+                                        backgroundColor: 'var(--color-surface)', 
+                                        borderRadius: '12px', 
+                                        border: '1px solid var(--color-border)',
+                                        boxShadow: 'var(--shadow-lg)'
+                                    }}
+                                    itemStyle={{ fontSize: '0.85rem', fontWeight: '600' }}
+                                />
+                                <Area 
+                                    type="monotone" 
+                                    dataKey="efficiency" 
+                                    stroke="#10b981" 
+                                    strokeWidth={3}
+                                    fillOpacity={1} 
+                                    fill="url(#colorEff)" 
+                                    animationDuration={1500}
+                                />
+                                <Area 
+                                    type="monotone" 
+                                    dataKey="load" 
+                                    stroke="#3b82f6" 
+                                    strokeWidth={3}
+                                    fillOpacity={1} 
+                                    fill="url(#colorLoad)" 
+                                    animationDuration={1500}
+                                    animationBegin={300}
+                                />
+                            </AreaChart>
+                        </ResponsiveContainer>
+                    </div>
 
+                    {/* Chart Legend Footer */}
+                    <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', marginTop: '1.5rem' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                            <div style={{ width: '12px', height: '12px', borderRadius: '3px', backgroundColor: '#10b981' }}></div>
+                            <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', fontWeight: '500' }}>Efficiency Rate</span>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                            <div style={{ width: '12px', height: '12px', borderRadius: '3px', backgroundColor: '#3b82f6' }}></div>
+                            <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', fontWeight: '500' }}>System Load</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     );
 };
-
-const Bar = ({ label, val1, val2, highlight }) => (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', height: '100%', justifyContent: 'flex-end', zIndex: 1, cursor: 'pointer', transition: 'transform 0.2s' }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '4px', height: '100%' }}>
-
-            {/* Bar 1 - Efficiency */}
-            <div style={{
-                width: '24px',
-                height: `${val1}%`,
-                background: highlight ? 'linear-gradient(to top, #10b981, #60a5fa)' : 'var(--color-border)',
-                borderRadius: '4px 4px 0 0',
-                transition: 'height 0.5s ease-out',
-                position: 'relative'
-            }}>
-                {highlight && <div style={{ position: 'absolute', top: '-35px', left: '50%', transform: 'translateX(-50%)', background: 'var(--color-text-main)', color: 'white', padding: '4px 8px', borderRadius: '4px', fontSize: '0.75rem', whiteSpace: 'nowrap' }}>Eff: {val1}%</div>}
-            </div>
-
-            {/* Bar 2 - Load */}
-            <div style={{
-                width: '24px',
-                height: `${val2}%`,
-                background: highlight ? 'linear-gradient(to top, #8b5cf6, #a78bfa)' : 'var(--color-border)',
-                borderRadius: '4px 4px 0 0',
-                transition: 'height 0.5s ease-out 0.1s'
-            }}></div>
-        </div>
-        <span style={{ fontSize: '0.85rem', color: highlight ? 'var(--color-text-main)' : 'var(--color-text-muted)', fontWeight: highlight ? '600' : '400' }}>{label}</span>
-    </div>
-);
 
 export default ClientDashboard;
