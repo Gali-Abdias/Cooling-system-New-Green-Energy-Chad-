@@ -39,7 +39,11 @@ const ClientServices = () => {
         // If selectedService is null, find it from formData.serviceId
         let serviceToBook = selectedService;
         if (!serviceToBook && formData.serviceId) {
-            serviceToBook = services.find(s => s.id === parseInt(formData.serviceId));
+            if (formData.serviceId === 'other') {
+                serviceToBook = { id: 'other', name: 'Other / Custom Service', basePrice: 0 };
+            } else {
+                serviceToBook = services.find(s => s.id === parseInt(formData.serviceId));
+            }
         }
 
         if (!serviceToBook) {
@@ -224,6 +228,7 @@ const ClientServices = () => {
                                         {services.map(s => (
                                             <option key={s.id} value={s.id}>{s.name} - {s.price}</option>
                                         ))}
+                                        <option value="other">Other / Not Listed</option>
                                     </select>
                                 </div>
                             )}
