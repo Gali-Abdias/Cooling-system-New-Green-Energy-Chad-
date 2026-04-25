@@ -3,6 +3,7 @@ package com.newgreenenergy.cooling_system.service;
 import com.newgreenenergy.cooling_system.model.Intervention;
 import com.newgreenenergy.cooling_system.model.Invoice;
 import com.newgreenenergy.cooling_system.model.InvoiceStatus;
+import com.newgreenenergy.cooling_system.model.InterventionStatus;
 import com.newgreenenergy.cooling_system.repository.InterventionRepository;
 import com.newgreenenergy.cooling_system.repository.InvoiceRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -68,6 +69,15 @@ public class InterventionService {
                     intervention.setPriority(details.getPriority());
                     intervention.setLocation(details.getLocation());
                     intervention.setTechnician(details.getTechnician()); // Allow re-assigning
+
+                    // If intervention is cancelled, cancel the associated invoice
+                    if (details.getStatus() == InterventionStatus.CANCELLED) {
+                        invoiceRepository.findByInterventionId(id).ifPresent(invoice -> {
+                            invoice.setStatus(InvoiceStatus.CANCELLED);
+                            invoiceRepository.save(invoice);
+                        });
+                    }
+
                     return interventionRepository.save(intervention);
                 })
                 .orElseThrow(() -> new RuntimeException("Intervention not found with id " + id));
