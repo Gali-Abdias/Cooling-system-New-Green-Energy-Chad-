@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useServices } from '../context/ServiceContext';
 
 const ClientBookings = () => {
     // Consume shared bookings data
-    const { bookings } = useServices();
+    const { bookings, updateBooking } = useServices();
+    const [isCancelling, setIsCancelling] = useState(null);
 
     const getStatusColor = (status) => {
         switch (status) {
@@ -12,6 +13,19 @@ const ClientBookings = () => {
             case 'PENDING': return 'bg-yellow-100 text-yellow-800';
             case 'CANCELLED': return 'bg-red-100 text-red-800';
             default: return 'bg-gray-100 text-gray-800';
+        }
+    };
+
+    const handleCancel = async (booking) => {
+        if (window.confirm(`Are you sure you want to cancel the request for "${booking.serviceName}"?`)) {
+            setIsCancelling(booking.id);
+            try {
+                await updateBooking({ ...booking, status: 'CANCELLED' });
+            } catch (error) {
+                alert('Could not cancel the request. Please try again later.');
+            } finally {
+                setIsCancelling(null);
+            }
         }
     };
 
@@ -32,6 +46,7 @@ const ClientBookings = () => {
                             <th style={{ padding: '1.2rem' }}>Price</th>
                             <th style={{ padding: '1.2rem' }}>Description</th>
                             <th style={{ padding: '1.2rem' }}>Notes</th>
+                            <th style={{ padding: '1.2rem' }}>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -58,6 +73,28 @@ const ClientBookings = () => {
                                     {booking.description || '-'}
                                 </td>
                                 <td style={{ padding: '1.2rem', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>{booking.notes || '-'}</td>
+                                <td style={{ padding: '1.2rem' }}>
+                                    {booking.status === 'PENDING' && (
+                                        <button
+                                            onClick={() => handleCancel(booking)}
+                                            disabled={isCancelling === booking.id}
+                                            style={{
+                                                padding: '0.4rem 0.8rem',
+                                                backgroundColor: '#fee2e2',
+                                                color: '#ef4444',
+                                                border: '1px solid #fca5a5',
+                                                borderRadius: '6px',
+                                                fontSize: '0.8rem',
+                                                fontWeight: '600',
+                                                cursor: isCancelling === booking.id ? 'not-allowed' : 'pointer',
+                                                opacity: isCancelling === booking.id ? 0.7 : 1,
+                                                transition: 'all 0.2s'
+                                            }}
+                                        >
+                                            {isCancelling === booking.id ? 'Cancelling...' : 'Cancel'}
+                                        </button>
+                                    )}
+                                </td>
                             </tr>
                         ))}
                     </tbody>
