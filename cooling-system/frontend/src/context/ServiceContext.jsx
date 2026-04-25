@@ -40,19 +40,27 @@ export const ServiceProvider = ({ children }) => {
             const response = await api.get(url);
             if (response.data && Array.isArray(response.data)) {
                 // Map API data to our booking format
-                const mappedBookings = response.data.map(item => ({
-                    id: item.id,
-                    serviceName: item.title,
-                    date: item.scheduledStart ? new Date(item.scheduledStart).toLocaleDateString() : 'TBD',
-                    status: item.status,
-                    price: 'XAF 0', // Price might not be in intervention
-                    notes: item.title, // or description
-                    clientName: item.client ? item.client.name : 'Unknown Client',
-                    address: item.location || (item.client && item.client.address ? item.client.address : 'No Address'),
-                    description: item.description || '',
-                    technicianId: item.technician ? item.technician.id : null,
-                    originalData: item
-                }));
+                const mappedBookings = response.data.map(item => {
+                    // Look up the service in the current dynamic 'services' catalog to match user modifications
+                    const catalogService = services.find(s => s.name === item.title || s.name === item.serviceName);
+                    const displayPrice = catalogService 
+                        ? (catalogService.price === 'Variable' ? `From XAF ${catalogService.basePrice.toLocaleString()}` : catalogService.price) 
+                        : 'XAF 0';
+
+                    return {
+                        id: item.id,
+                        serviceName: item.title,
+                        date: item.scheduledStart ? new Date(item.scheduledStart).toLocaleDateString() : 'TBD',
+                        status: item.status,
+                        price: displayPrice,
+                        notes: item.title, // or description
+                        clientName: item.client ? item.client.name : 'Unknown Client',
+                        address: item.location || (item.client && item.client.address ? item.client.address : 'No Address'),
+                        description: item.description || '',
+                        technicianId: item.technician ? item.technician.id : null,
+                        originalData: item
+                    };
+                });
                 setBookings(mappedBookings);
             }
         } catch (error) {
