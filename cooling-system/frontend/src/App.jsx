@@ -42,6 +42,19 @@ import { LanguageProvider } from './context/LanguageContext';
 
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
+import MaintenancePage from './pages/MaintenancePage';
+
+const MaintenanceGuard = ({ children }) => {
+  const settings = JSON.parse(localStorage.getItem('systemSettings') || '{}');
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  
+  // If maintenance mode is active AND user is not an ADMIN, show maintenance page
+  if (settings.maintenanceMode && user.role !== 'ADMIN') {
+    return <MaintenancePage />;
+  }
+  
+  return children;
+};
 
 function App() {
   return (
@@ -56,7 +69,7 @@ function App() {
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
           {/* Client Portal Routes */}
-          <Route path="/client" element={<ClientLayout />}>
+          <Route path="/client" element={<MaintenanceGuard><ClientLayout /></MaintenanceGuard>}>
             <Route index element={<ClientDashboard />} />
             <Route path="services" element={<ClientServices />} />
             <Route path="booking" element={<ClientBookings />} />
@@ -81,7 +94,7 @@ function App() {
           </Route>
 
           {/* Manager Portal Routes */}
-          <Route path="/manager" element={<ManagerLayout />}>
+          <Route path="/manager" element={<MaintenanceGuard><ManagerLayout /></MaintenanceGuard>}>
             <Route index element={<ManagerDashboard />} />
             <Route path="requests" element={<ManagerRequests />} />
             <Route path="clients" element={<Clients />} />
@@ -93,7 +106,7 @@ function App() {
             <Route path="profile" element={<ManagerProfile />} />
           </Route>
 
-          <Route path="/technician" element={<TechnicianLayout />}>
+          <Route path="/technician" element={<MaintenanceGuard><TechnicianLayout /></MaintenanceGuard>}>
             <Route index element={<TechnicianNotifications />} />
             <Route path="job" element={<TechnicianJob />} />
             <Route path="profile" element={<TechnicianProfile />} />
