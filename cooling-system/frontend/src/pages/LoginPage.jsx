@@ -29,6 +29,13 @@ const LoginPage = () => {
             const response = await auth.login({ username: formData.email, password: formData.password });
             const user = response.data;
 
+            // Check Maintenance Mode
+            const settings = JSON.parse(localStorage.getItem('systemSettings') || '{}');
+            if (settings.maintenanceMode && user.role !== 'ADMIN') {
+                setError('We are currently performing scheduled system upgrades to improve our service. Access is temporarily restricted. Please try again shortly.');
+                return;
+            }
+
             // Check if account is active
             if (user.active === false) {
                 setError('Your account is blocked. Please contact the administrator.');

@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 
 const AdminSettings = () => {
-    const [settings, setSettings] = useState({
-        systemName: 'New Green Energy Chad',
-        maintenanceMode: false,
-        emailNotifications: true,
-        autoBackup: true,
-        sessionTimeout: 30
+    const [settings, setSettings] = useState(() => {
+        const saved = localStorage.getItem('systemSettings');
+        return saved ? JSON.parse(saved) : {
+            systemName: 'New Green Energy Chad',
+            maintenanceMode: false,
+            emailNotifications: true,
+            autoBackup: true,
+            sessionTimeout: 30
+        };
     });
 
     const handleChange = (e) => {
@@ -15,8 +18,8 @@ const AdminSettings = () => {
     };
 
     const handleSave = () => {
+        localStorage.setItem('systemSettings', JSON.stringify(settings));
         alert("Settings saved successfully!");
-        // API call would go here
     };
 
     return (
