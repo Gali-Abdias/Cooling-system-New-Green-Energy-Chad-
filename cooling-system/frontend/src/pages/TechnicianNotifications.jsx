@@ -33,8 +33,9 @@ const TechnicianNotifications = () => {
                 // Filter interventions assigned to this technician
                 const mine = all.filter(i => i.technician && Number(i.technician.id) === Number(user.id));
 
-                // Active assignment: first IN_PROGRESS job
-                const active = mine.find(i => i.status === 'IN_PROGRESS') || null;
+                // Active assignment: first IN_PROGRESS job, or the upcoming assigned job
+                const active = mine.find(i => i.status === 'IN_PROGRESS') || 
+                               mine.find(i => ['PENDING', 'ACCEPTED', 'SCHEDULED'].includes(i.status)) || null;
                 setActiveJob(active);
 
                 // Weekly performance: COMPLETED in the last 7 days
