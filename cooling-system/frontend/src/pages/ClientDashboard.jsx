@@ -3,66 +3,49 @@ import { useOutletContext, useNavigate } from 'react-router-dom';
 import { useServices } from '../context/ServiceContext';
 import { useBilling } from '../context/BillingContext';
 import { useLanguage } from '../context/LanguageContext';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
-import { Bell, Wrench, Activity, ShieldCheck, AlertTriangle } from 'lucide-react';
-import DashboardCard from '../components/DashboardCard';
+// Icons
+const JobIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>;
+const BellIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>;
+const CheckCircleIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>;
+const ActivityIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>;
 
 const ClientDashboard = () => {
-    // User context is passed from ClientLayout
     const { user } = useOutletContext();
     const navigate = useNavigate();
-
-    // Dynamic Data
+    const { t } = useLanguage();
     const { bookings } = useServices();
     const { invoices } = useBilling();
-    const { t } = useLanguage();
 
-    // Calculations
-    const activeServices = bookings ? bookings.filter(b => b.status !== 'COMPLETED' && b.status !== 'CANCELLED').length : 0;
+    const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
-    // Chart Data - Representing trend over the last 7 days
-    const chartData = [
-        { day: 'Mon', efficiency: 82, load: 45 },
-        { day: 'Tue', efficiency: 88, load: 52 },
-        { day: 'Wed', efficiency: 85, load: 48 },
-        { day: 'Thu', efficiency: 92, load: 61 },
-        { day: 'Fri', efficiency: 90, load: 55 },
-        { day: 'Sat', efficiency: 95, load: 42 },
-        { day: 'Sun', efficiency: 93, load: 38 },
-    ];
+    // Active Service
+    const activeService = bookings ? (bookings.find(b => b.status === 'IN_PROGRESS') || bookings.find(b => ['PENDING', 'ACCEPTED', 'SCHEDULED'].includes(b.status))) : null;
 
-    const unitHealth = [
-        { id: 'Unit A-01', status: 'Healthy', efficiency: '88%', health: 95, color: '#10b981' },
-        { id: 'Unit A-02', status: 'Optimal', efficiency: '92%', health: 98, color: '#3b82f6' },
-        { id: 'Unit B-01', status: 'Warning', efficiency: '74%', health: 70, color: '#f59e0b' },
-        { id: 'Cooling Twr', status: 'Healthy', efficiency: '85%', health: 90, color: '#8b5cf6' },
-    ];
+    // Monthly Spend
+    const now = new Date();
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    const monthlySpend = invoices ? invoices.filter(i => new Date(i.date) >= startOfMonth && i.status === 'PAID').reduce((sum, i) => sum + parseFloat(i.amount), 0) : 0;
+    
+    // Total Jobs
+    const totalJobs = bookings ? bookings.length : 0;
+    const completedJobs = bookings ? bookings.filter(b => b.status === 'COMPLETED').length : 0;
 
-    const generateNotifications = () => {
-        const notifs = [];
-        if (invoices && invoices.length > 0) {
-            const unpaid = invoices.filter(i => i.status !== 'PAID');
-            if (unpaid.length > 0) notifs.push(`• You have ${unpaid.length} unpaid invoice(s)`);
-        }
-        if (bookings && bookings.length > 0) {
-            const recent = bookings[bookings.length - 1];
-            notifs.push(`• Request "${recent.serviceName}" is ${t(`status.${recent.status}`)}`);
-        }
-        if (notifs.length === 0) {
-            notifs.push(`• ${t('client_dashboard.no_recent_activity')}`);
-        }
-        return notifs.slice(0, 3);
-    };
+    // Pending Requests
+    const pendingRequests = bookings ? bookings.filter(b => ['PENDING', 'ACCEPTED', 'SCHEDULED'].includes(b.status)).slice(0, 5) : [];
 
-    const notifications = generateNotifications();
+    // Recent Activity
+    const recentActivity = bookings ? [...bookings].filter(b => b.status !== 'PENDING').sort((a, b) => new Date(b.date || b.scheduledEnd) - new Date(a.date || a.scheduledStart)).slice(0, 5) : [];
 
     return (
-        <div style={{ animation: 'fadeIn 0.5s ease-out' }}>
-            <header style={{ marginBottom: '2.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', fontFamily: "'Inter', sans-serif", paddingBottom: '3rem', animation: 'fadeIn 0.5s ease-out' }}>
+            
+            <header style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                    <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>{t('client_dashboard.welcome')}, {user.fullName ? user.fullName.split(' ')[0] : 'Client'}! 👋</h1>
-                    <p style={{ color: 'var(--color-text-muted)' }}>{t('client_dashboard.manage_services')}</p>
+                    <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.25rem' }}>
+                        {t('client_dashboard.welcome')}, {user.fullName ? user.fullName.split(' ')[0] : 'Client'}!
+                    </h1>
+                    <p style={{ color: 'var(--color-text-muted)', fontSize: '1rem' }}>{today}</p>
                 </div>
                 <button
                     onClick={() => navigate('/client/services')}
@@ -88,156 +71,189 @@ const ClientDashboard = () => {
                 </button>
             </header>
 
-            {/* Top Cards Row */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
-                <DashboardCard
-                    title={t('client_dashboard.active_contracts')}
-                    value={activeServices}
-                    variant="blue"
-                    icon={Wrench}
-                    subtitle={t('client_dashboard.status')}
+            {/* KPI Cards Row */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem', marginBottom: '2.5rem' }}>
+
+                {/* Active Assignment Card */}
+                <div
                     onClick={() => navigate('/client/bookings')}
-                />
-
-                <DashboardCard
-                    title={t('client_dashboard.recent_activity')}
-                    value={notifications[0] === '• ' + t('client_dashboard.no_recent_activity') ? 0 : notifications.length}
-                    variant="orange"
-                    icon={Bell}
+                    style={{
+                        backgroundColor: '#f59e0b',
+                        borderRadius: '10px',
+                        padding: '1.5rem',
+                        color: 'white',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                    }}
                 >
-                    <div style={{ marginTop: '0.25rem', fontSize: '0.92rem', opacity: 0.95, backgroundColor: 'rgba(0, 0, 0, 0.12)', padding: '0.75rem', borderRadius: '10px', minHeight: '60px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                        {notifications.map((notif, idx) => (
-                            <div key={idx} style={{ marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.7)' }}></div>
-                                {notif.replace('• ', '')}
-                            </div>
-                        ))}
+                    <div>
+                        <div style={{ fontSize: '0.85rem', fontWeight: '600', marginBottom: '0.5rem', opacity: 0.9 }}>Active Service Request</div>
+                        {activeService ? (
+                            <>
+                                <div style={{ fontSize: '1.8rem', fontWeight: '700', marginBottom: '0.25rem' }}>{activeService.serviceName}</div>
+                                <div style={{ fontSize: '0.85rem', opacity: 0.85 }}>Status: {activeService.status}</div>
+                            </>
+                        ) : (
+                            <>
+                                <div style={{ fontSize: '1.4rem', fontWeight: '700', marginBottom: '0.25rem' }}>No active requests</div>
+                                <div style={{ fontSize: '0.85rem', opacity: 0.85 }}>All caught up!</div>
+                            </>
+                        )}
                     </div>
-                </DashboardCard>
-            </div>
+                    <div style={{
+                        width: '44px', height: '44px', borderRadius: '50%',
+                        backgroundColor: 'rgba(255,255,255,0.2)',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+                    }}>
+                        <JobIcon />
+                    </div>
+                </div>
 
-            {/* Equipment Health Overview Section */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem', marginBottom: '2.5rem' }}>
-                
-                {/* Main Performance Chart Card */}
-                <div style={{ 
-                    backgroundColor: 'var(--color-surface)', 
-                    borderRadius: '20px', 
-                    padding: '2rem', 
-                    boxShadow: 'var(--shadow-md)', 
-                    border: '1px solid var(--color-border)',
-                    position: 'relative'
+                {/* Monthly Spend Card */}
+                <div style={{
+                    backgroundColor: '#10b981',
+                    borderRadius: '10px',
+                    padding: '1.5rem',
+                    color: 'white',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
                 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '2.5rem' }}>
-                        <div>
-                            <h3 style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--color-text-main)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                <Activity size={24} color="#3b82f6" />
-                                System Performance
-                            </h3>
-                            <p style={{ color: 'var(--color-text-muted)', marginTop: '0.25rem', fontSize: '0.9rem' }}>Real-time efficiency vs load monitoring</p>
+                    <div>
+                        <div style={{ fontSize: '0.85rem', fontWeight: '600', marginBottom: '0.5rem', opacity: 0.9 }}>Monthly Spend</div>
+                        <div style={{ fontSize: '1.8rem', fontWeight: '700', marginBottom: '0.25rem' }}>
+                            XAF {monthlySpend.toLocaleString()}
                         </div>
-                        <select style={{ padding: '0.6rem 1rem', borderRadius: '10px', border: '1px solid var(--color-border)', color: 'var(--color-text-main)', backgroundColor: 'var(--color-bg-app)', fontSize: '0.85rem', cursor: 'pointer', outline: 'none' }}>
-                            <option>Last 7 Days</option>
-                            <option>Last 30 Days</option>
-                        </select>
+                        <div style={{ fontSize: '0.85rem', opacity: 0.85 }}>Paid this month</div>
                     </div>
-
-                    {/* Quick Health Badges */}
-                    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
-                        {unitHealth.map(unit => (
-                            <div key={unit.id} style={{ 
-                                padding: '0.75rem 1rem', 
-                                backgroundColor: 'var(--color-bg-app)', 
-                                borderRadius: '12px', 
-                                border: `1px solid ${unit.color}33`,
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '0.75rem',
-                                flex: '1',
-                                minWidth: '160px'
-                            }}>
-                                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: unit.color }}></div>
-                                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                                    <span style={{ fontSize: '0.8rem', fontWeight: '700', color: 'var(--color-text-main)' }}>{unit.id}</span>
-                                    <span style={{ fontSize: '0.75rem', color: unit.color }}>{unit.status} • {unit.efficiency}</span>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Interactive Area Chart */}
-                    <div style={{ width: '100%', height: 350, marginTop: '1rem' }}>
-                        <ResponsiveContainer width="100%" height="100%">
-                            <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                                <defs>
-                                    <linearGradient id="colorEff" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
-                                        <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
-                                    </linearGradient>
-                                    <linearGradient id="colorLoad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3}/>
-                                        <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
-                                    </linearGradient>
-                                </defs>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-border)" />
-                                <XAxis 
-                                    dataKey="day" 
-                                    axisLine={false} 
-                                    tickLine={false} 
-                                    tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
-                                    dy={10}
-                                />
-                                <YAxis 
-                                    axisLine={false} 
-                                    tickLine={false} 
-                                    tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
-                                    unit="%"
-                                />
-                                <Tooltip 
-                                    contentStyle={{ 
-                                        backgroundColor: 'var(--color-surface)', 
-                                        borderRadius: '12px', 
-                                        border: '1px solid var(--color-border)',
-                                        boxShadow: 'var(--shadow-lg)'
-                                    }}
-                                    itemStyle={{ fontSize: '0.85rem', fontWeight: '600' }}
-                                />
-                                <Area 
-                                    type="monotone" 
-                                    dataKey="efficiency" 
-                                    stroke="#10b981" 
-                                    strokeWidth={3}
-                                    fillOpacity={1} 
-                                    fill="url(#colorEff)" 
-                                    animationDuration={1500}
-                                />
-                                <Area 
-                                    type="monotone" 
-                                    dataKey="load" 
-                                    stroke="#3b82f6" 
-                                    strokeWidth={3}
-                                    fillOpacity={1} 
-                                    fill="url(#colorLoad)" 
-                                    animationDuration={1500}
-                                    animationBegin={300}
-                                />
-                            </AreaChart>
-                        </ResponsiveContainer>
-                    </div>
-
-                    {/* Chart Legend Footer */}
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', marginTop: '1.5rem' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <div style={{ width: '12px', height: '12px', borderRadius: '3px', backgroundColor: '#10b981' }}></div>
-                            <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', fontWeight: '500' }}>Efficiency Rate</span>
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <div style={{ width: '12px', height: '12px', borderRadius: '3px', backgroundColor: '#3b82f6' }}></div>
-                            <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', fontWeight: '500' }}>System Load</span>
-                        </div>
+                    <div style={{
+                        width: '44px', height: '44px', borderRadius: '50%',
+                        backgroundColor: 'rgba(255,255,255,0.2)',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+                    }}>
+                        <CheckCircleIcon />
                     </div>
                 </div>
             </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2.5rem' }}>
+                
+                {/* Left Column: Pending Jobs & Activity */}
+                <div>
+                    {/* Pending Jobs Section */}
+                    <div style={{ marginBottom: '2.5rem' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
+                            <h3 style={{ fontSize: '1.1rem', fontWeight: '700', color: 'var(--color-text-main)', margin: 0 }}>Pending Requests</h3>
+                            {pendingRequests.length > 0 && (
+                                <span style={{ backgroundColor: '#fee2e2', color: '#ef4444', fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '12px', fontWeight: '600' }}>
+                                    {pendingRequests.length} Active
+                                </span>
+                            )}
+                        </div>
+
+                        <div style={{ display: 'grid', gap: '0.75rem' }}>
+                            {pendingRequests.length === 0 ? (
+                                <p style={{ color: 'var(--color-text-muted)' }}>No pending requests.</p>
+                            ) : pendingRequests.map(req => (
+                                <div key={req.id} style={{
+                                    backgroundColor: 'var(--color-surface, #ffffff)',
+                                    padding: '1.1rem 1.25rem',
+                                    borderRadius: '8px',
+                                    border: '1px solid var(--color-border)',
+                                    borderLeft: '3px solid #f59e0b',
+                                    display: 'flex',
+                                    gap: '1rem',
+                                    alignItems: 'flex-start',
+                                }}>
+                                    <div style={{ color: '#f59e0b', marginTop: '2px', flexShrink: 0 }}>
+                                        <BellIcon />
+                                    </div>
+                                    <div style={{ flex: 1 }}>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem' }}>
+                                            <span style={{ fontWeight: '600', color: 'var(--color-text-main)', fontSize: '0.95rem' }}>{req.serviceName}</span>
+                                            <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>{req.date}</span>
+                                        </div>
+                                        <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: '0.875rem' }}>Status: {req.status}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Recent Activity Section */}
+                    <div>
+                        <h3 style={{ fontSize: '1.1rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '1.25rem' }}>Recent Activity</h3>
+                        <div style={{ backgroundColor: 'var(--color-surface, #ffffff)', borderRadius: '10px', border: '1px solid var(--color-border)', overflow: 'hidden' }}>
+                            {recentActivity.length === 0 ? (
+                                <p style={{ padding: '1.5rem', color: 'var(--color-text-muted)' }}>No recent activity.</p>
+                            ) : recentActivity.map((activity, index) => (
+                                <div key={activity.id} style={{ 
+                                    padding: '1rem 1.5rem', 
+                                    borderBottom: index !== recentActivity.length - 1 ? '1px solid var(--color-border)' : 'none',
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    alignItems: 'center'
+                                }}>
+                                    <div>
+                                        <div style={{ fontWeight: '600', color: 'var(--color-text-main)', fontSize: '0.95rem' }}>{activity.serviceName}</div>
+                                        <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>{activity.date}</div>
+                                    </div>
+                                    <div style={{ 
+                                        fontSize: '0.85rem', 
+                                        fontWeight: '600', 
+                                        color: activity.status === 'COMPLETED' ? '#10b981' : activity.status === 'IN_PROGRESS' ? '#f59e0b' : '#ef4444' 
+                                    }}>
+                                        {activity.status}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+
+                {/* Right Column: Account Stats */}
+                <div>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '1.25rem' }}>Account Summary</h3>
+                    
+                    <div style={{ display: 'grid', gap: '1.25rem' }}>
+                        <div style={{ backgroundColor: 'var(--color-surface, #ffffff)', padding: '1.5rem', borderRadius: '10px', border: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+                            <div style={{ width: '48px', height: '48px', borderRadius: '12px', backgroundColor: '#ecfdf5', color: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                <CheckCircleIcon />
+                            </div>
+                            <div>
+                                <div style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem', fontWeight: '600', marginBottom: '0.25rem' }}>Total Requests</div>
+                                <div style={{ fontSize: '1.5rem', fontWeight: '700', color: 'var(--color-text-main)' }}>{totalJobs}</div>
+                                <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>Lifetime service requests</div>
+                            </div>
+                        </div>
+
+                        <div style={{ backgroundColor: 'var(--color-surface, #ffffff)', padding: '1.5rem', borderRadius: '10px', border: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+                            <div style={{ width: '48px', height: '48px', borderRadius: '12px', backgroundColor: '#fff7ed', color: '#f59e0b', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                <ActivityIcon />
+                            </div>
+                            <div>
+                                <div style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem', fontWeight: '600', marginBottom: '0.25rem' }}>Completed Jobs</div>
+                                <div style={{ fontSize: '1.5rem', fontWeight: '700', color: 'var(--color-text-main)' }}>{completedJobs}</div>
+                                <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>Successfully finished</div>
+                            </div>
+                        </div>
+
+                        {/* Tip / Context */}
+                        <div style={{ backgroundColor: '#f0f9ff', padding: '1.25rem', borderRadius: '10px', border: '1px solid #bae6fd' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#0369a1', fontWeight: '700', fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+                                💡 Tip for Today
+                            </div>
+                            <p style={{ margin: 0, fontSize: '0.85rem', color: '#0c4a6e', lineHeight: '1.4' }}>
+                                For faster service response times, please ensure your contact information and service address are up to date in your profile settings.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
     );
 };
