@@ -18,7 +18,7 @@ const ManagerDashboard = () => {
                     .filter(user => user.role === 'TECHNICIAN')
                     .map(user => {
                         // Calculate real jobs done by this technician from bookings data
-                        const jobsDoneReal = bookings ? bookings.filter(b => b.technician?.id === user.id && b.status === 'COMPLETED').length : 0;
+                        const jobsDoneReal = bookings ? bookings.filter(b => Number(b.technicianId) === Number(user.id) && b.status === 'COMPLETED').length : 0;
                         return {
                             id: user.id,
                             name: user.fullName || user.username,
