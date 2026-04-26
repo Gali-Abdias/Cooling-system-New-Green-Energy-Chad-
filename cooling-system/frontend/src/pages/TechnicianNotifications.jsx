@@ -98,7 +98,7 @@ const TechnicianNotifications = () => {
             {/* Header */}
             <header style={{ marginBottom: '2rem' }}>
                 <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.25rem' }}>
-                    Hello, {firstName}! 👋
+                    Hello, {firstName}!
                 </h1>
                 <p style={{ color: 'var(--color-text-muted)', fontSize: '1rem' }}>{today}</p>
             </header>
