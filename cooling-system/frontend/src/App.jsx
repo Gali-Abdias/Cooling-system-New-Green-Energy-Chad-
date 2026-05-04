@@ -44,6 +44,8 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import MaintenancePage from './pages/MaintenancePage';
 
+import ProtectedRoute from './components/ProtectedRoute';
+import PublicRoute from './components/PublicRoute';
 const MaintenanceGuard = ({ children }) => {
   const settings = JSON.parse(localStorage.getItem('systemSettings') || '{}');
   const user = JSON.parse(localStorage.getItem('user') || '{}');
@@ -63,53 +65,65 @@ function App() {
         <BillingProvider>
       <Router>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/client-signup" element={<ClientSignupPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
+          <Route element={<PublicRoute />}>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/client-signup" element={<ClientSignupPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
+          </Route>
+
           {/* Client Portal Routes */}
-          <Route path="/client" element={<MaintenanceGuard><ClientLayout /></MaintenanceGuard>}>
-            <Route index element={<ClientDashboard />} />
-            <Route path="services" element={<ClientServices />} />
-            <Route path="booking" element={<ClientBookings />} />
-            <Route path="bookings" element={<ClientBookings />} />
-            <Route path="billing" element={<ClientBilling />} />
-            <Route path="contracts" element={<ClientContracts />} />
-            <Route path="profile" element={<ClientProfile />} />
+          <Route element={<ProtectedRoute allowedRoles={['CLIENT']} />}>
+            <Route path="/client" element={<MaintenanceGuard><ClientLayout /></MaintenanceGuard>}>
+              <Route index element={<ClientDashboard />} />
+              <Route path="services" element={<ClientServices />} />
+              <Route path="booking" element={<ClientBookings />} />
+              <Route path="bookings" element={<ClientBookings />} />
+              <Route path="billing" element={<ClientBilling />} />
+              <Route path="contracts" element={<ClientContracts />} />
+              <Route path="profile" element={<ClientProfile />} />
+            </Route>
           </Route>
 
           {/* Admin Portal Routes */}
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<Dashboard />} />
-            <Route path="services" element={<Services />} />
-            <Route path="clients" element={<Clients />} />
-            <Route path="technicians" element={<Technicians />} />
-            <Route path="contracts" element={<Contracts />} />
-            <Route path="finance" element={<Finance />} /> {/* Add Finance Route */}
-            <Route path="management" element={<Admin />} />
-            <Route path="settings" element={<AdminSettings />} />
-            <Route path="logs" element={<AdminLogs />} />
-            <Route path="profile" element={<AdminProfile />} />
+          <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Dashboard />} />
+              <Route path="services" element={<Services />} />
+              <Route path="clients" element={<Clients />} />
+              <Route path="technicians" element={<Technicians />} />
+              <Route path="contracts" element={<Contracts />} />
+              <Route path="finance" element={<Finance />} /> {/* Add Finance Route */}
+              <Route path="management" element={<Admin />} />
+              <Route path="settings" element={<AdminSettings />} />
+              <Route path="logs" element={<AdminLogs />} />
+              <Route path="profile" element={<AdminProfile />} />
+            </Route>
           </Route>
 
           {/* Manager Portal Routes */}
-          <Route path="/manager" element={<MaintenanceGuard><ManagerLayout /></MaintenanceGuard>}>
-            <Route index element={<ManagerDashboard />} />
-            <Route path="requests" element={<ManagerRequests />} />
-            <Route path="clients" element={<Clients />} />
-            <Route path="interventions" element={<Interventions />} />
-            <Route path="inventory" element={<Inventory />} />
-            <Route path="contracts" element={<Contracts />} />
-            <Route path="technicians" element={<Technicians />} />
-            <Route path="billing" element={<Billing />} />
-            <Route path="profile" element={<ManagerProfile />} />
+          <Route element={<ProtectedRoute allowedRoles={['MANAGER']} />}>
+            <Route path="/manager" element={<MaintenanceGuard><ManagerLayout /></MaintenanceGuard>}>
+              <Route index element={<ManagerDashboard />} />
+              <Route path="requests" element={<ManagerRequests />} />
+              <Route path="clients" element={<Clients />} />
+              <Route path="interventions" element={<Interventions />} />
+              <Route path="inventory" element={<Inventory />} />
+              <Route path="contracts" element={<Contracts />} />
+              <Route path="technicians" element={<Technicians />} />
+              <Route path="billing" element={<Billing />} />
+              <Route path="profile" element={<ManagerProfile />} />
+            </Route>
           </Route>
 
-          <Route path="/technician" element={<MaintenanceGuard><TechnicianLayout /></MaintenanceGuard>}>
-            <Route index element={<TechnicianNotifications />} />
-            <Route path="job" element={<TechnicianJob />} />
-            <Route path="profile" element={<TechnicianProfile />} />
+          {/* Technician Portal Routes */}
+          <Route element={<ProtectedRoute allowedRoles={['TECHNICIAN']} />}>
+            <Route path="/technician" element={<MaintenanceGuard><TechnicianLayout /></MaintenanceGuard>}>
+              <Route index element={<TechnicianNotifications />} />
+              <Route path="job" element={<TechnicianJob />} />
+              <Route path="profile" element={<TechnicianProfile />} />
+            </Route>
           </Route>
         </Routes>
       </Router>
