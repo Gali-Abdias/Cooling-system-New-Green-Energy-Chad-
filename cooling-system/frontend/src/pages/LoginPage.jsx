@@ -82,7 +82,7 @@ const LoginPage = () => {
             position: 'relative'
         }}>
             {/* Back to Home Link */}
-            <Link to="/" style={{
+            <Link to="/landing" style={{
                 position: 'absolute',
                 top: '2rem',
                 left: '2rem',
