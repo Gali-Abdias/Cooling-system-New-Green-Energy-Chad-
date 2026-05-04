@@ -63,7 +63,7 @@ const Layout = () => {
                         marginTop: '0.5rem',
                         fontSize: '0.8rem',
                         cursor: 'pointer'
-                    }} onClick={() => { localStorage.removeItem('user'); window.location.href = '/login'; }}>Logout</button>
+                    }} onClick={() => { localStorage.removeItem('user'); window.location.href = '/'; }}>Logout</button>
                 </div>
             </aside>
 
