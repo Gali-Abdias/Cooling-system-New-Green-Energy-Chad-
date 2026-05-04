@@ -66,7 +66,8 @@ function App() {
       <Router>
         <Routes>
           <Route element={<PublicRoute />}>
-            <Route path="/" element={<LandingPage />} />
+            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/landing" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/client-signup" element={<ClientSignupPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
