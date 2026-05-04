@@ -7,10 +7,10 @@ const PublicRoute = () => {
     if (userStr) {
         try {
             const user = JSON.parse(userStr);
-            if (user.role === 'CLIENT') return <Navigate to="/client" replace />;
-            if (user.role === 'TECHNICIAN') return <Navigate to="/technician" replace />;
-            if (user.role === 'MANAGER') return <Navigate to="/manager" replace />;
-            if (user.role === 'ADMIN') return <Navigate to="/admin" replace />;
+            if (user.role === 'CLIENT' || user.role === 'client') return <Navigate to="/client" replace />;
+            if (user.role === 'TECHNICIAN' || user.role === 'technician') return <Navigate to="/technician" replace />;
+            if (user.role === 'MANAGER' || user.role === 'manager') return <Navigate to="/manager" replace />;
+            return <Navigate to="/admin" replace />;
         } catch (e) {
             localStorage.removeItem('user');
         }
