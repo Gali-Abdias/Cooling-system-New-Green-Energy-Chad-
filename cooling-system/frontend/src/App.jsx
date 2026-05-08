@@ -66,8 +66,8 @@ function App() {
       <Router>
         <Routes>
           <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<LoginPage />} />
           <Route element={<PublicRoute />}>
+            <Route path="/login" element={<LoginPage />} />
             <Route path="/landing" element={<LandingPage />} />
             <Route path="/client-signup" element={<ClientSignupPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
