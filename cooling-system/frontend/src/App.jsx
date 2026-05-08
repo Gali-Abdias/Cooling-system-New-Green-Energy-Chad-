@@ -65,10 +65,10 @@ function App() {
         <BillingProvider>
       <Router>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route element={<PublicRoute />}>
-            <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/landing" element={<LandingPage />} />
-            <Route path="/login" element={<LoginPage />} />
             <Route path="/client-signup" element={<ClientSignupPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
