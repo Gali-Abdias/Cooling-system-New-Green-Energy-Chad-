@@ -132,7 +132,7 @@ const AdminLayout = () => {
                     }}
                         onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.3)' }}
                         onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)' }}
-                        onClick={() => { localStorage.removeItem('user'); window.location.href = '/'; }}>Logout</button>
+                        onClick={() => { localStorage.removeItem('user'); window.location.href = '/login'; }}>Logout</button>
                 </div>
             </aside>
 
