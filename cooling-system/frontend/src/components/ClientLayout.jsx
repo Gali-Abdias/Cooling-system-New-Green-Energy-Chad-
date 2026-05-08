@@ -114,7 +114,7 @@ const ClientLayout = () => {
                     }}
                         onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.3)' }}
                         onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)' }}
-                        onClick={() => { localStorage.removeItem('user'); navigate('/'); }}>
+                        onClick={() => { localStorage.removeItem('user'); navigate('/login'); }}>
                         <LogOut size={16} /> Sign Out
                     </button>
                 </div>
