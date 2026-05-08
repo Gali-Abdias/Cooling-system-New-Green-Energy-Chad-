@@ -126,7 +126,7 @@ const TechnicianLayout = () => {
 
                     <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.2)' }}>
                         <button
-                            onClick={() => { localStorage.removeItem('user'); window.location.href = '/'; }}
+                            onClick={() => { localStorage.removeItem('user'); window.location.href = '/login'; }}
                             style={{
                                 background: 'rgba(255, 255, 255, 0.2)',
                                 border: '1px solid rgba(255,255,255,0.3)',
@@ -171,7 +171,7 @@ const TechnicianLayout = () => {
                         <button onClick={toggleLanguage} style={{ background: 'transparent', border: 'none', color: 'var(--color-text-main)', display: 'flex', alignItems: 'center' }}><Globe size={20} /></button>
                         <button onClick={toggleTheme} style={{ background: 'transparent', border: 'none', color: 'var(--color-text-main)', display: 'flex', alignItems: 'center' }}>{theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}</button>
                         <button
-                            onClick={() => { localStorage.removeItem('user'); window.location.href = '/'; }}
+                            onClick={() => { localStorage.removeItem('user'); window.location.href = '/login'; }}
                             style={{
                                 background: 'transparent',
                                 border: '1px solid var(--color-border)',
