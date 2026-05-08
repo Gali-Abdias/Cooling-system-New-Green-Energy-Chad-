@@ -132,7 +132,7 @@ const ManagerLayout = () => {
                     }}
                         onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.3)' }}
                         onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)' }}
-                        onClick={() => { localStorage.removeItem('user'); window.location.href = '/'; }}>Sign Out</button>
+                        onClick={() => { localStorage.removeItem('user'); window.location.href = '/login'; }}>Sign Out</button>
                 </div>
             </aside>
 
