@@ -72,6 +72,37 @@ const LandingPage = () => {
     const { theme, toggleTheme } = useTheme();
     const [page, setPage] = useState('home');
 
+    // Contact form state
+    const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+    const [isSending, setIsSending] = useState(false);
+    const [sentStatus, setSentStatus] = useState(null);
+
+    const handleFormChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+
+    const handleSendMessage = (e) => {
+        if (e) e.preventDefault();
+        
+        // Simple validation
+        if (!formData.name || !formData.email || !formData.message) {
+            alert(t('contact_section.form.validation_error'));
+            return;
+        }
+
+        setIsSending(true);
+        
+        // Simulate API call
+        setTimeout(() => {
+            setIsSending(false);
+            setSentStatus('success');
+            setFormData({ name: '', email: '', phone: '', message: '' });
+            
+            // Clear success message after 5 seconds
+            setTimeout(() => setSentStatus(null), 5000);
+        }, 1500);
+    };
+
     /* inject animation styles once */
     useEffect(() => {
         if (!document.getElementById('about-anim-style')) {
@@ -424,35 +455,107 @@ const LandingPage = () => {
                             {/* Simple form */}
                             <div style={{ backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem', border: '1px solid var(--color-border)' }}>
                                 <h3 style={{ margin: '0 0 1.5rem', fontWeight: '700', color: 'var(--color-text-main)', fontSize: '1.15rem' }}>{t('contact_section.form.title')}</h3>
-                                {[
-                                    { id: 'cf-name',    label: t('contact_section.form.name_label'),     type: 'text',  placeholder: t('contact_section.form.name_placeholder') },
-                                    { id: 'cf-email',   label: t('contact_section.form.email_label'),   type: 'email', placeholder: t('contact_section.form.email_placeholder') },
-                                    { id: 'cf-phone',   label: t('contact_section.form.phone_label'),  type: 'tel',   placeholder: t('contact_section.form.phone_placeholder') },
-                                ].map(field => (
-                                    <div key={field.id} style={{ marginBottom: '1rem' }}>
-                                        <label htmlFor={field.id} style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.35rem' }}>{field.label}</label>
-                                        <input id={field.id} type={field.type} placeholder={field.placeholder} style={{
+                                
+                                {sentStatus === 'success' && (
+                                    <div style={{ 
+                                        backgroundColor: 'rgba(16,185,129,0.1)', 
+                                        color: '#10b981', 
+                                        padding: '1rem', 
+                                        borderRadius: '10px', 
+                                        marginBottom: '1.5rem',
+                                        fontSize: '0.9rem',
+                                        fontWeight: '600',
+                                        textAlign: 'center',
+                                        border: '1px solid rgba(16,185,129,0.2)'
+                                    }}>
+                                        {t('contact_section.form.success_msg')}
+                                    </div>
+                                )}
+
+                                <div style={{ marginBottom: '1rem' }}>
+                                    <label htmlFor="cf-name" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.35rem' }}>{t('contact_section.form.name_label')}</label>
+                                    <input 
+                                        id="cf-name" 
+                                        name="name"
+                                        type="text" 
+                                        value={formData.name}
+                                        onChange={handleFormChange}
+                                        placeholder={t('contact_section.form.name_placeholder')} 
+                                        style={{
                                             width: '100%', padding: '0.7rem 1rem', borderRadius: '8px',
                                             border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)',
                                             color: 'var(--color-text-main)', fontSize: '0.92rem', boxSizing: 'border-box',
                                             outline: 'none'
-                                        }} />
-                                    </div>
-                                ))}
+                                        }} 
+                                    />
+                                </div>
+
+                                <div style={{ marginBottom: '1rem' }}>
+                                    <label htmlFor="cf-email" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.35rem' }}>{t('contact_section.form.email_label')}</label>
+                                    <input 
+                                        id="cf-email" 
+                                        name="email"
+                                        type="email" 
+                                        value={formData.email}
+                                        onChange={handleFormChange}
+                                        placeholder={t('contact_section.form.email_placeholder')} 
+                                        style={{
+                                            width: '100%', padding: '0.7rem 1rem', borderRadius: '8px',
+                                            border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)',
+                                            color: 'var(--color-text-main)', fontSize: '0.92rem', boxSizing: 'border-box',
+                                            outline: 'none'
+                                        }} 
+                                    />
+                                </div>
+
+                                <div style={{ marginBottom: '1rem' }}>
+                                    <label htmlFor="cf-phone" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.35rem' }}>{t('contact_section.form.phone_label')}</label>
+                                    <input 
+                                        id="cf-phone" 
+                                        name="phone"
+                                        type="tel" 
+                                        value={formData.phone}
+                                        onChange={handleFormChange}
+                                        placeholder={t('contact_section.form.phone_placeholder')} 
+                                        style={{
+                                            width: '100%', padding: '0.7rem 1rem', borderRadius: '8px',
+                                            border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)',
+                                            color: 'var(--color-text-main)', fontSize: '0.92rem', boxSizing: 'border-box',
+                                            outline: 'none'
+                                        }} 
+                                    />
+                                </div>
+
                                 <div style={{ marginBottom: '1.25rem' }}>
                                     <label htmlFor="cf-msg" style={{ display: 'block', fontSize: '0.82rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.35rem' }}>{t('contact_section.form.message_label')}</label>
-                                    <textarea id="cf-msg" rows={4} placeholder={t('contact_section.form.message_placeholder')} style={{
-                                        width: '100%', padding: '0.7rem 1rem', borderRadius: '8px',
-                                        border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)',
-                                        color: 'var(--color-text-main)', fontSize: '0.92rem', resize: 'vertical',
-                                        boxSizing: 'border-box', outline: 'none', fontFamily: 'inherit'
-                                    }} />
+                                    <textarea 
+                                        id="cf-msg" 
+                                        name="message"
+                                        rows={4} 
+                                        value={formData.message}
+                                        onChange={handleFormChange}
+                                        placeholder={t('contact_section.form.message_placeholder')} 
+                                        style={{
+                                            width: '100%', padding: '0.7rem 1rem', borderRadius: '8px',
+                                            border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)',
+                                            color: 'var(--color-text-main)', fontSize: '0.92rem', resize: 'vertical',
+                                            boxSizing: 'border-box', outline: 'none', fontFamily: 'inherit'
+                                        }} 
+                                    />
                                 </div>
-                                <button style={{
-                                    width: '100%', padding: '0.85rem', background: 'linear-gradient(135deg,#10b981,#059669)',
-                                    color: 'white', border: 'none', borderRadius: '10px', fontWeight: '700',
-                                    fontSize: '1rem', cursor: 'pointer', boxShadow: '0 4px 14px rgba(16,185,129,0.35)'
-                                }}>{t('contact_section.form.btn_send')}</button>
+
+                                <button 
+                                    onClick={handleSendMessage}
+                                    disabled={isSending}
+                                    style={{
+                                        width: '100%', padding: '0.85rem', background: isSending ? '#9ca3af' : 'linear-gradient(135deg,#10b981,#059669)',
+                                        color: 'white', border: 'none', borderRadius: '10px', fontWeight: '700',
+                                        fontSize: '1rem', cursor: isSending ? 'not-allowed' : 'pointer', boxShadow: '0 4px 14px rgba(16,185,129,0.35)',
+                                        transition: 'all 0.2s'
+                                    }}
+                                >
+                                    {isSending ? t('contact_section.form.sending') : t('contact_section.form.btn_send')}
+                                </button>
                             </div>
                         </div>
                     </div>
