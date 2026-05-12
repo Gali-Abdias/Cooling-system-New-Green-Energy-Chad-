@@ -185,7 +185,10 @@
       "phone_placeholder": "+235 ...",
       "message_label": "Message",
       "message_placeholder": "Comment pouvons-nous vous aider ?",
-      "btn_send": "Envoyer le message ✉️"
+      "btn_send": "Envoyer le message ✉️",
+      "sending": "Envoi en cours...",
+      "success_msg": "Message envoyé ! Nous vous contacterons bientôt.",
+      "validation_error": "Veuillez remplir votre nom, votre e-mail et votre message."
     }
   },
   "footer": {
