@@ -9,33 +9,54 @@ const TechnicianReport = () => {
     const currentTechId = user.id ? Number(user.id) : null;
 
     const [filter, setFilter] = React.useState('ALL'); // ALL, COMPLETED, ISSUE, PENDING
+    const [startDate, setStartDate] = React.useState('');
+    const [endDate, setEndDate] = React.useState('');
+
+    const [showDownloadMenu, setShowDownloadMenu] = React.useState(false);
 
     const handleDownload = () => {
+        setShowDownloadMenu(false);
         window.print();
+    };
+
+    const isWithinDateRange = (itemDate) => {
+        if (!startDate && !endDate) return true;
+        const d = new Date(itemDate);
+        if (startDate) {
+            const start = new Date(startDate);
+            start.setHours(0, 0, 0, 0);
+            if (d < start) return false;
+        }
+        if (endDate) {
+            const end = new Date(endDate);
+            end.setHours(23, 59, 59, 999);
+            if (d > end) return false;
+        }
+        return true;
     };
 
     // Filter jobs for this technician
     const completedJobs = useMemo(() => {
         return bookings.filter(b =>
-            Number(b.technicianId) === currentTechId && b.status === 'COMPLETED'
+            Number(b.technicianId) === currentTechId && b.status === 'COMPLETED' && isWithinDateRange(b.date)
         ).sort((a, b) => new Date(b.date) - new Date(a.date));
-    }, [bookings, currentTechId]);
+    }, [bookings, currentTechId, startDate, endDate]);
 
     const activeIssues = useMemo(() => {
         return bookings.filter(b => 
-            Number(b.technicianId) === currentTechId && b.description?.includes('[ISSUE REPORTED]')
+            Number(b.technicianId) === currentTechId && b.description?.includes('[ISSUE REPORTED]') && isWithinDateRange(b.date)
         );
-    }, [bookings, currentTechId]);
+    }, [bookings, currentTechId, startDate, endDate]);
 
     const pendingJobs = useMemo(() => {
         return bookings.filter(b => 
             Number(b.technicianId) === currentTechId && 
-            b.status !== 'COMPLETED' && b.status !== 'CANCELLED'
+            b.status !== 'COMPLETED' && b.status !== 'CANCELLED' && isWithinDateRange(b.date)
         );
-    }, [bookings, currentTechId]);
+    }, [bookings, currentTechId, startDate, endDate]);
 
     const filteredActivity = useMemo(() => {
-        let base = bookings.filter(b => Number(b.technicianId) === currentTechId);
+        let base = bookings.filter(b => Number(b.technicianId) === currentTechId && isWithinDateRange(b.date));
         
         if (filter === 'COMPLETED') {
             base = base.filter(b => b.status === 'COMPLETED');
@@ -49,45 +70,109 @@ const TechnicianReport = () => {
         }
 
         return base.sort((a, b) => new Date(b.date) - new Date(a.date));
-    }, [bookings, currentTechId, filter]);
+    }, [bookings, currentTechId, filter, startDate, endDate]);
 
     return (
         <div style={{ maxWidth: '1200px', margin: '0 auto', fontFamily: "'Inter', sans-serif", padding: '2rem' }}>
-            <header style={{ marginBottom: '2.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+            <header style={{ marginBottom: '2.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem' }}>
                 <div>
                     <h1 style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>My Performance Report</h1>
                     <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem' }}>Detailed summary of your field activities and service metrics.</p>
                 </div>
-                <div style={{ display: 'flex', gap: '1rem' }} className="no-print">
-                    {filter !== 'ALL' && (
-                        <button 
-                            onClick={() => setFilter('ALL')}
-                            style={{
-                                padding: '0.6rem 1.2rem', borderRadius: '8px', border: '1px solid var(--color-border)',
-                                backgroundColor: 'var(--color-surface)', color: 'var(--color-text-main)',
-                                fontWeight: 'bold', cursor: 'pointer', fontSize: '0.9rem'
-                            }}>
-                            ← Show All Activity
-                        </button>
-                    )}
-                    <button 
-                        onClick={handleDownload}
-                        style={{
-                            padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none',
-                            backgroundColor: '#10b981', color: 'white',
-                            fontWeight: 'bold', cursor: 'pointer', fontSize: '0.9rem',
-                            display: 'flex', alignItems: 'center', gap: '0.5rem',
-                            boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.4)'
-                        }}>
-                        Download Report (PDF)
-                    </button>
+                
+                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }} className="no-print">
+                    <div style={{ display: 'flex', gap: '0.75rem' }}>
+                        {filter !== 'ALL' && (
+                            <button 
+                                onClick={() => setFilter('ALL')}
+                                style={{
+                                    padding: '0.6rem 1.2rem', borderRadius: '8px', border: '1px solid var(--color-border)',
+                                    backgroundColor: 'var(--color-surface)', color: 'var(--color-text-main)',
+                                    fontWeight: 'bold', cursor: 'pointer', fontSize: '0.9rem'
+                                }}>
+                                ← Reset View
+                            </button>
+                        )}
+                        <div style={{ position: 'relative' }}>
+                            <button 
+                                onClick={() => setShowDownloadMenu(!showDownloadMenu)}
+                                style={{
+                                    padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none',
+                                    backgroundColor: '#10b981', color: 'white',
+                                    fontWeight: 'bold', cursor: 'pointer', fontSize: '0.9rem',
+                                    display: 'flex', alignItems: 'center', gap: '0.5rem',
+                                    boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.4)'
+                                }}>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Download Report
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: showDownloadMenu ? 'rotate(180deg)' : 'rotate(0)' }}><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </button>
+                            {showDownloadMenu && (
+                                <div style={{ position: 'absolute', top: '100%', right: 0, marginTop: '0.5rem', backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '10px', boxShadow: 'var(--shadow-lg)', zIndex: 100, minWidth: '280px', overflow: 'hidden' }}>
+                                    <div style={{ padding: '1.25rem' }}>
+                                        <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: '800', color: 'var(--color-text-muted)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Filter by Period</label>
+                                        
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
+                                            <div>
+                                                <label style={{ display: 'block', fontSize: '0.7rem', color: 'var(--color-text-muted)', marginBottom: '0.3rem', fontWeight: 'bold' }}>FROM</label>
+                                                <input 
+                                                    type="date" 
+                                                    value={startDate}
+                                                    onChange={(e) => setStartDate(e.target.value)}
+                                                    style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', fontSize: '0.9rem' }}
+                                                />
+                                            </div>
+                                            <div>
+                                                <label style={{ display: 'block', fontSize: '0.7rem', color: 'var(--color-text-muted)', marginBottom: '0.3rem', fontWeight: 'bold' }}>TO</label>
+                                                <input 
+                                                    type="date" 
+                                                    value={endDate}
+                                                    onChange={(e) => setEndDate(e.target.value)}
+                                                    style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', fontSize: '0.9rem' }}
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <button 
+                                            onClick={handleDownload}
+                                            style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: 'none', backgroundColor: '#10b981', color: 'white', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+                                        >
+                                            Generate PDF Report
+                                        </button>
+                                        
+                                        { (startDate || endDate) && (
+                                            <button 
+                                                onClick={() => { setStartDate(''); setEndDate(''); }}
+                                                style={{ width: '100%', marginTop: '0.5rem', padding: '0.5rem', border: 'none', background: 'transparent', color: '#ef4444', fontSize: '0.8rem', cursor: 'pointer', fontWeight: '600' }}
+                                            >
+                                                Clear Date Filter
+                                            </button>
+                                        ) }
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
                 </div>
             </header>
 
             {/* Print Only Header */}
             <div className="print-only" style={{ display: 'none', marginBottom: '2rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #10b981', paddingBottom: '1rem', marginBottom: '1rem' }}>
+                    <img src={logo} alt="Logo" style={{ height: '50px' }} />
+                    <div style={{ textAlign: 'right' }}>
+                        <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: '#10b981' }}>TECHNICIAN PERFORMANCE REPORT</div>
+                        <div style={{ fontSize: '0.9rem', color: '#6b7280' }}>
+                            {startDate && endDate ? `Period: ${startDate} to ${endDate}` : 'Full Activity History'}
+                        </div>
+                    </div>
+                </div>
                 <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', color: '#6b7280', fontSize: '0.9rem', marginBottom: '2rem' }}>
-                    <span>Generated: {new Date().toLocaleString()}</span>
+                    <span>Date Issued: {new Date().toLocaleDateString()}</span>
                     <span>Total Jobs: {filteredActivity.length}</span>
                 </div>
             </div>
@@ -260,10 +345,13 @@ const TechnicianReport = () => {
                 )}
                 
                 {/* Print Only Footer */}
-                <div className="print-only" style={{ display: 'none', marginTop: '3rem', textAlign: 'right', borderTop: '1px solid #eee', paddingTop: '1rem' }}>
-                    <p style={{ color: '#6b7280', fontSize: '0.9rem', fontStyle: 'italic' }}>
-                        Generated by {user.fullName || user.username}
-                    </p>
+                <div className="print-only" style={{ display: 'none', marginTop: '3rem', paddingTop: '1rem', borderTop: '1px solid #eee' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <div style={{ fontSize: '0.85rem', color: '#666' }}>
+                            <strong>Report Generated by:</strong> {user.name || user.username || 'Technician'}
+                        </div>
+                        <div style={{ fontSize: '0.85rem', color: '#999' }}>&copy; {new Date().getFullYear()} New Green Energy Chad</div>
+                    </div>
                 </div>
             </div>
         </div>
