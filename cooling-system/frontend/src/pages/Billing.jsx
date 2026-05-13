@@ -5,6 +5,9 @@ import logo from '../assets/logo.png';
 const Billing = () => {
     const { invoices, clearInvoices, refreshInvoices } = useBilling();
     const [selectedInvoice, setSelectedInvoice] = useState(null);
+    const [showDownloadMenu, setShowDownloadMenu] = useState(false);
+    const [startDate, setStartDate] = useState('');
+    const [endDate, setEndDate] = useState('');
     const user = JSON.parse(localStorage.getItem('user')) || {};
 
     const formatDate = (dateVal) => {
@@ -28,52 +31,124 @@ const Billing = () => {
     };
 
     const handleDownloadReport = () => {
+        setShowDownloadMenu(false);
         window.print();
     };
 
+    const filteredInvoices = invoices.filter(inv => {
+        if (!startDate && !endDate) return true;
+        const invDate = new Date(inv.date);
+        if (startDate) {
+            const start = new Date(startDate);
+            start.setHours(0, 0, 0, 0);
+            if (invDate < start) return false;
+        }
+        if (endDate) {
+            const end = new Date(endDate);
+            end.setHours(23, 59, 59, 999);
+            if (invDate > end) return false;
+        }
+        return true;
+    });
+
+    const totalFilteredAmount = filteredInvoices.reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0);
+
     return (
         <div style={{ padding: '1rem' }}>
-            <header className="no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem' }}>
+            <header className="no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem', flexWrap: 'wrap', gap: '1rem' }}>
                 <div>
                     <h1 style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--color-text-main)', margin: 0 }}>Billing & Financials</h1>
                     <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem' }}>Manage invoices and view financial performance.</p>
                 </div>
-                <div style={{ display: 'flex', gap: '1rem' }}>
-                    <button 
-                        onClick={clearInvoices}
-                        style={{
-                            padding: '0.6rem 1.2rem', borderRadius: '10px', border: '1px solid #ef4444',
-                            backgroundColor: 'transparent', color: '#ef4444',
-                            fontWeight: '700', cursor: 'pointer', fontSize: '0.9rem',
-                            transition: 'all 0.2s'
-                        }}>
-                        Clean Report
-                    </button>
-                    <button 
-                        onClick={refreshInvoices}
-                        style={{
-                            padding: '0.6rem 1.2rem', borderRadius: '10px', border: '1px solid var(--color-border)',
-                            backgroundColor: 'var(--color-surface)', color: 'var(--color-text-main)',
-                            fontWeight: '700', cursor: 'pointer', fontSize: '0.9rem',
-                            transition: 'all 0.2s'
-                        }}>
-                        Refresh Data
-                    </button>
-                    <button 
-                        onClick={handleDownloadReport}
-                        style={{
-                            padding: '0.6rem 1.8rem', borderRadius: '10px', border: 'none',
-                            backgroundColor: '#10b981', color: 'white',
-                            fontWeight: 'bold', cursor: 'pointer', fontSize: '0.95rem',
-                            display: 'flex', alignItems: 'center', gap: '0.6rem',
-                            boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)',
-                            transition: 'transform 0.1s'
-                        }}
-                        onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.98)'}
-                        onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1)'}
-                    >
-                        Download PDF Report
-                    </button>
+                
+                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', gap: '0.75rem' }}>
+                        <button 
+                            onClick={clearInvoices}
+                            style={{
+                                padding: '0.6rem 1.2rem', borderRadius: '10px', border: '1px solid #ef4444',
+                                backgroundColor: 'transparent', color: '#ef4444',
+                                fontWeight: '700', cursor: 'pointer', fontSize: '0.9rem',
+                                transition: 'all 0.2s'
+                            }}>
+                            Clean Report
+                        </button>
+                        <button 
+                            onClick={refreshInvoices}
+                            style={{
+                                padding: '0.6rem 1.2rem', borderRadius: '10px', border: '1px solid var(--color-border)',
+                                backgroundColor: 'var(--color-surface)', color: 'var(--color-text-main)',
+                                fontWeight: '700', cursor: 'pointer', fontSize: '0.9rem',
+                                transition: 'all 0.2s'
+                            }}>
+                            Refresh
+                        </button>
+                        <div style={{ position: 'relative' }}>
+                            <button 
+                                onClick={() => setShowDownloadMenu(!showDownloadMenu)}
+                                style={{
+                                    padding: '0.6rem 1.8rem', borderRadius: '10px', border: 'none',
+                                    backgroundColor: '#10b981', color: 'white',
+                                    fontWeight: 'bold', cursor: 'pointer', fontSize: '0.95rem',
+                                    display: 'flex', alignItems: 'center', gap: '0.6rem',
+                                    boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)',
+                                    transition: 'transform 0.1s'
+                                }}
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Download Report
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: showDownloadMenu ? 'rotate(180deg)' : 'rotate(0)' }}><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </button>
+                            {showDownloadMenu && (
+                                <div style={{ position: 'absolute', top: '100%', right: 0, marginTop: '0.5rem', backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '10px', boxShadow: 'var(--shadow-lg)', zIndex: 100, minWidth: '280px', overflow: 'hidden' }}>
+                                    <div style={{ padding: '1.25rem' }}>
+                                        <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: '800', color: 'var(--color-text-muted)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Filter by Period</label>
+                                        
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
+                                            <div>
+                                                <label style={{ display: 'block', fontSize: '0.7rem', color: 'var(--color-text-muted)', marginBottom: '0.3rem', fontWeight: 'bold' }}>FROM</label>
+                                                <input 
+                                                    type="date" 
+                                                    value={startDate}
+                                                    onChange={(e) => setStartDate(e.target.value)}
+                                                    style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', fontSize: '0.9rem' }}
+                                                />
+                                            </div>
+                                            <div>
+                                                <label style={{ display: 'block', fontSize: '0.7rem', color: 'var(--color-text-muted)', marginBottom: '0.3rem', fontWeight: 'bold' }}>TO</label>
+                                                <input 
+                                                    type="date" 
+                                                    value={endDate}
+                                                    onChange={(e) => setEndDate(e.target.value)}
+                                                    style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', fontSize: '0.9rem' }}
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <button 
+                                            onClick={handleDownloadReport}
+                                            style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: 'none', backgroundColor: '#10b981', color: 'white', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+                                        >
+                                            Generate PDF Report
+                                        </button>
+                                        
+                                        { (startDate || endDate) && (
+                                            <button 
+                                                onClick={() => { setStartDate(''); setEndDate(''); }}
+                                                style={{ width: '100%', marginTop: '0.5rem', padding: '0.5rem', border: 'none', background: 'transparent', color: '#ef4444', fontSize: '0.8rem', cursor: 'pointer', fontWeight: '600' }}
+                                            >
+                                                Clear Date Filter
+                                            </button>
+                                        ) }
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
                 </div>
             </header>
 
@@ -83,7 +158,10 @@ const Billing = () => {
                     <img src={logo} alt="Logo" style={{ height: '70px', objectFit: 'contain' }} />
                     <div style={{ textAlign: 'right' }}>
                         <h2 style={{ margin: 0, color: '#1a5ac3', letterSpacing: '0.05em' }}>BILLING SUMMARY REPORT</h2>
-                        <div style={{ fontSize: '0.9rem', color: '#666', marginTop: '0.25rem' }}>Generated: {new Date().toLocaleString()}</div>
+                        <div style={{ fontSize: '0.9rem', color: '#666', marginTop: '0.25rem' }}>
+                            {startDate && endDate ? `Period: ${startDate} to ${endDate}` : 'All Records'}
+                        </div>
+                        <div style={{ fontSize: '0.85rem', color: '#888' }}>Generated: {new Date().toLocaleString()}</div>
                     </div>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2rem' }}>
@@ -92,8 +170,8 @@ const Billing = () => {
                         <div style={{ fontSize: '1.1rem', fontWeight: 'bold' }}>New Green Energy Chad</div>
                     </div>
                     <div style={{ textAlign: 'right' }}>
-                        <div style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#999', textTransform: 'uppercase' }}>Total Invoices</div>
-                        <div style={{ fontSize: '1.1rem', fontWeight: 'bold' }}>{invoices.length} Records</div>
+                        <div style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#999', textTransform: 'uppercase' }}>Total Gross Amount</div>
+                        <div style={{ fontSize: '1.1rem', fontWeight: 'bold', color: '#10b981' }}>{formatAmount(totalFilteredAmount)}</div>
                     </div>
                 </div>
             </div>
@@ -156,7 +234,7 @@ const Billing = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        {invoices.map(inv => (
+                        {filteredInvoices.map(inv => (
                             <tr key={inv.id}>
                                 <td style={{ fontFamily: 'monospace', fontWeight: 'bold' }}>#{inv.id}</td>
                                 <td style={{ fontWeight: '600' }}>{inv.client?.name}</td>
@@ -188,7 +266,7 @@ const Billing = () => {
                                 </td>
                             </tr>
                         ))}
-                        {invoices.length === 0 && (
+                        {filteredInvoices.length === 0 && (
                             <tr>
                                 <td colSpan="8" style={{ padding: '4rem', textAlign: 'center', color: 'var(--color-text-muted)' }}>
                                     No billing records found in current period.
@@ -200,9 +278,12 @@ const Billing = () => {
 
                 {/* Print Only Footer */}
                 <div className="print-only" style={{ display: 'none', marginTop: '3rem', textAlign: 'right', borderTop: '1px solid #eee', paddingTop: '1rem' }}>
-                    <p style={{ color: '#6b7280', fontSize: '0.9rem', fontStyle: 'italic' }}>
-                        Finance Report Generated by {user.fullName || user.username}
-                    </p>
+                    <div style={{ marginTop: '3rem', paddingTop: '1rem', borderTop: '1px solid #eee', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <div style={{ fontSize: '0.85rem', color: '#666' }}>
+                            <strong>Generated by:</strong> {user.name || user.username || 'System Administrator'}
+                        </div>
+                        <div style={{ fontSize: '0.85rem', color: '#999' }}>&copy; {new Date().getFullYear()} New Green Energy Chad</div>
+                    </div>
                 </div>
             </div>
 
