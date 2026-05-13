@@ -381,9 +381,18 @@ const Technicians = () => {
                                     Close
                                 </button>
                                 <button 
-                                    onClick={() => {
-                                        alert("Dispatcher notified!");
-                                        closeModals();
+                                    onClick={async () => {
+                                        try {
+                                            const updated = {
+                                                ...selectedIssue,
+                                                description: selectedIssue.description.replace('[ISSUE REPORTED]', '[ISSUE ACKNOWLEDGED]')
+                                            };
+                                            await updateBooking(updated);
+                                            alert("Issue acknowledged and archived.");
+                                            closeModals();
+                                        } catch (error) {
+                                            alert("Failed to acknowledge issue.");
+                                        }
                                     }}
                                     style={{ flex: 1, padding: '0.85rem', borderRadius: '8px', border: 'none', backgroundColor: '#be123c', color: 'white', fontWeight: 'bold', cursor: 'pointer' }}>
                                     Acknowledge
