@@ -7,6 +7,8 @@ const TechnicianJob = () => {
     const { bookings, refreshInterventions, updateBooking } = useServices();
     const [selectedJob, setSelectedJob] = useState(null);
     const [updating, setUpdating] = useState(false);
+    const [isReporting, setIsReporting] = useState(false);
+    const [issueText, setIssueText] = useState('');
 
     // Get current user from localStorage
     const user = JSON.parse(localStorage.getItem('user')) || {};
@@ -41,9 +43,11 @@ const TechnicianJob = () => {
 
     const closeModal = () => {
         setSelectedJob(null);
+        setIsReporting(false);
+        setIssueText('');
     };
 
-    const updateJobStatus = async (jobId, newStatus) => {
+    const updateJobStatus = async (jobId, newStatus, additionalNote = '') => {
         setUpdating(true);
         try {
             const jobToUpdate = bookings.find(b => b.id === jobId);
@@ -56,19 +60,37 @@ const TechnicianJob = () => {
             const updated = {
                 ...jobToUpdate,
                 status: newStatus,
-                technicianId: jobToUpdate.technicianId || currentTechId
+                technicianId: jobToUpdate.technicianId || currentTechId,
+                description: additionalNote ? `${jobToUpdate.description}\n\n[ISSUE REPORTED]: ${additionalNote}` : jobToUpdate.description
             };
 
             await updateBooking(updated);
             
             if (selectedJob && selectedJob.id === jobId) {
-                setSelectedJob(prev => ({...prev, status: newStatus, technicianId: updated.technicianId}));
+                setSelectedJob(prev => ({
+                    ...prev, 
+                    status: newStatus, 
+                    technicianId: updated.technicianId,
+                    description: updated.description
+                }));
+            }
+            
+            if (newStatus === 'CANCELLED') {
+                closeModal();
             }
         } catch (error) {
             console.error("Failed to update status", error);
             alert("Warning: Could not update the status on the server. Please try again.");
         }
         setUpdating(false);
+    };
+
+    const handleReportIssue = async () => {
+        if (!issueText.trim()) {
+            alert("Please describe the issue.");
+            return;
+        }
+        await updateJobStatus(selectedJob.id, 'CANCELLED', issueText);
     };
 
 
@@ -107,10 +129,10 @@ const TechnicianJob = () => {
                             </div>
 
                             <h2 style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>{currentJob.serviceName}</h2>
-                            <div style={{ display: 'flex', gap: '0.5rem', color: 'var(--color-text-muted)', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', color: 'var(--color-text-muted)', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
                                 <span>📍 {currentJob.address || 'Downtown Branch'}</span>
-                                <span>•</span>
                                 <span>📅 {currentJob.date}</span>
+                                <span>📞 {currentJob.clientPhone || 'Not provided'}</span>
                             </div>
 
                             <div style={{ backgroundColor: 'var(--color-bg-app)', padding: '1.25rem', borderRadius: '8px', marginBottom: '2rem' }}>
@@ -274,6 +296,14 @@ const TechnicianJob = () => {
                                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--color-text-muted)', marginBottom: '0.25rem' }}>DATE</label>
                                 <div style={{ fontSize: '1.1rem', fontWeight: '600', color: 'var(--color-text-main)' }}>{selectedJob.date}</div>
                             </div>
+                            <div>
+                                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--color-text-muted)', marginBottom: '0.25rem' }}>PHONE</label>
+                                <div style={{ fontSize: '1.1rem', fontWeight: '600', color: 'var(--color-text-main)' }}>{selectedJob.clientPhone || 'Not provided'}</div>
+                            </div>
+                            <div>
+                                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--color-text-muted)', marginBottom: '0.25rem' }}>EMAIL</label>
+                                <div style={{ fontSize: '1.1rem', fontWeight: '600', color: 'var(--color-text-main)' }}>{selectedJob.clientEmail || 'Not provided'}</div>
+                            </div>
                             <div style={{ gridColumn: 'span 2' }}>
                                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--color-text-muted)', marginBottom: '0.25rem' }}>ADDRESS</label>
                                 <div style={{ fontSize: '1.1rem', fontWeight: '600', color: 'var(--color-text-main)' }}>{selectedJob.address || 'No address provided'}</div>
@@ -290,40 +320,79 @@ const TechnicianJob = () => {
                             </p>
                         </div>
 
-                        <div style={{ display: 'flex', gap: '1rem' }}>
-                            {['PENDING', 'SCHEDULED', 'ACCEPTED'].includes(selectedJob.status) ? (
+                        {isReporting ? (
+                            <div style={{ backgroundColor: 'rgba(239, 68, 68, 0.05)', padding: '1.5rem', borderRadius: '12px', border: '1px solid rgba(239, 68, 68, 0.2)', marginBottom: '2rem' }}>
+                                <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 'bold', color: '#ef4444', marginBottom: '0.75rem' }}>DESCRIBE THE ISSUE</label>
+                                <textarea 
+                                    value={issueText}
+                                    onChange={(e) => setIssueText(e.target.value)}
+                                    placeholder="Why can't this job be completed? (e.g., missing parts, client not home...)"
+                                    style={{
+                                        width: '100%', minHeight: '100px', padding: '0.75rem', borderRadius: '8px',
+                                        border: '1px solid #fca5a5', backgroundColor: 'white', fontFamily: 'inherit',
+                                        fontSize: '0.95rem', marginBottom: '1rem', outlineColor: '#ef4444'
+                                    }}
+                                />
+                                <div style={{ display: 'flex', gap: '1rem' }}>
+                                    <button 
+                                        disabled={updating}
+                                        onClick={handleReportIssue}
+                                        style={{
+                                        flex: 1, padding: '0.85rem', borderRadius: '8px',
+                                        backgroundColor: '#ef4444', color: 'white', border: 'none',
+                                        fontWeight: 'bold', cursor: updating ? 'not-allowed' : 'pointer'
+                                    }}>
+                                        {updating ? 'Reporting...' : 'Submit Cancellation Report'}
+                                    </button>
+                                    <button 
+                                        onClick={() => setIsReporting(false)}
+                                        style={{
+                                        flex: 1, padding: '0.85rem', borderRadius: '8px',
+                                        backgroundColor: 'transparent', color: 'var(--color-text-muted)', border: '1px solid var(--color-border)',
+                                        fontWeight: 'bold', cursor: 'pointer'
+                                    }}>
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        ) : (
+                            <div style={{ display: 'flex', gap: '1rem' }}>
+                                {['PENDING', 'SCHEDULED', 'ACCEPTED'].includes(selectedJob.status) ? (
+                                    <button 
+                                        disabled={updating}
+                                        onClick={() => updateJobStatus(selectedJob.id, 'IN_PROGRESS')}
+                                        style={{
+                                        flex: 1, padding: '1rem', borderRadius: '8px',
+                                        backgroundColor: '#3b82f6', color: 'white', border: 'none',
+                                        fontWeight: 'bold', cursor: updating ? 'not-allowed' : 'pointer',
+                                        opacity: updating ? 0.7 : 1
+                                    }}>
+                                        {updating ? 'Updating...' : (!selectedJob.technicianId ? 'Claim & Start' : 'Start Job')}
+                                    </button>
+                                ) : selectedJob.status !== 'COMPLETED' ? (
+                                    <button 
+                                        disabled={updating}
+                                        onClick={() => updateJobStatus(selectedJob.id, 'COMPLETED')}
+                                        style={{
+                                        flex: 1, padding: '1rem', borderRadius: '8px',
+                                        backgroundColor: '#10b981', color: 'white', border: 'none',
+                                        fontWeight: 'bold', cursor: updating ? 'not-allowed' : 'pointer',
+                                        opacity: updating ? 0.7 : 1
+                                    }}>
+                                        {updating ? 'Updating...' : 'Complete Job'}
+                                    </button>
+                                ) : null}
                                 <button 
-                                    disabled={updating}
-                                    onClick={() => updateJobStatus(selectedJob.id, 'IN_PROGRESS')}
+                                    onClick={() => setIsReporting(true)}
                                     style={{
                                     flex: 1, padding: '1rem', borderRadius: '8px',
-                                    backgroundColor: '#3b82f6', color: 'white', border: 'none',
-                                    fontWeight: 'bold', cursor: updating ? 'not-allowed' : 'pointer',
-                                    opacity: updating ? 0.7 : 1
+                                    border: '1px solid var(--color-border)', backgroundColor: 'var(--color-surface)',
+                                    color: 'var(--color-text-muted)', fontWeight: 'bold', cursor: 'pointer'
                                 }}>
-                                    {updating ? 'Updating...' : (!selectedJob.technicianId ? 'Claim & Start' : 'Start Job')}
+                                    Report Issue
                                 </button>
-                            ) : selectedJob.status !== 'COMPLETED' ? (
-                                <button 
-                                    disabled={updating}
-                                    onClick={() => updateJobStatus(selectedJob.id, 'COMPLETED')}
-                                    style={{
-                                    flex: 1, padding: '1rem', borderRadius: '8px',
-                                    backgroundColor: '#10b981', color: 'white', border: 'none',
-                                    fontWeight: 'bold', cursor: updating ? 'not-allowed' : 'pointer',
-                                    opacity: updating ? 0.7 : 1
-                                }}>
-                                    {updating ? 'Updating...' : 'Complete Job'}
-                                </button>
-                            ) : null}
-                            <button style={{
-                                flex: 1, padding: '1rem', borderRadius: '8px',
-                                border: '1px solid var(--color-border)', backgroundColor: 'var(--color-surface)',
-                                color: 'var(--color-text-muted)', fontWeight: 'bold', cursor: 'pointer'
-                            }}>
-                                Report Issue
-                            </button>
-                        </div>
+                            </div>
+                        )}
                     </div>
                 </div>
             )}
