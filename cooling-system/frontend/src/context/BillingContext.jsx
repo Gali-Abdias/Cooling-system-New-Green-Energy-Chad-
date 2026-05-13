@@ -75,12 +75,17 @@ export const BillingProvider = ({ children }) => {
         }
     };
 
+    const clearInvoices = async () => {
+        if (!window.confirm("CRITICAL: Are you sure you want to clear ALL billing records? This will empty the current report log.")) return;
+        setInvoices([]);
+    };
+
     const addInvoice = (invoice) => {
         setInvoices(prev => [...prev, invoice]);
     };
 
     return (
-        <BillingContext.Provider value={{ invoices, payInvoice, deleteInvoice, addInvoice, refreshInvoices: fetchInvoices }}>
+        <BillingContext.Provider value={{ invoices, payInvoice, deleteInvoice, clearInvoices, addInvoice, refreshInvoices: fetchInvoices }}>
             {children}
         </BillingContext.Provider>
     );
