@@ -1,12 +1,18 @@
 import React, { useMemo } from 'react';
 import { useServices } from '../context/ServiceContext';
 
+import logo from '../assets/logo.png';
+
 const TechnicianReport = () => {
     const { bookings } = useServices();
     const user = JSON.parse(localStorage.getItem('user')) || {};
     const currentTechId = user.id ? Number(user.id) : null;
 
     const [filter, setFilter] = React.useState('ALL'); // ALL, COMPLETED, ISSUE, PENDING
+
+    const handleDownload = () => {
+        window.print();
+    };
 
     // Filter jobs for this technician
     const completedJobs = useMemo(() => {
@@ -52,20 +58,60 @@ const TechnicianReport = () => {
                     <h1 style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>My Performance Report</h1>
                     <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem' }}>Detailed summary of your field activities and service metrics.</p>
                 </div>
-                {filter !== 'ALL' && (
+                <div style={{ display: 'flex', gap: '1rem' }} className="no-print">
+                    {filter !== 'ALL' && (
+                        <button 
+                            onClick={() => setFilter('ALL')}
+                            style={{
+                                padding: '0.6rem 1.2rem', borderRadius: '8px', border: '1px solid var(--color-border)',
+                                backgroundColor: 'var(--color-surface)', color: 'var(--color-text-main)',
+                                fontWeight: 'bold', cursor: 'pointer', fontSize: '0.9rem'
+                            }}>
+                            ← Show All Activity
+                        </button>
+                    )}
                     <button 
-                        onClick={() => setFilter('ALL')}
+                        onClick={handleDownload}
                         style={{
-                            padding: '0.6rem 1.2rem', borderRadius: '8px', border: '1px solid var(--color-border)',
-                            backgroundColor: 'var(--color-surface)', color: 'var(--color-text-main)',
-                            fontWeight: 'bold', cursor: 'pointer', fontSize: '0.9rem'
+                            padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none',
+                            backgroundColor: '#10b981', color: 'white',
+                            fontWeight: 'bold', cursor: 'pointer', fontSize: '0.9rem',
+                            display: 'flex', alignItems: 'center', gap: '0.5rem',
+                            boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.4)'
                         }}>
-                        ← Show All Activity
+                        Download Report (PDF)
                     </button>
-                )}
+                </div>
             </header>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
+            {/* Print Only Header */}
+            <div className="print-only" style={{ display: 'none', marginBottom: '2rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', color: '#6b7280', fontSize: '0.9rem', marginBottom: '2rem' }}>
+                    <span>Generated: {new Date().toLocaleString()}</span>
+                    <span>Total Jobs: {filteredActivity.length}</span>
+                </div>
+            </div>
+
+            <style>{`
+                @media print {
+                    body { 
+                        background: white !important; 
+                        color: black !important; 
+                        -webkit-print-color-adjust: exact !important;
+                        print-color-adjust: exact !important;
+                    }
+                    .no-print { display: none !important; }
+                    .print-only { display: block !important; }
+                    .report-container { box-shadow: none !important; border: none !important; padding: 0 !important; }
+                    main { padding: 0 !important; margin: 0 !important; }
+                    aside, nav, header:not(.print-only), .stat-cards { display: none !important; }
+                    table { width: 100% !important; border-collapse: collapse !important; }
+                    th, td { border: 1px solid #e5e7eb !important; }
+                    th { background-color: #f8f9fa !important; }
+                }
+            `}</style>
+
+            <div className="stat-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
                 {/* Stat Card: Completed */}
                 <div 
                     onClick={() => setFilter('COMPLETED')}
@@ -118,67 +164,78 @@ const TechnicianReport = () => {
                 </div>
             </div>
 
-            <div style={{ backgroundColor: 'var(--color-surface)', borderRadius: '20px', border: '1px solid var(--color-border)', padding: '2.5rem', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.05)' }}>
-                <h2 style={{ fontSize: '1.4rem', fontWeight: 'bold', color: 'var(--color-text-main)', marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    {filter === 'ALL' ? 'Activity & Service Log' : `${filter.charAt(0) + filter.slice(1).toLowerCase()} Activity Log`}
-                </h2>
+            <div className="report-container" style={{ backgroundColor: 'var(--color-surface)', borderRadius: '20px', border: '1px solid var(--color-border)', padding: '2rem', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.05)', overflowX: 'auto' }}>
+                <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+                    <h2 style={{ fontSize: '1.4rem', fontWeight: 'bold', color: 'var(--color-text-main)', margin: 0 }}>
+                        {filter === 'ALL' ? 'Activity & Service Log' : `${filter.charAt(0) + filter.slice(1).toLowerCase()} Activity Log`}
+                    </h2>
+                    <div style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', fontWeight: '600' }}>
+                        Total Records: {filteredActivity.length}
+                    </div>
+                </div>
                 
                 {filteredActivity.length === 0 ? (
                     <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--color-text-muted)' }}>
                         <p>No {filter !== 'ALL' ? filter.toLowerCase() : ''} activity found.</p>
-                        {filter !== 'ALL' && (
-                            <button onClick={() => setFilter('ALL')} style={{ marginTop: '1rem', background: 'none', border: 'none', color: '#3b82f6', cursor: 'pointer', textDecoration: 'underline' }}>
-                                View all activity instead
-                            </button>
-                        )}
                     </div>
                 ) : (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                        {filteredActivity.map(item => {
-                            const isIssue = item.description?.includes('[ISSUE REPORTED]');
-                            const statusColor = isIssue ? '#ef4444' : (item.status === 'COMPLETED' ? '#10b981' : '#3b82f6');
-                            
-                            return (
-                                <div key={item.id} style={{ 
-                                    display: 'flex', 
-                                    justifyContent: 'space-between', 
-                                    alignItems: 'center', 
-                                    padding: '1.5rem', 
-                                    backgroundColor: 'var(--color-bg-app)', 
-                                    borderRadius: '16px', 
-                                    border: '1px solid var(--color-border)', 
-                                    position: 'relative',
-                                    overflow: 'hidden'
-                                }}>
-                                    {/* Left Accent Bar */}
-                                    <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '6px', backgroundColor: statusColor }} />
-                                    
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', paddingLeft: '0.5rem' }}>
-                                        <div>
-                                            <div style={{ fontWeight: '800', color: 'var(--color-text-main)', fontSize: '1.1rem', marginBottom: '0.3rem' }}>{item.serviceName}</div>
-                                            <div style={{ display: 'flex', gap: '1rem', fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
-                                                <span><strong>ID:</strong> #{item.id}</span>
-                                                <span><strong>DATE:</strong> {item.date}</span>
-                                            </div>
-                                            <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', marginTop: '0.2rem' }}>
-                                                <strong>LOCATION:</strong> {item.address}
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div style={{ textAlign: 'right' }}>
-                                        <div style={{ 
-                                            fontSize: '0.7rem', fontWeight: '900', letterSpacing: '0.1em',
-                                            color: isIssue ? '#be123c' : (item.status === 'COMPLETED' ? '#065f46' : '#1e40af'),
-                                            backgroundColor: isIssue ? '#fff1f2' : (item.status === 'COMPLETED' ? '#dcfce7' : '#dbeafe'),
-                                            padding: '0.6rem 1.2rem', borderRadius: '12px', textTransform: 'uppercase'
-                                        }}>
-                                            {isIssue ? 'REPORTED ISSUE' : item.status}
-                                        </div>
-                                    </div>
-                                </div>
-                            );
-                        })}
-                    </div>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '800px' }}>
+                        <thead>
+                            <tr>
+                                <th style={{ border: '1px solid #e5e7eb', backgroundColor: '#f8f9fa', textAlign: 'left', padding: '1rem', color: '#374151', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Job ID</th>
+                                <th style={{ border: '1px solid #e5e7eb', backgroundColor: '#f8f9fa', textAlign: 'left', padding: '1rem', color: '#374151', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Client Name</th>
+                                <th style={{ border: '1px solid #e5e7eb', backgroundColor: '#f8f9fa', textAlign: 'left', padding: '1rem', color: '#374151', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Service Name</th>
+                                <th style={{ border: '1px solid #e5e7eb', backgroundColor: '#f8f9fa', textAlign: 'left', padding: '1rem', color: '#374151', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Date</th>
+                                <th style={{ border: '1px solid #e5e7eb', backgroundColor: '#f8f9fa', textAlign: 'left', padding: '1rem', color: '#374151', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {filteredActivity.map(item => {
+                                const isIssue = item.description?.includes('[ISSUE REPORTED]');
+                                
+                                let statusText = item.status;
+                                let statusColor = '#1e40af';
+                                let statusBg = '#dbeafe';
+                                
+                                if (isIssue) {
+                                    statusText = 'ISSUE';
+                                    statusColor = '#9b1c1c';
+                                    statusBg = '#fce8e8';
+                                } else if (item.status === 'COMPLETED') {
+                                    statusColor = '#065f46';
+                                    statusBg = '#dcfce7'; // green
+                                } else if (item.status === 'CANCELLED') {
+                                    statusColor = '#374151';
+                                    statusBg = '#f3f4f6'; // grey
+                                } else {
+                                    // PENDING/ASSIGNED etc. match the "ISSUED" yellow color from the example
+                                    statusColor = '#854d0e';
+                                    statusBg = '#fef08a'; // yellow
+                                }
+                                
+                                return (
+                                    <tr key={item.id} style={{ transition: 'background-color 0.2s' }}>
+                                        <td style={{ border: '1px solid #e5e7eb', padding: '1rem', color: '#4b5563', fontSize: '0.85rem' }}>#{item.id}</td>
+                                        <td style={{ border: '1px solid #e5e7eb', padding: '1rem', color: '#4b5563', fontSize: '0.85rem' }}>{item.clientName}</td>
+                                        <td style={{ border: '1px solid #e5e7eb', padding: '1rem', color: '#4b5563', fontSize: '0.85rem' }}>
+                                            <div>{item.serviceName}</div>
+                                        </td>
+                                        <td style={{ border: '1px solid #e5e7eb', padding: '1rem', color: '#4b5563', fontSize: '0.85rem' }}>{item.date}</td>
+                                        <td style={{ border: '1px solid #e5e7eb', padding: '1rem' }}>
+                                            <span style={{ 
+                                                fontSize: '0.7rem', fontWeight: 'bold',
+                                                color: statusColor, backgroundColor: statusBg,
+                                                padding: '0.4rem 0.8rem', borderRadius: '12px', textTransform: 'uppercase',
+                                                display: 'inline-block'
+                                            }}>
+                                                {statusText}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
                 )}
             </div>
         </div>
