@@ -9,6 +9,9 @@ const Finance = () => {
     const [selectedInvoice, setSelectedInvoice] = useState(null);
     const [showDownloadMenu, setShowDownloadMenu] = useState(false);
     const [selectedPeriod, setSelectedPeriod] = useState('all');
+    const [statusFilter, setStatusFilter] = useState('all');
+    const [startDate, setStartDate] = useState('');
+    const [endDate, setEndDate] = useState('');
 
     // Calculate totals for the main page
     const totalRevenue = invoices.reduce((acc, inv) => acc + (Number(inv.amount) || 0), 0);
@@ -29,28 +32,54 @@ const Finance = () => {
            if (ym) periodsSet.add(ym);
         });
         return Array.from(periodsSet).sort().reverse().map(ym => {
-           const [year, month] = ym.split('-');
-           const d = new Date(year, parseInt(month)-1, 1);
-           const localeStr = language === 'fr' ? 'fr-FR' : 'en-US';
-           return { val: ym, label: d.toLocaleDateString(localeStr, { month: 'long', year: 'numeric' }) };
+            const [year, month] = ym.split('-');
+            const d = new Date(year, parseInt(month)-1, 1);
+            const localeStr = language === 'fr' ? 'fr-FR' : 'en-US';
+            return { val: ym, label: d.toLocaleDateString(localeStr, { month: 'long', year: 'numeric' }) };
         });
     }, [invoices, language]);
 
     const getFilteredInvoices = () => {
-        if (selectedPeriod === 'all') return invoices;
-        return invoices.filter(i => getMonthYear(i.date) === selectedPeriod);
+        let filtered = invoices;
+        
+        // Filter by period
+        if (selectedPeriod === 'custom') {
+            if (startDate) {
+                const start = new Date(startDate);
+                start.setHours(0, 0, 0, 0);
+                filtered = filtered.filter(i => new Date(i.date) >= start);
+            }
+            if (endDate) {
+                const end = new Date(endDate);
+                end.setHours(23, 59, 59, 999);
+                filtered = filtered.filter(i => new Date(i.date) <= end);
+            }
+        } else if (selectedPeriod !== 'all') {
+            filtered = filtered.filter(i => getMonthYear(i.date) === selectedPeriod);
+        }
+        
+        // Filter by status
+        if (statusFilter === 'PAID') {
+            filtered = filtered.filter(i => i.status === 'PAID');
+        } else if (statusFilter === 'PENDING') {
+            filtered = filtered.filter(i => i.status !== 'PAID');
+        }
+        
+        return filtered;
     };
+
+    const filteredInvoicesList = getFilteredInvoices();
 
     const handleDownloadExcel = () => {
         setShowDownloadMenu(false);
-        const filteredInvoices = getFilteredInvoices();
+        const filteredData = getFilteredInvoices();
         
-        const fTotal = filteredInvoices.reduce((acc, inv) => acc + inv.amount, 0);
-        const fPaid = filteredInvoices.filter(inv => inv.status === 'PAID').reduce((acc, inv) => acc + inv.amount, 0);
-        const fPending = filteredInvoices.filter(inv => inv.status !== 'PAID').reduce((acc, inv) => acc + inv.amount, 0);
+        const fTotal = filteredData.reduce((acc, inv) => acc + inv.amount, 0);
+        const fPaid = filteredData.filter(inv => inv.status === 'PAID').reduce((acc, inv) => acc + inv.amount, 0);
+        const fPending = filteredData.filter(inv => inv.status !== 'PAID').reduce((acc, inv) => acc + inv.amount, 0);
 
         const headers = ['Invoice ID', 'Client Name', 'Service Name', 'Date Issued', 'Due Date', 'Amount', 'Status'];
-        const rows = filteredInvoices.map(inv => [
+        const rows = filteredData.map(inv => [
             inv.id || '',
             `"${inv.client?.name || ''}"`,
             `"${inv.serviceName || ''}"`,
@@ -78,7 +107,10 @@ const Finance = () => {
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.setAttribute('href', url);
-        const reportName = selectedPeriod === 'all' ? 'All_Time' : selectedPeriod;
+        
+        let reportName = selectedPeriod === 'all' ? 'All_Time' : selectedPeriod;
+        if (selectedPeriod === 'custom') reportName = `${startDate}_to_${endDate}`;
+        
         link.setAttribute('download', `finance_report_${reportName}_${new Date().toISOString().split('T')[0]}.csv`);
         link.style.visibility = 'hidden';
         document.body.appendChild(link);
@@ -88,19 +120,24 @@ const Finance = () => {
 
     const handleDownloadPDF = () => {
         setShowDownloadMenu(false);
-        const filteredInvoices = getFilteredInvoices();
+        const filteredData = getFilteredInvoices();
         
-        const fTotal = filteredInvoices.reduce((acc, inv) => acc + inv.amount, 0);
-        const fPaid = filteredInvoices.filter(inv => inv.status === 'PAID').reduce((acc, inv) => acc + inv.amount, 0);
-        const fPending = filteredInvoices.filter(inv => inv.status !== 'PAID').reduce((acc, inv) => acc + inv.amount, 0);
+        const fTotal = filteredData.reduce((acc, inv) => acc + inv.amount, 0);
+        const fPaid = filteredData.filter(inv => inv.status === 'PAID').reduce((acc, inv) => acc + inv.amount, 0);
+        const fPending = filteredData.filter(inv => inv.status !== 'PAID').reduce((acc, inv) => acc + inv.amount, 0);
 
         const printWindow = window.open('', '_blank');
         const logoUrl = window.location.origin + logoImg;
         
         let reportSubtitle = selectedPeriod === 'all' ? 'All Time' : selectedPeriod;
-        if (selectedPeriod !== 'all') {
+        if (selectedPeriod === 'custom') {
+            reportSubtitle = `From ${startDate || 'Start'} to ${endDate || 'End'}`;
+        } else if (selectedPeriod !== 'all') {
             reportSubtitle = uniquePeriods.find(p => p.val === selectedPeriod)?.label || reportSubtitle;
         }
+
+        const loggedInUser = JSON.parse(localStorage.getItem('user') || '{}');
+        const generatorName = loggedInUser.name || loggedInUser.username || 'System Administrator';
 
         const htmlContent = `
             <!DOCTYPE html>
@@ -150,8 +187,8 @@ const Finance = () => {
                         <h1 class="report-title">Financial & Revenue Report</h1>
                         <h2 class="report-subtitle">Period: ${reportSubtitle}</h2>
                         <div class="report-meta">
-                            <span>Generated: ${new Date().toLocaleString()}</span>
-                            <span>Total Invoices: ${filteredInvoices.length}</span>
+                            <span>Date: ${new Date().toLocaleString()}</span>
+                            <span>Total Invoices: ${filteredData.length}</span>
                         </div>
                     </div>
 
@@ -167,7 +204,7 @@ const Finance = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            ${filteredInvoices.map(inv => {
+                            ${filteredData.map(inv => {
                                 const statusColor = inv.status === 'PAID' ? 'background-color: #dcfce7; color: #166534;' : (inv.status === 'ISSUED' ? 'background-color: #fef9c3; color: #854d0e;' : 'background-color: #f3f4f6; color: #374151;');
                                 return `
                                 <tr>
@@ -201,6 +238,7 @@ const Finance = () => {
                     </div>
 
                     <div class="footer">
+                        <div style="font-weight: 600; margin-bottom: 5px; color: #4b5563;">Generated by: ${generatorName}</div>
                         &copy; ${new Date().getFullYear()} New Green Energy Chad. This document is strictly confidential and generated for internal use only.
                     </div>
                 </body>
@@ -243,20 +281,46 @@ const Finance = () => {
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: '2px', transform: showDownloadMenu ? 'rotate(180deg)' : 'rotate(0)' }}><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     {showDownloadMenu && (
-                        <div style={{ position: 'absolute', top: '100%', right: 0, marginTop: '0.5rem', backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '6px', boxShadow: 'var(--shadow-md)', zIndex: 100, minWidth: '220px', overflow: 'hidden' }}>
+                        <div style={{ position: 'absolute', top: '100%', right: 0, marginTop: '0.5rem', backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '6px', boxShadow: 'var(--shadow-lg)', zIndex: 100, minWidth: '260px', overflow: 'hidden' }}>
                             
-                            <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)' }}>
-                                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: '600', color: 'var(--color-text-muted)', marginBottom: '0.25rem' }}>FILTER PERIOD</label>
+                            <div style={{ padding: '1rem', borderBottom: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)' }}>
+                                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: '800', color: 'var(--color-text-muted)', marginBottom: '0.5rem', textTransform: 'uppercase' }}>Filter Period</label>
                                 <select 
                                     value={selectedPeriod}
                                     onChange={(e) => setSelectedPeriod(e.target.value)}
-                                    style={{ width: '100%', padding: '0.4rem', borderRadius: '4px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-surface)', color: 'var(--color-text-main)', fontSize: '0.85rem' }}
+                                    style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-surface)', color: 'var(--color-text-main)', fontSize: '0.85rem', marginBottom: '0.75rem' }}
                                 >
                                     <option value="all">{t('finance_page.download_all_time') || 'All Time'}</option>
-                                    {uniquePeriods.map(p => (
-                                        <option key={p.val} value={p.val}>{p.label}</option>
-                                    ))}
+                                    <option value="custom">Custom Date Range</option>
+                                    <optgroup label="Months">
+                                        {uniquePeriods.map(p => (
+                                            <option key={p.val} value={p.val}>{p.label}</option>
+                                        ))}
+                                    </optgroup>
                                 </select>
+
+                                {selectedPeriod === 'custom' && (
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '0.5rem', backgroundColor: 'rgba(0,0,0,0.05)', borderRadius: '6px' }}>
+                                        <div>
+                                            <label style={{ display: 'block', fontSize: '0.7rem', color: 'var(--color-text-muted)', marginBottom: '0.2rem' }}>FROM</label>
+                                            <input 
+                                                type="date" 
+                                                value={startDate}
+                                                onChange={(e) => setStartDate(e.target.value)}
+                                                style={{ width: '100%', padding: '0.4rem', border: '1px solid var(--color-border)', borderRadius: '4px', fontSize: '0.8rem', backgroundColor: 'var(--color-surface)', color: 'var(--color-text-main)' }}
+                                            />
+                                        </div>
+                                        <div>
+                                            <label style={{ display: 'block', fontSize: '0.7rem', color: 'var(--color-text-muted)', marginBottom: '0.2rem' }}>TO</label>
+                                            <input 
+                                                type="date" 
+                                                value={endDate}
+                                                onChange={(e) => setEndDate(e.target.value)}
+                                                style={{ width: '100%', padding: '0.4rem', border: '1px solid var(--color-border)', borderRadius: '4px', fontSize: '0.8rem', backgroundColor: 'var(--color-surface)', color: 'var(--color-text-main)' }}
+                                            />
+                                        </div>
+                                    </div>
+                                )}
                             </div>
 
                             <div 
@@ -282,24 +346,60 @@ const Finance = () => {
                 </div>
             </div>
 
-            {/* Stats Cards */}
+            {/* Stats Cards - Now Interactive */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
-                <div className="card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-border)', boxShadow: 'var(--shadow-sm)', borderRadius: '12px' }}>
+                <div 
+                    onClick={() => setStatusFilter('all')}
+                    className="card" 
+                    style={{ 
+                        padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', 
+                        backgroundColor: 'var(--color-surface)', borderColor: statusFilter === 'all' ? 'var(--color-primary)' : 'var(--color-border)', 
+                        borderWidth: statusFilter === 'all' ? '2px' : '1px',
+                        boxShadow: statusFilter === 'all' ? '0 0 15px rgba(26, 90, 195, 0.2)' : 'var(--shadow-sm)', 
+                        borderRadius: '12px', cursor: 'pointer', transition: 'all 0.2s',
+                        transform: statusFilter === 'all' ? 'translateY(-3px)' : 'none'
+                    }}
+                >
                     <span style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', fontWeight: '500' }}>{t('finance_page.total_revenue') || 'Total Revenue'}</span>
                     <span style={{ fontSize: '1.8rem', fontWeight: 'bold', color: 'var(--color-text-main)' }}>XAF {totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                 </div>
-                <div className="card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-border)', boxShadow: 'var(--shadow-sm)', borderRadius: '12px' }}>
+                <div 
+                    onClick={() => setStatusFilter('PAID')}
+                    className="card" 
+                    style={{ 
+                        padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', 
+                        backgroundColor: 'var(--color-surface)', borderColor: statusFilter === 'PAID' ? '#16a34a' : 'var(--color-border)', 
+                        borderWidth: statusFilter === 'PAID' ? '2px' : '1px',
+                        boxShadow: statusFilter === 'PAID' ? '0 0 15px rgba(22, 163, 74, 0.2)' : 'var(--shadow-sm)', 
+                        borderRadius: '12px', cursor: 'pointer', transition: 'all 0.2s',
+                        transform: statusFilter === 'PAID' ? 'translateY(-3px)' : 'none'
+                    }}
+                >
                     <span style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', fontWeight: '500' }}>{t('finance_page.collected') || 'Collected (Paid)'}</span>
                     <span style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#16a34a' }}>XAF {paidRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                 </div>
-                <div className="card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-border)', boxShadow: 'var(--shadow-sm)', borderRadius: '12px' }}>
+                <div 
+                    onClick={() => setStatusFilter('PENDING')}
+                    className="card" 
+                    style={{ 
+                        padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', 
+                        backgroundColor: 'var(--color-surface)', borderColor: statusFilter === 'PENDING' ? '#ea580c' : 'var(--color-border)', 
+                        borderWidth: statusFilter === 'PENDING' ? '2px' : '1px',
+                        boxShadow: statusFilter === 'PENDING' ? '0 0 15px rgba(234, 88, 12, 0.2)' : 'var(--shadow-sm)', 
+                        borderRadius: '12px', cursor: 'pointer', transition: 'all 0.2s',
+                        transform: statusFilter === 'PENDING' ? 'translateY(-3px)' : 'none'
+                    }}
+                >
                     <span style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', fontWeight: '500' }}>{t('finance_page.pending') || 'Pending (Unpaid)'}</span>
                     <span style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#ea580c' }}>XAF {pendingRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                 </div>
             </div>
 
             <div className="card" style={{ backgroundColor: 'var(--color-surface)', borderRadius: '12px', border: '1px solid var(--color-border)', overflow: 'hidden' }}>
-                <h3 style={{ padding: '1rem 1.5rem', borderBottom: '1px solid var(--color-border)', margin: 0, color: 'var(--color-text-main)' }}>{t('finance_page.all_invoices') || 'All Invoices'}</h3>
+                <h3 style={{ padding: '1rem 1.5rem', borderBottom: '1px solid var(--color-border)', margin: 0, color: 'var(--color-text-main)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span>{statusFilter === 'all' ? (t('finance_page.all_invoices') || 'All Invoices') : statusFilter === 'PAID' ? 'Paid Invoices' : 'Pending Invoices'}</span>
+                    <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{filteredInvoicesList.length} Records</span>
+                </h3>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                     <thead style={{ backgroundColor: 'var(--color-bg-app)' }}>
                         <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--color-border)' }}>
@@ -312,7 +412,7 @@ const Finance = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        {invoices.map(inv => (
+                        {filteredInvoicesList.map(inv => (
                             <tr key={inv.id} style={{ borderBottom: '1px solid var(--color-border)', transition: 'background-color 0.2s' }} onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'var(--color-bg-app)'} onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
                                 <td style={{ padding: '1rem 1.5rem', color: 'var(--color-text-main)', fontWeight: '500' }}>{inv.client?.name}</td>
                                 <td style={{ padding: '1rem', color: 'var(--color-text-main)' }}>{inv.serviceName}</td>
