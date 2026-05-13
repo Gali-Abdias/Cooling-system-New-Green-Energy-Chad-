@@ -93,9 +93,27 @@ const TechnicianReport = () => {
             </div>
 
             <style>{`
+                .report-table th {
+                    background-color: var(--color-bg-app);
+                    color: var(--color-text-muted);
+                    border: 1px solid var(--color-border);
+                }
+                .report-table td {
+                    color: var(--color-text-main);
+                    border: 1px solid var(--color-border);
+                }
+                
                 @media print {
-                    body { 
+                    :root {
+                        --color-bg-app: #ffffff !important;
+                        --color-surface: #ffffff !important;
+                        --color-text-main: #000000 !important;
+                        --color-text-muted: #4b5563 !important;
+                        --color-border: #e5e7eb !important;
+                    }
+                    body, html, .report-container { 
                         background: white !important; 
+                        background-color: white !important;
                         color: black !important; 
                         -webkit-print-color-adjust: exact !important;
                         print-color-adjust: exact !important;
@@ -103,13 +121,16 @@ const TechnicianReport = () => {
                     .no-print { display: none !important; }
                     .print-only { display: block !important; }
                     .report-container { box-shadow: none !important; border: none !important; padding: 0 !important; }
-                    main { padding: 0 !important; margin: 0 !important; }
+                    main { padding: 0 !important; margin: 0 !important; background: white !important; }
                     aside, nav, header:not(.print-only), .stat-cards { display: none !important; }
-                    table { width: 100% !important; border-collapse: collapse !important; }
-                    th, td { border: 1px solid #e5e7eb !important; }
-                    th { background-color: #f8f9fa !important; }
+                    
+                    .report-table { width: 100% !important; border-collapse: collapse !important; background-color: white !important; }
+                    .report-table th, .report-table td { border: 1px solid #e5e7eb !important; }
+                    .report-table th { background-color: #f8f9fa !important; color: #374151 !important; }
+                    .report-table td { color: #4b5563 !important; background-color: white !important; }
                 }
             `}</style>
+
 
             <div className="stat-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
                 {/* Stat Card: Completed */}
@@ -179,14 +200,14 @@ const TechnicianReport = () => {
                         <p>No {filter !== 'ALL' ? filter.toLowerCase() : ''} activity found.</p>
                     </div>
                 ) : (
-                    <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '800px' }}>
+                    <table className="report-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: '800px' }}>
                         <thead>
                             <tr>
-                                <th style={{ border: '1px solid #e5e7eb', backgroundColor: '#f8f9fa', textAlign: 'left', padding: '1rem', color: '#374151', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Job ID</th>
-                                <th style={{ border: '1px solid #e5e7eb', backgroundColor: '#f8f9fa', textAlign: 'left', padding: '1rem', color: '#374151', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Client Name</th>
-                                <th style={{ border: '1px solid #e5e7eb', backgroundColor: '#f8f9fa', textAlign: 'left', padding: '1rem', color: '#374151', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Service Name</th>
-                                <th style={{ border: '1px solid #e5e7eb', backgroundColor: '#f8f9fa', textAlign: 'left', padding: '1rem', color: '#374151', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Date</th>
-                                <th style={{ border: '1px solid #e5e7eb', backgroundColor: '#f8f9fa', textAlign: 'left', padding: '1rem', color: '#374151', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Status</th>
+                                <th style={{ textAlign: 'left', padding: '1rem', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Job ID</th>
+                                <th style={{ textAlign: 'left', padding: '1rem', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Client Name</th>
+                                <th style={{ textAlign: 'left', padding: '1rem', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Service Name</th>
+                                <th style={{ textAlign: 'left', padding: '1rem', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Date</th>
+                                <th style={{ textAlign: 'left', padding: '1rem', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Status</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -215,13 +236,13 @@ const TechnicianReport = () => {
                                 
                                 return (
                                     <tr key={item.id} style={{ transition: 'background-color 0.2s' }}>
-                                        <td style={{ border: '1px solid #e5e7eb', padding: '1rem', color: '#4b5563', fontSize: '0.85rem' }}>#{item.id}</td>
-                                        <td style={{ border: '1px solid #e5e7eb', padding: '1rem', color: '#4b5563', fontSize: '0.85rem' }}>{item.clientName}</td>
-                                        <td style={{ border: '1px solid #e5e7eb', padding: '1rem', color: '#4b5563', fontSize: '0.85rem' }}>
+                                        <td style={{ padding: '1.25rem 1rem', fontSize: '0.9rem' }}>#{item.id}</td>
+                                        <td style={{ padding: '1.25rem 1rem', fontSize: '0.9rem' }}>{item.clientName}</td>
+                                        <td style={{ padding: '1.25rem 1rem', fontSize: '0.9rem' }}>
                                             <div>{item.serviceName}</div>
                                         </td>
-                                        <td style={{ border: '1px solid #e5e7eb', padding: '1rem', color: '#4b5563', fontSize: '0.85rem' }}>{item.date}</td>
-                                        <td style={{ border: '1px solid #e5e7eb', padding: '1rem' }}>
+                                        <td style={{ padding: '1.25rem 1rem', fontSize: '0.9rem' }}>{item.date}</td>
+                                        <td style={{ padding: '1.25rem 1rem' }}>
                                             <span style={{ 
                                                 fontSize: '0.7rem', fontWeight: 'bold',
                                                 color: statusColor, backgroundColor: statusBg,
@@ -237,6 +258,13 @@ const TechnicianReport = () => {
                         </tbody>
                     </table>
                 )}
+                
+                {/* Print Only Footer */}
+                <div className="print-only" style={{ display: 'none', marginTop: '3rem', textAlign: 'right', borderTop: '1px solid #eee', paddingTop: '1rem' }}>
+                    <p style={{ color: '#6b7280', fontSize: '0.9rem', fontStyle: 'italic' }}>
+                        Generated by {user.fullName || user.username}
+                    </p>
+                </div>
             </div>
         </div>
     );

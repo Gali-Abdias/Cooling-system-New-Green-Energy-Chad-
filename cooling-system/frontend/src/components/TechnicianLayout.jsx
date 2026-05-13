@@ -192,7 +192,7 @@ const TechnicianLayout = () => {
             {/* Main Content */}
             <main style={{ flex: 1, padding: isMobile ? '1rem' : '2rem', paddingBottom: isMobile ? '80px' : '2rem', display: 'flex', flexDirection: 'column' }}>
                 {!isMobile && (
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginBottom: '1.5rem' }}>
+                    <div className="no-print" style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginBottom: '1.5rem' }}>
                         <button onClick={toggleLanguage} className="btn" style={{
                             backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '6px',
                             padding: '0.3rem 0.8rem', color: 'var(--color-text-main)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer'
