@@ -330,7 +330,8 @@ const TechnicianJob = () => {
                                     style={{
                                         width: '100%', minHeight: '100px', padding: '0.75rem', borderRadius: '8px',
                                         border: '1px solid #fca5a5', backgroundColor: 'white', fontFamily: 'inherit',
-                                        fontSize: '0.95rem', marginBottom: '1rem', outlineColor: '#ef4444'
+                                        fontSize: '0.95rem', marginBottom: '1rem', outlineColor: '#ef4444',
+                                        color: '#1f2937'
                                     }}
                                 />
                                 <div style={{ display: 'flex', gap: '1rem' }}>
