@@ -55,6 +55,8 @@ export const ServiceProvider = ({ children }) => {
                         price: displayPrice,
                         notes: item.title, // or description
                         clientName: item.client ? item.client.name : 'Unknown Client',
+                        clientPhone: item.client ? item.client.phone : 'Not provided',
+                        clientEmail: item.client ? item.client.email : 'Not provided',
                         address: item.location || (item.client && item.client.address ? item.client.address : 'No Address'),
                         description: item.description || '',
                         technicianId: item.technician ? item.technician.id : null,
