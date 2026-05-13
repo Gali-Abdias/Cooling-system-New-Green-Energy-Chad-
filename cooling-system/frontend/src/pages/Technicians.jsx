@@ -120,6 +120,55 @@ const Technicians = () => {
                             </div>
                         </div>
 
+                        {/* Reported Issues Section */}
+                        {(() => {
+                            const reportedIssues = bookings.filter(b => 
+                                Number(b.technicianId) === tech.id && 
+                                b.description && b.description.includes('[ISSUE REPORTED]')
+                            );
+                            
+                            if (reportedIssues.length === 0) return null;
+
+                            return (
+                                <div style={{ 
+                                    marginTop: '0.5rem', 
+                                    padding: '0.75rem', 
+                                    backgroundColor: '#fff1f2', 
+                                    borderRadius: '8px', 
+                                    border: '1px solid #fecdd3'
+                                }}>
+                                    <div style={{ 
+                                        fontSize: '0.7rem', 
+                                        fontWeight: '800', 
+                                        color: '#be123c', 
+                                        textTransform: 'uppercase', 
+                                        letterSpacing: '0.05em',
+                                        marginBottom: '0.5rem',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '0.4rem'
+                                    }}>
+                                        ⚠️ {reportedIssues.length} Reported Issue{reportedIssues.length > 1 ? 's' : ''}
+                                    </div>
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                                        {reportedIssues.slice(0, 2).map(issue => {
+                                            const issueText = issue.description.split('[ISSUE REPORTED]:')[1]?.trim() || 'No details';
+                                            return (
+                                                <div key={issue.id} style={{ fontSize: '0.75rem', color: '#881337', lineHeight: '1.4' }}>
+                                                    <span style={{ fontWeight: '700' }}>• {issue.serviceName}:</span> {issueText}
+                                                </div>
+                                            );
+                                        })}
+                                        {reportedIssues.length > 2 && (
+                                            <div style={{ fontSize: '0.7rem', color: '#be123c', fontStyle: 'italic' }}>
+                                                +{reportedIssues.length - 2} more issues...
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            );
+                        })()}
+
                         <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1.5rem' }}>
                             <button
                                 onClick={() => handleViewPerformance(tech)}
