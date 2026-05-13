@@ -29,6 +29,7 @@ import TechnicianLayout from './components/TechnicianLayout';
 import TechnicianNotifications from './pages/TechnicianNotifications';
 import TechnicianJob from './pages/TechnicianJob';
 import TechnicianProfile from './pages/TechnicianProfile';
+import TechnicianReport from './pages/TechnicianReport';
 
 import AdminSettings from './pages/AdminSettings';
 
@@ -123,6 +124,7 @@ function App() {
             <Route path="/technician" element={<MaintenanceGuard><TechnicianLayout /></MaintenanceGuard>}>
               <Route index element={<TechnicianNotifications />} />
               <Route path="job" element={<TechnicianJob />} />
+              <Route path="report" element={<TechnicianReport />} />
               <Route path="profile" element={<TechnicianProfile />} />
             </Route>
           </Route>
