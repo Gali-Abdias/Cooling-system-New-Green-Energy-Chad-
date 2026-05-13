@@ -106,8 +106,19 @@ const Billing = () => {
                             {showDownloadMenu && (
                                 <div style={{ position: 'absolute', top: '100%', right: 0, marginTop: '0.5rem', backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '10px', boxShadow: 'var(--shadow-lg)', zIndex: 100, minWidth: '280px', overflow: 'hidden' }}>
                                     <div style={{ padding: '1.25rem' }}>
-                                        <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: '800', color: 'var(--color-text-muted)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Filter by Period</label>
-                                        
+                                        <button 
+                                            onClick={() => { setStartDate(''); setEndDate(''); setTimeout(handleDownloadReport, 100); }}
+                                            style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--color-primary)', backgroundColor: 'transparent', color: 'var(--color-primary)', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', marginBottom: '1.25rem' }}
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                            Download All Time
+                                        </button>
+
+                                        <div style={{ position: 'relative', textAlign: 'center', marginBottom: '1.25rem' }}>
+                                            <hr style={{ border: 'none', borderTop: '1px solid var(--color-border)' }} />
+                                            <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', backgroundColor: 'var(--color-surface)', padding: '0 0.5rem', fontSize: '0.65rem', color: 'var(--color-text-muted)', fontWeight: 'bold', textTransform: 'uppercase' }}>OR CUSTOM RANGE</span>
+                                        </div>
+
                                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
                                             <div>
                                                 <label style={{ display: 'block', fontSize: '0.7rem', color: 'var(--color-text-muted)', marginBottom: '0.3rem', fontWeight: 'bold' }}>FROM</label>
@@ -133,7 +144,7 @@ const Billing = () => {
                                             onClick={handleDownloadReport}
                                             style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: 'none', backgroundColor: '#10b981', color: 'white', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
                                         >
-                                            Generate PDF Report
+                                            Generate for Selected Range
                                         </button>
                                         
                                         { (startDate || endDate) && (
@@ -141,7 +152,7 @@ const Billing = () => {
                                                 onClick={() => { setStartDate(''); setEndDate(''); }}
                                                 style={{ width: '100%', marginTop: '0.5rem', padding: '0.5rem', border: 'none', background: 'transparent', color: '#ef4444', fontSize: '0.8rem', cursor: 'pointer', fontWeight: '600' }}
                                             >
-                                                Clear Date Filter
+                                                Reset to All Time
                                             </button>
                                         ) }
                                     </div>
