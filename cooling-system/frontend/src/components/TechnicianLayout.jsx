@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Wrench, User, LogOut, Moon, Sun, Globe } from 'lucide-react';
+import { LayoutDashboard, Wrench, User, LogOut, Moon, Sun, Globe, FileText } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -19,6 +19,7 @@ const TechnicianLayout = () => {
     const navItems = [
         { path: '/technician', label: t('nav.dashboard'), icon: <LayoutDashboard size={20} /> },
         { path: '/technician/job', label: t('nav.interventions'), icon: <Wrench size={20} /> },
+        { path: '/technician/report', label: 'Reports', icon: <FileText size={20} /> },
         { path: '/technician/profile', label: t('nav.settings'), icon: <User size={20} /> },
     ];
 
