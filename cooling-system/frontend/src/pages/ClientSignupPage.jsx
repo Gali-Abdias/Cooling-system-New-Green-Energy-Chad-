@@ -52,69 +52,63 @@ const ClientSignupPage = () => {
     };
 
     return (
-        <div style={{
-            display: 'flex',
-            height: '100vh',
-            width: '100vw',
-            fontFamily: 'var(--font-sans)',
-            backgroundImage: `url(${loginBg})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            alignItems: 'center',
-            justifyContent: 'flex-end',
-            paddingRight: '10vw',
-            position: 'relative'
-        }}>
+        <div className="auth-wrapper" style={{ backgroundImage: `url(${loginBg})` }}>
+            <div className="auth-overlay" />
 
-            <div style={{
-                width: '100%',
-                maxWidth: '450px',
-                backgroundColor: 'var(--color-surface)', /* Use surface color */
-                padding: '2rem',
-                borderRadius: '1rem',
-                boxShadow: 'var(--shadow-lg)',
-                zIndex: 2,
-                margin: '1rem',
-                height: '90vh',
-                overflowY: 'auto' // Scroll if content is too long
-            }}>
+            {/* Back to Login Link */}
+            <Link to="/login" className="auth-back-btn">
+                <span>←</span> Back to Login
+            </Link>
+
+            <div className="auth-card">
                 <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-                    <img src={logo} alt="Logo" style={{ height: '60px', marginBottom: '1rem' }} />
+                    <div style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: 'white',
+                        padding: '0.4rem 0.8rem',
+                        borderRadius: '0.75rem',
+                        marginBottom: '1rem',
+                        boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+                    }}>
+                        <img src={logo} alt="Logo" style={{ height: '52px', objectFit: 'contain' }} />
+                    </div>
                     <h2 style={{ fontSize: '1.75rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '0.25rem' }}>
                         Create Account
                     </h2>
-                    <p style={{ color: 'var(--color-text-muted)' }}>Join us today</p>
+                    <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>Join us today</p>
                 </div>
 
                 <form onSubmit={handleSubmit} autoComplete="off">
                     <div style={{ marginBottom: '1rem' }}>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Full Name</label>
+                        <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Full Name</label>
                         <input type="text" name="userName" placeholder="Enter your full name" value={formData.userName} onChange={handleChange} required
                             style={{ width: '100%', padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', outline: 'none' }} />
                     </div>
 
                     <div style={{ marginBottom: '1rem' }}>
-                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Email Address</label>
+                        <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Email Address</label>
                         <input type="email" name="email" placeholder="name@company.com" value={formData.email} onChange={handleChange} required autoComplete="off"
                             style={{ width: '100%', padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', outline: 'none' }} />
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+                    <div className="auth-grid-2">
                         <div>
-                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Phone</label>
+                            <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Phone</label>
                             <input type="tel" name="phone" placeholder="+1 (555)..." value={formData.phone} onChange={handleChange}
                                 style={{ width: '100%', padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', outline: 'none' }} />
                         </div>
                         <div>
-                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Address</label>
+                            <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Address</label>
                             <input type="text" name="address" placeholder="City, St" value={formData.address} onChange={handleChange} required
                                 style={{ width: '100%', padding: '0.75rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', outline: 'none' }} />
                         </div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
+                    <div className="auth-grid-2" style={{ marginBottom: '1.25rem' }}>
                         <div>
-                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Password</label>
+                            <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Password</label>
                             <div style={{ position: 'relative' }}>
                                 <input type={showPassword ? "text" : "password"} name="password" placeholder="******" value={formData.password} onChange={handleChange} required autoComplete="new-password"
                                     style={{ width: '100%', padding: '0.75rem', paddingRight: '2.5rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', outline: 'none' }} />
@@ -124,7 +118,7 @@ const ClientSignupPage = () => {
                             </div>
                         </div>
                         <div>
-                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Confirm</label>
+                            <label style={{ display: 'block', marginBottom: '0.4rem', fontWeight: '500', color: 'var(--color-text-main)' }}>Confirm</label>
                             <div style={{ position: 'relative' }}>
                                 <input type={showConfirmPassword ? "text" : "password"} name="confirmPassword" placeholder="******" value={formData.confirmPassword} onChange={handleChange} required
                                     style={{ width: '100%', padding: '0.75rem', paddingRight: '2.5rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg-app)', color: 'var(--color-text-main)', outline: 'none' }} />
@@ -135,7 +129,7 @@ const ClientSignupPage = () => {
                         </div>
                     </div>
 
-                    <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '0.8rem', fontSize: '1.1rem', borderRadius: 'var(--radius-md)' }}>
+                    <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '0.85rem', fontSize: '1.05rem', fontWeight: '600', borderRadius: 'var(--radius-md)' }}>
                         Sign Up
                     </button>
                 </form>
