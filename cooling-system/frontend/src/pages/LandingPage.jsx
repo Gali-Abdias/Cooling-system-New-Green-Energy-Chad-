@@ -71,6 +71,13 @@ const LandingPage = () => {
     const { language, toggleLanguage, t } = useLanguage();
     const { theme, toggleTheme } = useTheme();
     const [page, setPage] = useState('home');
+    const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+    useEffect(() => {
+        const handleResize = () => setIsMobile(window.innerWidth < 768);
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     // Contact form state
     const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
@@ -130,30 +137,43 @@ const LandingPage = () => {
 
             {/* ── Nav ── */}
             <nav style={{
-                display: 'grid', gridTemplateColumns: '1fr auto 1fr',
-                alignItems: 'center', padding: '1rem 2rem',
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                padding: isMobile ? '0.75rem 1rem' : '1rem 2rem',
                 backgroundColor: 'var(--color-surface)',
                 boxShadow: '0 2px 10px rgba(0,0,0,0.07)',
-                position: 'sticky', top: 0, zIndex: 50
+                position: 'sticky', top: 0, zIndex: 50,
+                gap: '0.75rem'
             }}>
                 {/* Brand */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer' }} onClick={() => setPage('home')}>
-                    <img src={logo} alt="Logo" style={{ height: '38px' }} />
-                    <span style={{ fontSize: '1.1rem', fontWeight: '700', color: 'var(--color-primary)', whiteSpace: 'nowrap' }}>
+                    <img src={logo} alt="Logo" style={{ height: isMobile ? '32px' : '38px' }} />
+                    <span style={{ fontSize: isMobile ? '0.95rem' : '1.1rem', fontWeight: '700', color: 'var(--color-primary)', whiteSpace: 'nowrap' }}>
                         New Green Energy Chad
                     </span>
                 </div>
 
                 {/* Center links */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.25rem',
+                    order: isMobile ? 3 : 2,
+                    width: isMobile ? '100%' : 'auto',
+                    overflowX: isMobile ? 'auto' : 'visible',
+                    paddingBottom: isMobile ? '0.25rem' : '0'
+                }}>
                     {navLinks.map(link => (
                         <button key={link.key} onClick={() => setPage(link.key)} style={{
                             background: 'none', border: 'none', cursor: 'pointer',
-                            padding: '0.5rem 1rem', borderRadius: '8px',
+                            padding: isMobile ? '0.4rem 0.65rem' : '0.5rem 1rem', borderRadius: '8px',
                             fontWeight: page === link.key ? '700' : '500',
-                            fontSize: '0.95rem',
+                            fontSize: isMobile ? '0.85rem' : '0.95rem',
                             color: page === link.key ? 'var(--color-primary)' : 'var(--color-text-muted)',
                             borderBottom: page === link.key ? '2px solid var(--color-primary)' : '2px solid transparent',
+                            whiteSpace: 'nowrap',
                             transition: 'all 0.15s'
                         }}>
                             {link.label}
@@ -162,48 +182,48 @@ const LandingPage = () => {
                 </div>
 
                 {/* Right actions */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', justifyContent: 'flex-end' }}>
-                    <button onClick={toggleTheme} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-main)', display: 'flex' }}>
-                        {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'flex-end', order: isMobile ? 2 : 3 }}>
+                    <button onClick={toggleTheme} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-main)', display: 'flex', padding: '0.25rem' }}>
+                        {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
                     </button>
                     <button onClick={() => navigate('/login')} className="btn btn-primary"
-                        style={{ borderRadius: '8px', padding: '0.5rem 1.2rem', fontWeight: '600', fontSize: '0.9rem', cursor: 'pointer' }}>
+                        style={{ borderRadius: '8px', padding: isMobile ? '0.4rem 0.75rem' : '0.5rem 1.2rem', fontWeight: '600', fontSize: isMobile ? '0.8rem' : '0.9rem', cursor: 'pointer' }}>
                         {t('landing_page.login_portal')}
                     </button>
                     <button onClick={toggleLanguage} style={{
                         background: 'none', border: '1px solid var(--color-border)', borderRadius: '8px',
-                        padding: '0.45rem 0.9rem', color: 'var(--color-text-main)', fontWeight: '500',
-                        cursor: 'pointer', fontSize: '0.85rem'
+                        padding: isMobile ? '0.35rem 0.6rem' : '0.45rem 0.9rem', color: 'var(--color-text-main)', fontWeight: '500',
+                        cursor: 'pointer', fontSize: isMobile ? '0.75rem' : '0.85rem'
                     }}>
-                        {language.toUpperCase()} <span style={{ fontSize: '0.65rem' }}>▼</span>
+                        {language.toUpperCase()}
                     </button>
                 </div>
             </nav>
 
             {/* ── PAGE: HOME ── */}
             {page === 'home' && (
-                <header style={{ flex: 1, background: heroBg, padding: '6rem 2rem 5rem', position: 'relative', overflow: 'hidden', minHeight: '80vh', display: 'flex', alignItems: 'center' }}>
-                    <div style={{ maxWidth: '1250px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '6rem', alignItems: 'center', width: '100%' }}>
+                <header style={{ flex: 1, background: heroBg, padding: isMobile ? '2.5rem 1.25rem' : '6rem 2rem 5rem', position: 'relative', overflow: 'hidden', minHeight: isMobile ? 'auto' : '80vh', display: 'flex', alignItems: 'center' }}>
+                    <div style={{ maxWidth: '1250px', margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1.4fr', gap: isMobile ? '2rem' : '6rem', alignItems: 'center', width: '100%' }}>
 
                         {/* Left: Logo + Company name stacked */}
                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-                                <img src={logo} alt="Logo" style={{ width: '100px', height: '100px', objectFit: 'contain' }} />
-                                <span style={{ fontSize: '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', lineHeight: 1.2 }}>
+                                <img src={logo} alt="Logo" style={{ width: isMobile ? '70px' : '100px', height: isMobile ? '70px' : '100px', objectFit: 'contain' }} />
+                                <span style={{ fontSize: isMobile ? '1.4rem' : '1.8rem', fontWeight: '800', color: 'var(--color-text-main)', lineHeight: 1.2 }}>
                                     New Green Energy Chad
                                 </span>
                             </div>
                         </div>
 
                         {/* Right: Headline, subtitle, description, buttons */}
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', minWidth: '600px', paddingLeft: '2rem' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', minWidth: 0, paddingLeft: isMobile ? 0 : '2rem' }}>
                             <h1 style={{
-                                fontSize: '2.55rem', fontWeight: '800', lineHeight: 1.15, margin: 0,
+                                fontSize: isMobile ? '1.85rem' : '2.55rem', fontWeight: '800', lineHeight: 1.15, margin: 0,
                                 color: theme === 'dark' ? '#6ee7b7' : '#065f46'
                             }}>
                                 {t('landing_page.headline_pt1')}<br />{t('landing_page.headline_pt2')}
                             </h1>
-                            <h2 style={{ fontSize: '1.15rem', fontWeight: '700', color: 'var(--color-text-main)', margin: 0 }}>
+                            <h2 style={{ fontSize: isMobile ? '1.05rem' : '1.15rem', fontWeight: '700', color: 'var(--color-text-main)', margin: 0 }}>
                                 {t('landing_page.subheadline')}
                             </h2>
                             <p style={{
@@ -321,7 +341,7 @@ const LandingPage = () => {
                         <div style={{ maxWidth: '100%', margin: '0 auto' }}>
 
                             {/* ── Who We Are + Mission + Vision (side by side) ── */}
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem', marginBottom: '3rem' }}>
+                            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '1.5rem', marginBottom: '3rem' }}>
                                 {/* Who We Are */}
                                 <div className="anim-fade-up anim-d1" style={{
                                     backgroundColor: 'var(--color-surface)', borderRadius: '20px', padding: '2rem',
@@ -369,7 +389,7 @@ const LandingPage = () => {
                                 <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.75, fontSize: '0.92rem', marginBottom: '1.75rem' }}>
                                     {t('about_section.digital_edge.text')}
                                 </p>
-                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.25rem' }}>
+                                <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '1.25rem' }}>
                                     {[
                                         { accent: '#ef4444', title: t('about_section.digital_edge.response_time.title'), text: t('about_section.digital_edge.response_time.text') },
                                         { accent: '#f59e0b', title: t('about_section.digital_edge.billing.title'), text: t('about_section.digital_edge.billing.text') },
@@ -391,7 +411,7 @@ const LandingPage = () => {
                             <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
                                 <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--color-text-main)', margin: 0 }}>{t('about_section.core_values.title')}</h2>
                             </div>
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem' }}>
+                            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '1.5rem' }}>
                                 {[
                                     { accent: '#3b82f6', title: t('about_section.core_values.reliability.title'), text: t('about_section.core_values.reliability.text') },
                                     { accent: '#10b981', title: t('about_section.core_values.transparency.title'), text: t('about_section.core_values.transparency.text') },
@@ -433,7 +453,7 @@ const LandingPage = () => {
                             {t('contact_section.subtitle')}
                         </p>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2.5rem', alignItems: 'start' }}>
+                        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: isMobile ? '1.5rem' : '2.5rem', alignItems: 'start' }}>
                             {/* Contact Info */}
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                                 {[
