@@ -1,7 +1,13 @@
+
 import axios from 'axios';
+import { Capacitor } from '@capacitor/core';
+
+const baseURL = Capacitor.isNativePlatform()
+    ? 'http://10.0.2.2:8080/api'
+    : 'http://localhost:8080/api';
 
 const api = axios.create({
-    baseURL: 'http://localhost:8080/api',
+    baseURL,
     headers: {
         'Content-Type': 'application/json',
     },
