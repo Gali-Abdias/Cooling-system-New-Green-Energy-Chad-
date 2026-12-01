@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cooling System</string>
+    <string name="title_activity_main">Cooling System</string>
+    <string name="package_name">com.gali.coolingsystem</string>
+    <string name="custom_url_scheme">com.gali.coolingsystem</string>
+</resources>
