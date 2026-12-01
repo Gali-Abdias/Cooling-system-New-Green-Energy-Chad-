@@ -56,35 +56,31 @@ const ResetPasswordPage = () => {
     };
 
     return (
-        <div style={{
-            display: 'flex',
-            height: '100vh',
-            width: '100vw',
-            fontFamily: 'var(--font-sans)',
-            backgroundImage: `url(${loginBg})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            alignItems: 'center',
-            justifyContent: 'flex-end',
-            paddingRight: '10vw',
-            position: 'relative'
-        }}>
-            <div style={{
-                width: '100%',
-                maxWidth: '450px',
-                backgroundColor: 'var(--color-surface)',
-                padding: '3rem 2rem',
-                borderRadius: '1rem',
-                boxShadow: 'var(--shadow-lg)',
-                zIndex: 2,
-                margin: '1rem'
-            }}>
-                <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-                    <img src={logo} alt="Logo" style={{ height: '70px', marginBottom: '1rem' }} />
-                    <h2 style={{ fontSize: '2rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>
+        <div className="auth-wrapper" style={{ backgroundImage: `url(${loginBg})` }}>
+            <div className="auth-overlay" />
+
+            <Link to="/login" className="auth-back-btn">
+                <span>←</span> Back to Login
+            </Link>
+
+            <div className="auth-card">
+                <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
+                    <div style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: 'white',
+                        padding: '0.4rem 0.8rem',
+                        borderRadius: '0.75rem',
+                        marginBottom: '1rem',
+                        boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+                    }}>
+                        <img src={logo} alt="Logo" style={{ height: '56px', objectFit: 'contain' }} />
+                    </div>
+                    <h2 style={{ fontSize: '1.85rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '0.35rem' }}>
                         Set New Password
                     </h2>
-                    <p style={{ color: 'var(--color-text-muted)' }}>Please enter your new password below.</p>
+                    <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>Please enter your new password below.</p>
                 </div>
 
                 {status.message && (
