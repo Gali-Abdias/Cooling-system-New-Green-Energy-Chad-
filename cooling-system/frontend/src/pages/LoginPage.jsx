@@ -68,67 +68,33 @@ const LoginPage = () => {
     };
 
     return (
-        <div style={{
-            display: 'flex',
-            height: '100vh',
-            width: '100vw',
-            fontFamily: 'var(--font-sans)',
-            backgroundImage: `url(${loginBg})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            alignItems: 'center',
-            justifyContent: 'flex-end',
-            paddingRight: '10vw',
-            position: 'relative'
-        }}>
+        <div className="auth-wrapper" style={{ backgroundImage: `url(${loginBg})` }}>
+            <div className="auth-overlay" />
+
             {/* Back to Home Link */}
-            <Link to="/" style={{
-                position: 'absolute',
-                top: '2rem',
-                left: '2rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                color: 'white',
-                textDecoration: 'none',
-                fontWeight: '600',
-                backgroundColor: 'rgba(13, 148, 136, 0.8)', /* Teal color with opacity */
-                padding: '0.6rem 1.2rem',
-                borderRadius: '2rem',
-                backdropFilter: 'blur(8px)',
-                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-                zIndex: 10,
-                transition: 'transform 0.2s, background-color 0.2s'
-            }}
-            onMouseOver={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.backgroundColor = 'rgba(13, 148, 136, 1)';
-            }}
-            onMouseOut={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.backgroundColor = 'rgba(13, 148, 136, 0.8)';
-            }}>
-                <span style={{ fontSize: '1.2rem' }}>←</span> Back to Home
+            <Link to="/" className="auth-back-btn">
+                <span>←</span> Back to Home
             </Link>
 
-
             {/* Centered Form Card */}
-            <div style={{
-                width: '100%',
-                maxWidth: '450px',
-                backgroundColor: 'var(--color-surface)', /* Use surface color for card background */
-                padding: '3rem 2rem',
-                borderRadius: '1rem',
-                boxShadow: 'var(--shadow-lg)', /* Make it look like a card */
-                zIndex: 2,
-                margin: '1rem'
-            }}>
-                <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-                    <img src={logo} alt="Logo" style={{ height: '70px', marginBottom: '1rem' }} />
-                    <h2 style={{ fontSize: '2rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '0.5rem' }}>
+            <div className="auth-card">
+                <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
+                    <div style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: 'white',
+                        padding: '0.4rem 0.8rem',
+                        borderRadius: '0.75rem',
+                        marginBottom: '1rem',
+                        boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
+                    }}>
+                        <img src={logo} alt="Logo" style={{ height: '56px', objectFit: 'contain' }} />
+                    </div>
+                    <h2 style={{ fontSize: '1.85rem', fontWeight: '700', color: 'var(--color-text-main)', marginBottom: '0.35rem' }}>
                         Welcome Back
                     </h2>
-                    <p style={{ color: 'var(--color-text-muted)' }}>Please sign in to continue</p>
+                    <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>Please sign in to continue</p>
                 </div>
 
                 {error && <div style={{ color: 'white', backgroundColor: '#ef4444', padding: '0.75rem', borderRadius: '0.5rem', marginBottom: '1.5rem', textAlign: 'center' }}>{error}</div>}
@@ -179,7 +145,8 @@ const LoginPage = () => {
                                     padding: '0.75rem 1rem 0.75rem 2.5rem',
                                     borderRadius: 'var(--radius-md)',
                                     border: '1px solid var(--color-border)',
-                                    backgroundColor: 'var(--color-border)', // Light blue-grey background
+                                    backgroundColor: 'var(--color-bg-app)',
+                                    color: 'var(--color-text-main)',
                                     outline: 'none',
                                     fontSize: '1rem',
                                     transition: 'border-color 0.2s'
