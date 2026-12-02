@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EmailService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cooling-system</a> &gt; <a href="index.source.html" class="el_package">com.newgreenenergy.cooling_system.service</a> &gt; <span class="el_source">EmailService.java</span></div><h1>EmailService.java</h1><pre class="source lang-java linenums">package com.newgreenenergy.cooling_system.service;
+
+import jakarta.mail.internet.MimeMessage;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.stereotype.Service;
+
+@Service
+<span class="fc" id="L10">public class EmailService {</span>
+
+    @Autowired(required = false)
+    private JavaMailSender mailSender;
+
+    public boolean sendWelcomeEmail(String to, String fullName, String username, String rawPassword, String role) {
+<span class="fc" id="L16">        String subject = &quot;Welcome to Cooling System - Your Account Credentials&quot;;</span>
+        
+<span class="fc" id="L18">        String htmlBody = &quot;&lt;div style=\&quot;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background-color: #ffffff;\&quot;&gt;&quot;</span>
+                + &quot;&lt;div style=\&quot;background-color: #0d9488; padding: 30px; text-align: center;\&quot;&gt;&quot;
+                + &quot;&lt;h1 style=\&quot;color: #ffffff; margin: 0; font-size: 24px;\&quot;&gt;Welcome to the Team!&lt;/h1&gt;&quot;
+                + &quot;&lt;/div&gt;&quot;
+                + &quot;&lt;div style=\&quot;padding: 40px 30px; color: #334155;\&quot;&gt;&quot;
+<span class="fc" id="L23">                + &quot;&lt;p style=\&quot;font-size: 18px; margin-bottom: 20px;\&quot;&gt;Hello &lt;strong&gt;&quot; + fullName + &quot;&lt;/strong&gt;,&lt;/p&gt;&quot;</span>
+<span class="fc" id="L24">                + &quot;&lt;p style=\&quot;line-height: 1.6; margin-bottom: 30px;\&quot;&gt;An account has been created for you in the &lt;strong&gt;Cooling System&lt;/strong&gt; management platform as a &lt;strong&gt;&quot; + role + &quot;&lt;/strong&gt;. You can now log in and start managing your tasks.&lt;/p&gt;&quot;</span>
+                + &quot;&lt;div style=\&quot;background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 25px; margin-bottom: 30px;\&quot;&gt;&quot;
+                + &quot;&lt;h3 style=\&quot;margin-top: 0; color: #0d9488; font-size: 16px; text-transform: uppercase; letter-spacing: 0.05em;\&quot;&gt;Your Login Credentials&lt;/h3&gt;&quot;
+<span class="fc" id="L27">                + &quot;&lt;p style=\&quot;margin: 10px 0; font-size: 16px;\&quot;&gt;&lt;strong&gt;Username/Email:&lt;/strong&gt; &quot; + username + &quot;&lt;/p&gt;&quot;</span>
+<span class="fc" id="L28">                + &quot;&lt;p style=\&quot;margin: 10px 0; font-size: 16px;\&quot;&gt;&lt;strong&gt;Default Password:&lt;/strong&gt; &lt;code style=\&quot;background-color: #e2e8f0; padding: 2px 6px; border-radius: 4px;\&quot;&gt;&quot; + rawPassword + &quot;&lt;/code&gt;&lt;/p&gt;&quot;</span>
+                + &quot;&lt;/div&gt;&quot;
+                + &quot;&lt;div style=\&quot;text-align: center; margin-bottom: 30px;\&quot;&gt;&quot;
+                + &quot;&lt;a href=\&quot;http://localhost:5173/login\&quot; style=\&quot;background-color: #0d9488; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 16px; display: inline-block;\&quot;&gt;Log In to Your Account&lt;/a&gt;&quot;
+                + &quot;&lt;/div&gt;&quot;
+                + &quot;&lt;p style=\&quot;font-size: 14px; color: #64748b; line-height: 1.6;\&quot;&gt;&lt;em&gt;Note: For security reasons, we recommend that you change your password immediately after your first login.&lt;/em&gt;&lt;/p&gt;&quot;
+                + &quot;&lt;/div&gt;&quot;
+                + &quot;&lt;div style=\&quot;background-color: #f1f5f9; padding: 20px; text-align: center; color: #94a3b8; font-size: 12px;\&quot;&gt;&quot;
+<span class="fc" id="L36">                + &quot;&amp;copy; &quot; + java.time.Year.now().getValue() + &quot; Cooling System - Green Energy Solutions. All rights reserved.&quot;</span>
+                + &quot;&lt;/div&gt;&quot;
+                + &quot;&lt;/div&gt;&quot;;
+
+<span class="fc" id="L40">        return sendHtmlEmail(to, subject, htmlBody);</span>
+    }
+
+    public boolean sendHtmlEmail(String to, String subject, String htmlBody) {
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (mailSender == null) {</span>
+<span class="fc" id="L45">            System.err.println(&quot;CRITICAL: JavaMailSender is null! Ensure spring-boot-starter-mail is in pom.xml and the server has been RESTARTED.&quot;);</span>
+<span class="fc" id="L46">            return false;</span>
+        }
+
+        try {
+<span class="fc" id="L50">            MimeMessage message = mailSender.createMimeMessage();</span>
+<span class="fc" id="L51">            MimeMessageHelper helper = new MimeMessageHelper(message, true, &quot;UTF-8&quot;);</span>
+            
+<span class="fc" id="L53">            helper.setTo(to);</span>
+<span class="fc" id="L54">            helper.setSubject(subject);</span>
+<span class="fc" id="L55">            helper.setText(htmlBody, true); // true indicates HTML</span>
+            
+<span class="fc" id="L57">            mailSender.send(message);</span>
+<span class="fc" id="L58">            System.out.println(&quot;Email successfully sent to: &quot; + to);</span>
+<span class="fc" id="L59">            return true;</span>
+<span class="fc" id="L60">        } catch (Exception e) {</span>
+<span class="fc" id="L61">            System.err.println(&quot;ERROR: Failed to send HTML email to &quot; + to);</span>
+<span class="fc" id="L62">            System.err.println(&quot;Error details: &quot; + e.getMessage());</span>
+<span class="fc" id="L63">            e.printStackTrace();</span>
+<span class="fc" id="L64">            return false;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

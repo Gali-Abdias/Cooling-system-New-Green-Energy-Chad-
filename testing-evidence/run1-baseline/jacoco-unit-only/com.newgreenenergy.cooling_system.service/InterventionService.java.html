@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InterventionService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cooling-system</a> &gt; <a href="index.source.html" class="el_package">com.newgreenenergy.cooling_system.service</a> &gt; <span class="el_source">InterventionService.java</span></div><h1>InterventionService.java</h1><pre class="source lang-java linenums">package com.newgreenenergy.cooling_system.service;
+
+import com.newgreenenergy.cooling_system.model.Intervention;
+import com.newgreenenergy.cooling_system.model.Invoice;
+import com.newgreenenergy.cooling_system.model.InvoiceStatus;
+import com.newgreenenergy.cooling_system.model.InterventionStatus;
+import com.newgreenenergy.cooling_system.repository.InterventionRepository;
+import com.newgreenenergy.cooling_system.repository.InvoiceRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+<span class="fc" id="L18">public class InterventionService {</span>
+
+    @Autowired
+    private InterventionRepository interventionRepository;
+
+    @Autowired
+    private InvoiceRepository invoiceRepository;
+
+    public List&lt;Intervention&gt; getAllInterventions() {
+<span class="nc" id="L27">        return interventionRepository.findAll();</span>
+    }
+
+    public List&lt;Intervention&gt; getInterventionsByClientId(Long clientId) {
+<span class="nc" id="L31">        return interventionRepository.findByClientId(clientId);</span>
+    }
+
+    public Optional&lt;Intervention&gt; getInterventionById(Long id) {
+<span class="nc" id="L35">        return interventionRepository.findById(id);</span>
+    }
+
+    public Intervention createIntervention(Intervention intervention) {
+        // Save the intervention first
+<span class="fc" id="L40">        Intervention saved = interventionRepository.save(intervention);</span>
+
+        // Auto-generate an invoice for this intervention
+        try {
+<span class="fc" id="L44">            Invoice invoice = new Invoice();</span>
+<span class="fc" id="L45">            invoice.setClient(saved.getClient());</span>
+<span class="fc" id="L46">            invoice.setIntervention(saved);</span>
+<span class="fc" id="L47">            invoice.setIssuedDate(LocalDateTime.now());</span>
+<span class="fc" id="L48">            invoice.setDueDate(LocalDateTime.now().plusDays(30));</span>
+<span class="fc" id="L49">            invoice.setTotalAmount(new BigDecimal(&quot;0.00&quot;)); // Default amount, must be updated by frontend or manager</span>
+<span class="fc" id="L50">            invoice.setStatus(InvoiceStatus.ISSUED);</span>
+<span class="fc" id="L51">            invoice.setNotes(&quot;Auto-generated invoice for: &quot; + saved.getTitle());</span>
+<span class="fc" id="L52">            invoiceRepository.save(invoice);</span>
+<span class="fc" id="L53">        } catch (Exception e) {</span>
+            // Log but don't fail the intervention creation if invoice generation fails
+<span class="fc" id="L55">            System.err.println(&quot;Warning: Could not auto-generate invoice for intervention &quot; + saved.getId() + &quot;: &quot; + e.getMessage());</span>
+        }
+
+<span class="fc" id="L58">        return saved;</span>
+    }
+
+    public Intervention updateIntervention(Long id, Intervention details) {
+<span class="fc" id="L62">        return interventionRepository.findById(id)</span>
+<span class="fc" id="L63">                .map(intervention -&gt; {</span>
+<span class="fc" id="L64">                    intervention.setTitle(details.getTitle());</span>
+<span class="fc" id="L65">                    intervention.setDescription(details.getDescription());</span>
+<span class="fc" id="L66">                    intervention.setScheduledStart(details.getScheduledStart());</span>
+<span class="fc" id="L67">                    intervention.setScheduledEnd(details.getScheduledEnd());</span>
+<span class="fc" id="L68">                    intervention.setStatus(details.getStatus());</span>
+<span class="fc" id="L69">                    intervention.setPriority(details.getPriority());</span>
+<span class="fc" id="L70">                    intervention.setLocation(details.getLocation());</span>
+<span class="fc" id="L71">                    intervention.setTechnician(details.getTechnician()); // Allow re-assigning</span>
+
+                    // If intervention is cancelled, cancel the associated invoice
+<span class="fc bfc" id="L74" title="All 2 branches covered.">                    if (details.getStatus() == InterventionStatus.CANCELLED) {</span>
+<span class="fc" id="L75">                        invoiceRepository.findByInterventionId(id).ifPresent(invoice -&gt; {</span>
+<span class="fc" id="L76">                            invoice.setStatus(InvoiceStatus.CANCELLED);</span>
+<span class="fc" id="L77">                            invoiceRepository.save(invoice);</span>
+<span class="fc" id="L78">                        });</span>
+                    }
+
+<span class="fc" id="L81">                    return interventionRepository.save(intervention);</span>
+                })
+<span class="fc" id="L83">                .orElseThrow(() -&gt; new RuntimeException(&quot;Intervention not found with id &quot; + id));</span>
+    }
+
+    public void deleteIntervention(Long id) {
+<span class="nc" id="L87">        interventionRepository.deleteById(id);</span>
+<span class="nc" id="L88">    }</span>
+
+    public void deleteInterventions(List&lt;Long&gt; ids) {
+<span class="nc" id="L91">        interventionRepository.deleteAllById(ids);</span>
+<span class="nc" id="L92">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

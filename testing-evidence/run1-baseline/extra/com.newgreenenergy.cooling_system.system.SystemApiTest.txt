@@ -1,0 +1,13 @@
+-------------------------------------------------------------------------------
+Test set: com.newgreenenergy.cooling_system.system.SystemApiTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 32.88 s <<< FAILURE! -- in com.newgreenenergy.cooling_system.system.SystemApiTest
+com.newgreenenergy.cooling_system.system.SystemApiTest.ST007_security_unauthenticatedRequestToUserList_isRejected -- Time elapsed: 0.024 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: anonymous caller can read all user accounts (HTTP 200) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:41)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:228)
+	at com.newgreenenergy.cooling_system.system.SystemApiTest.ST007_security_unauthenticatedRequestToUserList_isRejected(SystemApiTest.java:132)
+

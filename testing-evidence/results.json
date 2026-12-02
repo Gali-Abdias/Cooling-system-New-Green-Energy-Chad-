@@ -1,0 +1,1242 @@
+{
+ "run1": {
+  "IT-018": {
+   "name": "contextLoads",
+   "status": "PASS",
+   "msg": "",
+   "time": "1.063"
+  },
+  "FT-010": {
+   "name": "FT010_signup_missingPassword_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "2.437"
+  },
+  "FT-007": {
+   "name": "FT007_login_responseDoesNotExposePasswordHash",
+   "status": "FAIL",
+   "msg": "login response leaks the password hash: {\"id\":1,\"username\":\"admin\",\"password\":\"$2a$10$Uw/yQlHnGsPRmQJK1xbCD.pq5cJyz7RNapeJrdylfkY5QXaGz3Sz.\",\"fullName\":\"System Administrator\",\"email\":\"admin@cooling.com\",\"role\":\"ADMIN\",\"a",
+   "time": "1.222"
+  },
+  "FT-012": {
+   "name": "FT012_forgotPassword_emptyEmail_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.112"
+  },
+  "FT-014": {
+   "name": "FT014_forgotPassword_registeredEmail_returns200AndSendsEmail",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.74"
+  },
+  "FT-003": {
+   "name": "FT003_login_wrongPassword_returns401",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.803"
+  },
+  "FT-017": {
+   "name": "FT017_resetPassword_fiveChars_belowMinimum_returns400",
+   "status": "FAIL",
+   "msg": "passwords shorter than 6 characters must be rejected by the server ==> expected: <400> but was: <200>",
+   "time": "1.203"
+  },
+  "FT-001": {
+   "name": "FT001_login_validUsernameAndPassword_returns200",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.505"
+  },
+  "FT-011": {
+   "name": "FT011_publicSignup_withAdminRole_isRejected",
+   "status": "FAIL",
+   "msg": "anonymous sign-up must not be able to create an ADMIN account, got 201 ==> expected: <true> but was: <false>",
+   "time": "0.244"
+  },
+  "FT-015": {
+   "name": "FT015_resetPassword_invalidToken_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.037"
+  },
+  "FT-008": {
+   "name": "FT008_signup_validClient_returns201AndCreatesClientProfile",
+   "status": "PASS",
+   "msg": "",
+   "time": "1.112"
+  },
+  "FT-005": {
+   "name": "FT005_login_emptyUsernameAndPassword_returns401",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.034"
+  },
+  "FT-016": {
+   "name": "FT016_resetPassword_validToken_sixChars_returns200AndNewPasswordWorks",
+   "status": "PASS",
+   "msg": "",
+   "time": "1.431"
+  },
+  "FT-002": {
+   "name": "FT002_login_validEmailInsteadOfUsername_returns200",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.376"
+  },
+  "FT-006": {
+   "name": "FT006_login_passwordFieldMissing_returns401",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.026"
+  },
+  "FT-013": {
+   "name": "FT013_forgotPassword_unregisteredEmail_returns404",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.024"
+  },
+  "FT-009": {
+   "name": "FT009_signup_duplicateUsername_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.395"
+  },
+  "FT-004": {
+   "name": "FT004_login_unknownUser_returns401",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.027"
+  },
+  "FT-019": {
+   "name": "FT019_resetPassword_tokenUsedTwice_secondAttemptReturns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.458"
+  },
+  "FT-018": {
+   "name": "FT018_resetPassword_emptyPassword_returns400",
+   "status": "FAIL",
+   "msg": "an empty password must be rejected ==> expected: <400> but was: <200>",
+   "time": "0.378"
+  },
+  "FT-028": {
+   "name": "FT028_cancelIntervention_linkedInvoiceBecomesCancelled",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.253"
+  },
+  "FT-020": {
+   "name": "FT020_createClient_validData_returns200WithId",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.036"
+  },
+  "FT-033": {
+   "name": "FT033_updateInvoice_zeroAmount_boundaryAccepted",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.111"
+  },
+  "FT-023": {
+   "name": "FT023_updateClient_nonExistentId_returns404",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.023"
+  },
+  "FT-021": {
+   "name": "FT021_createClient_missingName_returns400",
+   "status": "FAIL",
+   "msg": "missing mandatory name must give a validation error, got 500 ==> expected: <400> but was: <500>",
+   "time": "0.074"
+  },
+  "FT-030": {
+   "name": "FT030_batchDeleteInterventions_removesThem",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.115"
+  },
+  "FT-022": {
+   "name": "FT022_getClient_nonExistentId_returns404",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.019"
+  },
+  "FT-031": {
+   "name": "FT031_updateInvoice_markPaidWithAmount_returns200",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.072"
+  },
+  "FT-040": {
+   "name": "FT040_updateUser_nonExistentId_returns404",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.028"
+  },
+  "FT-038": {
+   "name": "FT038_createSparePart_duplicateSku_returns409or400",
+   "status": "FAIL",
+   "msg": "duplicate SKU must give a client error, got 500 ==> expected: <true> but was: <false>",
+   "time": "0.057"
+  },
+  "FT-025": {
+   "name": "FT025_searchClients_noMatch_returnsEmptyList",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.023"
+  },
+  "FT-035": {
+   "name": "FT035_generateMissingInvoices_whenAllHaveInvoices_generatesZero",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.138"
+  },
+  "FT-026": {
+   "name": "FT026_createIntervention_autoCreatesIssuedInvoiceForClient",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.055"
+  },
+  "FT-024": {
+   "name": "FT024_searchClients_partialCaseInsensitive_findsClient",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.037"
+  },
+  "FT-029": {
+   "name": "FT029_updateIntervention_nonExistentId_returns404",
+   "status": "FAIL",
+   "msg": "unknown intervention should give 404, got 400 ==> expected: <404> but was: <400>",
+   "time": "0.045"
+  },
+  "FT-036": {
+   "name": "FT036_createExpense_returns200WithAmount",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.05"
+  },
+  "FT-037": {
+   "name": "FT037_lowStock_threshold5_boundaryValues4_5_6",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.09"
+  },
+  "FT-027": {
+   "name": "FT027_createIntervention_endBeforeStart_returns400",
+   "status": "FAIL",
+   "msg": "an intervention ending before it starts must be rejected, got 200 ==> expected: <400> but was: <200>",
+   "time": "0.06"
+  },
+  "FT-039": {
+   "name": "FT039_listUsers_doesNotExposePasswordHashes",
+   "status": "FAIL",
+   "msg": "GET /api/users exposes password hashes ==> expected: <false> but was: <true>",
+   "time": "0.049"
+  },
+  "FT-032": {
+   "name": "FT032_updateInvoice_negativeAmount_returns400",
+   "status": "FAIL",
+   "msg": "a negative invoice amount must be rejected, got 200 ==> expected: <400> but was: <200>",
+   "time": "0.113"
+  },
+  "FT-034": {
+   "name": "FT034_getInvoice_nonExistentId_returns404",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.021"
+  },
+  "IT-010": {
+   "name": "IT010_dataSeeder_createsAdminWithBCryptPasswordAtStartup",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.214"
+  },
+  "IT-011": {
+   "name": "IT011_createStaffUser_callsEmailServiceWithWelcomeEmail",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.249"
+  },
+  "IT-002": {
+   "name": "IT002_clientRepository_searchIgnoresCase",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.017"
+  },
+  "IT-005": {
+   "name": "IT005_userService_createClientUser_persistsLinkedClientRow",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.181"
+  },
+  "IT-013": {
+   "name": "IT013_userApi_clientUserWithBidirectionalLink_serialisesWithoutRecursion",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.185"
+  },
+  "IT-007": {
+   "name": "IT007_interventionService_cancel_updatesInvoiceRowInDatabase",
+   "status": "FAIL",
+   "msg": "expected: <CANCELLED> but was: <ISSUED>",
+   "time": "0.13"
+  },
+  "IT-009": {
+   "name": "IT009_passwordReset_updatePassword_storesBCryptHashAndDeletesToken",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.735"
+  },
+  "IT-008": {
+   "name": "IT008_passwordReset_requestedTwice_keepsSingleTokenRow",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.247"
+  },
+  "IT-006": {
+   "name": "IT006_interventionService_create_persistsInvoiceLinkedToInterventionAndClient",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.025"
+  },
+  "IT-004": {
+   "name": "IT004_sparePartRepository_quantityLessThan_isStrict",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.018"
+  },
+  "IT-016": {
+   "name": "IT016_interventionApi_deleteInterventionWithInvoice_removesInvoice",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.062"
+  },
+  "IT-003": {
+   "name": "IT003_invoiceRepository_findByInterventionId",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.022"
+  },
+  "IT-012": {
+   "name": "IT012_clientApi_postThenGet_jsonRoundTripPreservesFields",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.034"
+  },
+  "IT-001": {
+   "name": "IT001_userRepository_findByUsernameOrEmail_matchesEmail",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.019"
+  },
+  "IT-017": {
+   "name": "IT017_corsPreflightFromFrontendOrigin_isAllowed",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.031"
+  },
+  "IT-015": {
+   "name": "IT015_clientApi_deleteClientWithInterventionsAndInvoices_cascades",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.077"
+  },
+  "IT-014": {
+   "name": "IT014_interventionApi_returnsClientAndIsoDates",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.059"
+  },
+  "ST-001": {
+   "name": "ST001_endToEnd_clientSignupToPaidInvoice",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.873"
+  },
+  "ST-005": {
+   "name": "ST005_performance_listClients_with200Clients_p95Under500ms",
+   "status": "PASS",
+   "msg": "",
+   "time": "4.276"
+  },
+  "ST-006": {
+   "name": "ST006_reliability_malformedJson_returns4xxNotServerError",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.023"
+  },
+  "ST-003": {
+   "name": "ST003_endToEnd_staffManagesClientLifecycle",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.068"
+  },
+  "ST-002": {
+   "name": "ST002_endToEnd_forgotPasswordThenLoginWithNewPassword",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.668"
+  },
+  "ST-004": {
+   "name": "ST004_performance_login_100Requests_p95Under1000ms",
+   "status": "PASS",
+   "msg": "",
+   "time": "27.612"
+  },
+  "UT-030": {
+   "name": "UT030_generateMissingInvoices_noInterventions_returnsZero",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.949"
+  },
+  "UT-029": {
+   "name": "UT029_generateMissingInvoices_onlyForInterventionsWithoutInvoice",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.009"
+  },
+  "UT-031": {
+   "name": "UT031_updateInvoice_found_copiesAllFields",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.009"
+  },
+  "UT-032": {
+   "name": "UT032_updateInvoice_notFound_throwsException",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.009"
+  },
+  "UT-033": {
+   "name": "UT033_updateClient_notFound_throwsException",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.194"
+  },
+  "UT-034": {
+   "name": "UT034_updateClient_found_copiesFields",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.006"
+  },
+  "UT-037": {
+   "name": "UT037_sendWelcomeEmail_success_returnsTrueAndContainsCredentials",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.427"
+  },
+  "UT-036": {
+   "name": "UT036_sendHtmlEmail_smtpFailure_returnsFalse",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.041"
+  },
+  "UT-035": {
+   "name": "UT035_sendHtmlEmail_noMailSenderConfigured_returnsFalse",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.001"
+  },
+  "UT-024": {
+   "name": "UT024_createIntervention_invoiceFailure_interventionStillReturned",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.016"
+  },
+  "UT-027": {
+   "name": "UT027_updateIntervention_completed_invoiceNotTouched",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.006"
+  },
+  "UT-023": {
+   "name": "UT023_createIntervention_autoGeneratesIssuedInvoice",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.008"
+  },
+  "UT-025": {
+   "name": "UT025_updateIntervention_cancelled_cancelsLinkedInvoice",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.005"
+  },
+  "UT-028": {
+   "name": "UT028_updateIntervention_notFound_throwsException",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.005"
+  },
+  "UT-026": {
+   "name": "UT026_updateIntervention_cancelledWithoutInvoice_noInvoiceSaved",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.007"
+  },
+  "UT-021": {
+   "name": "UT021_validateToken_validExpiredAndUnknown",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.581"
+  },
+  "UT-017": {
+   "name": "UT017_forgotPassword_emailNotSent_throwsUnableToSend",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.012"
+  },
+  "UT-020": {
+   "name": "UT020_updatePassword_validToken_hashesPasswordAndDeletesToken",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.013"
+  },
+  "UT-016": {
+   "name": "UT016_forgotPassword_existingToken_isReusedNotDuplicated",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.007"
+  },
+  "UT-019": {
+   "name": "UT019_updatePassword_expiredToken_returnsFalseAndKeepsPassword",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.009"
+  },
+  "UT-014": {
+   "name": "UT014_forgotPassword_unregisteredEmail_throwsNotRegistered",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.009"
+  },
+  "UT-018": {
+   "name": "UT018_updatePassword_unknownToken_returnsFalse",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.011"
+  },
+  "UT-015": {
+   "name": "UT015_forgotPassword_registeredEmail_savesNewTokenValid24hAndSendsEmail",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.016"
+  },
+  "UT-022": {
+   "name": "UT022_tokenIsExpired_boundaryAroundNow",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.006"
+  },
+  "UT-013": {
+   "name": "UT013_updateUser_withClientProfile_updatesPhoneAndAddress",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.014"
+  },
+  "UT-004": {
+   "name": "UT004_createUser_staffWithEmail_sendsWelcomeEmailWithRawPassword",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.007"
+  },
+  "UT-003": {
+   "name": "UT003_createUser_clientRoleWithEmptyFullName_usesUsernameAsClientName",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.005"
+  },
+  "UT-010": {
+   "name": "UT010_updateUser_notFound_throwsException",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.006"
+  },
+  "UT-009": {
+   "name": "UT009_login_unknownUser_returnsEmptyWithoutCheckingPassword",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.005"
+  },
+  "UT-007": {
+   "name": "UT007_login_correctPassword_returnsUser",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.007"
+  },
+  "UT-002": {
+   "name": "UT002_createUser_clientRole_createsClientProfileFromFullName",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.009"
+  },
+  "UT-005": {
+   "name": "UT005_createUser_staffWithoutEmail_doesNotSendEmail",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.006"
+  },
+  "UT-012": {
+   "name": "UT012_updateUser_newPassword_isHashed",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.006"
+  },
+  "UT-006": {
+   "name": "UT006_createUser_emailFailure_userIsStillCreated",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.007"
+  },
+  "UT-001": {
+   "name": "UT001_createUser_hashesPasswordBeforeSaving",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.013"
+  },
+  "UT-008": {
+   "name": "UT008_login_wrongPassword_returnsEmpty",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.008"
+  },
+  "UT-011": {
+   "name": "UT011_updateUser_blankPassword_keepsExistingHash",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.005"
+  },
+  "FT-041": {
+   "name": "FT041_login_plainTextPasswordIsNotWrittenToServerLog",
+   "status": "FAIL",
+   "msg": "server console/log contains the plain-text password ==> expected: <false> but was: <true>",
+   "time": "0.288"
+  },
+  "ST-007": {
+   "name": "ST007_security_unauthenticatedRequestToUserList_isRejected",
+   "status": "FAIL",
+   "msg": "anonymous caller can read all user accounts (HTTP 200) ==> expected: <true> but was: <false>",
+   "time": "0.024"
+  }
+ },
+ "run2": {
+  "IT-018": {
+   "name": "contextLoads",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.658"
+  },
+  "FT-010": {
+   "name": "FT010_signup_missingPassword_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "1.984"
+  },
+  "FT-007": {
+   "name": "FT007_login_responseDoesNotExposePasswordHash",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.955"
+  },
+  "FT-012": {
+   "name": "FT012_forgotPassword_emptyEmail_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.068"
+  },
+  "FT-014": {
+   "name": "FT014_forgotPassword_registeredEmail_returns200AndSendsEmail",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.418"
+  },
+  "FT-003": {
+   "name": "FT003_login_wrongPassword_returns401",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.499"
+  },
+  "FT-017": {
+   "name": "FT017_resetPassword_fiveChars_belowMinimum_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.568"
+  },
+  "FT-001": {
+   "name": "FT001_login_validUsernameAndPassword_returns200",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.375"
+  },
+  "FT-011": {
+   "name": "FT011_publicSignup_withAdminRole_isRejected",
+   "status": "FAIL",
+   "msg": "anonymous sign-up must not be able to create an ADMIN account, got 201 ==> expected: <true> but was: <false>",
+   "time": "0.349"
+  },
+  "FT-015": {
+   "name": "FT015_resetPassword_invalidToken_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.034"
+  },
+  "FT-008": {
+   "name": "FT008_signup_validClient_returns201AndCreatesClientProfile",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.843"
+  },
+  "FT-005": {
+   "name": "FT005_login_emptyUsernameAndPassword_returns401",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.025"
+  },
+  "FT-016": {
+   "name": "FT016_resetPassword_validToken_sixChars_returns200AndNewPasswordWorks",
+   "status": "PASS",
+   "msg": "",
+   "time": "1.629"
+  },
+  "FT-002": {
+   "name": "FT002_login_validEmailInsteadOfUsername_returns200",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.343"
+  },
+  "FT-006": {
+   "name": "FT006_login_passwordFieldMissing_returns401",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.02"
+  },
+  "FT-013": {
+   "name": "FT013_forgotPassword_unregisteredEmail_returns404",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.023"
+  },
+  "FT-009": {
+   "name": "FT009_signup_duplicateUsername_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "36.827"
+  },
+  "FT-004": {
+   "name": "FT004_login_unknownUser_returns401",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.678"
+  },
+  "FT-041": {
+   "name": "FT041_login_plainTextPasswordIsNotWrittenToServerLog",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.601"
+  },
+  "FT-019": {
+   "name": "FT019_resetPassword_tokenUsedTwice_secondAttemptReturns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.729"
+  },
+  "FT-018": {
+   "name": "FT018_resetPassword_emptyPassword_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.397"
+  },
+  "FT-028": {
+   "name": "FT028_cancelIntervention_linkedInvoiceBecomesCancelled",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.969"
+  },
+  "FT-020": {
+   "name": "FT020_createClient_validData_returns200WithId",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.059"
+  },
+  "FT-033": {
+   "name": "FT033_updateInvoice_zeroAmount_boundaryAccepted",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.1"
+  },
+  "FT-023": {
+   "name": "FT023_updateClient_nonExistentId_returns404",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.017"
+  },
+  "FT-021": {
+   "name": "FT021_createClient_missingName_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.035"
+  },
+  "FT-030": {
+   "name": "FT030_batchDeleteInterventions_removesThem",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.281"
+  },
+  "FT-022": {
+   "name": "FT022_getClient_nonExistentId_returns404",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.018"
+  },
+  "FT-031": {
+   "name": "FT031_updateInvoice_markPaidWithAmount_returns200",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.105"
+  },
+  "FT-040": {
+   "name": "FT040_updateUser_nonExistentId_returns404",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.019"
+  },
+  "FT-038": {
+   "name": "FT038_createSparePart_duplicateSku_returns409or400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.332"
+  },
+  "FT-025": {
+   "name": "FT025_searchClients_noMatch_returnsEmptyList",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.033"
+  },
+  "FT-035": {
+   "name": "FT035_generateMissingInvoices_whenAllHaveInvoices_generatesZero",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.425"
+  },
+  "FT-026": {
+   "name": "FT026_createIntervention_autoCreatesIssuedInvoiceForClient",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.192"
+  },
+  "FT-024": {
+   "name": "FT024_searchClients_partialCaseInsensitive_findsClient",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.035"
+  },
+  "FT-029": {
+   "name": "FT029_updateIntervention_nonExistentId_returns404",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.026"
+  },
+  "FT-036": {
+   "name": "FT036_createExpense_returns200WithAmount",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.155"
+  },
+  "FT-037": {
+   "name": "FT037_lowStock_threshold5_boundaryValues4_5_6",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.073"
+  },
+  "FT-027": {
+   "name": "FT027_createIntervention_endBeforeStart_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.175"
+  },
+  "FT-039": {
+   "name": "FT039_listUsers_doesNotExposePasswordHashes",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.135"
+  },
+  "FT-032": {
+   "name": "FT032_updateInvoice_negativeAmount_returns400",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.067"
+  },
+  "FT-034": {
+   "name": "FT034_getInvoice_nonExistentId_returns404",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.081"
+  },
+  "IT-010": {
+   "name": "IT010_dataSeeder_createsAdminWithBCryptPasswordAtStartup",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.434"
+  },
+  "IT-011": {
+   "name": "IT011_createStaffUser_callsEmailServiceWithWelcomeEmail",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.381"
+  },
+  "IT-002": {
+   "name": "IT002_clientRepository_searchIgnoresCase",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.04"
+  },
+  "IT-005": {
+   "name": "IT005_userService_createClientUser_persistsLinkedClientRow",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.315"
+  },
+  "IT-013": {
+   "name": "IT013_userApi_clientUserWithBidirectionalLink_serialisesWithoutRecursion",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.356"
+  },
+  "IT-007": {
+   "name": "IT007_interventionService_cancel_updatesInvoiceRowInDatabase",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.395"
+  },
+  "IT-009": {
+   "name": "IT009_passwordReset_updatePassword_storesBCryptHashAndDeletesToken",
+   "status": "PASS",
+   "msg": "",
+   "time": "1.047"
+  },
+  "IT-008": {
+   "name": "IT008_passwordReset_requestedTwice_keepsSingleTokenRow",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.277"
+  },
+  "IT-006": {
+   "name": "IT006_interventionService_create_persistsInvoiceLinkedToInterventionAndClient",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.039"
+  },
+  "IT-004": {
+   "name": "IT004_sparePartRepository_quantityLessThan_isStrict",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.033"
+  },
+  "IT-016": {
+   "name": "IT016_interventionApi_deleteInterventionWithInvoice_removesInvoice",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.053"
+  },
+  "IT-003": {
+   "name": "IT003_invoiceRepository_findByInterventionId",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.026"
+  },
+  "IT-012": {
+   "name": "IT012_clientApi_postThenGet_jsonRoundTripPreservesFields",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.029"
+  },
+  "IT-001": {
+   "name": "IT001_userRepository_findByUsernameOrEmail_matchesEmail",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.018"
+  },
+  "IT-017": {
+   "name": "IT017_corsPreflightFromFrontendOrigin_isAllowed",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.027"
+  },
+  "IT-015": {
+   "name": "IT015_clientApi_deleteClientWithInterventionsAndInvoices_cascades",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.098"
+  },
+  "IT-014": {
+   "name": "IT014_interventionApi_returnsClientAndIsoDates",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.055"
+  },
+  "ST-001": {
+   "name": "ST001_endToEnd_clientSignupToPaidInvoice",
+   "status": "PASS",
+   "msg": "",
+   "time": "1.192"
+  },
+  "ST-005": {
+   "name": "ST005_performance_listClients_with200Clients_p95Under500ms",
+   "status": "PASS",
+   "msg": "",
+   "time": "4.678"
+  },
+  "ST-006": {
+   "name": "ST006_reliability_malformedJson_returns4xxNotServerError",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.072"
+  },
+  "ST-007": {
+   "name": "ST007_security_unauthenticatedRequestToUserList_isRejected",
+   "status": "FAIL",
+   "msg": "anonymous caller can read all user accounts (HTTP 200) ==> expected: <true> but was: <false>",
+   "time": "0.045"
+  },
+  "ST-003": {
+   "name": "ST003_endToEnd_staffManagesClientLifecycle",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.089"
+  },
+  "ST-002": {
+   "name": "ST002_endToEnd_forgotPasswordThenLoginWithNewPassword",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.905"
+  },
+  "ST-004": {
+   "name": "ST004_performance_login_100Requests_p95Under1000ms",
+   "status": "PASS",
+   "msg": "",
+   "time": "24.984"
+  },
+  "UT-030": {
+   "name": "UT030_generateMissingInvoices_noInterventions_returnsZero",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.729"
+  },
+  "UT-029": {
+   "name": "UT029_generateMissingInvoices_onlyForInterventionsWithoutInvoice",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.007"
+  },
+  "UT-031": {
+   "name": "UT031_updateInvoice_found_copiesAllFields",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.008"
+  },
+  "UT-032": {
+   "name": "UT032_updateInvoice_notFound_throwsException",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.01"
+  },
+  "UT-033": {
+   "name": "UT033_updateClient_notFound_throwsException",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.236"
+  },
+  "UT-034": {
+   "name": "UT034_updateClient_found_copiesFields",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.006"
+  },
+  "UT-037": {
+   "name": "UT037_sendWelcomeEmail_success_returnsTrueAndContainsCredentials",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.376"
+  },
+  "UT-036": {
+   "name": "UT036_sendHtmlEmail_smtpFailure_returnsFalse",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.028"
+  },
+  "UT-035": {
+   "name": "UT035_sendHtmlEmail_noMailSenderConfigured_returnsFalse",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.001"
+  },
+  "UT-024": {
+   "name": "UT024_createIntervention_invoiceFailure_interventionStillReturned",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.022"
+  },
+  "UT-027": {
+   "name": "UT027_updateIntervention_completed_invoiceNotTouched",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.007"
+  },
+  "UT-023": {
+   "name": "UT023_createIntervention_autoGeneratesIssuedInvoice",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.005"
+  },
+  "UT-025": {
+   "name": "UT025_updateIntervention_cancelled_cancelsLinkedInvoice",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.006"
+  },
+  "UT-028": {
+   "name": "UT028_updateIntervention_notFound_throwsException",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.004"
+  },
+  "UT-026": {
+   "name": "UT026_updateIntervention_cancelledWithoutInvoice_noInvoiceSaved",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.004"
+  },
+  "UT-021": {
+   "name": "UT021_validateToken_validExpiredAndUnknown",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.381"
+  },
+  "UT-017": {
+   "name": "UT017_forgotPassword_emailNotSent_throwsUnableToSend",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.007"
+  },
+  "UT-020": {
+   "name": "UT020_updatePassword_validToken_hashesPasswordAndDeletesToken",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.004"
+  },
+  "UT-016": {
+   "name": "UT016_forgotPassword_existingToken_isReusedNotDuplicated",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.006"
+  },
+  "UT-019": {
+   "name": "UT019_updatePassword_expiredToken_returnsFalseAndKeepsPassword",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.006"
+  },
+  "UT-014": {
+   "name": "UT014_forgotPassword_unregisteredEmail_throwsNotRegistered",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.005"
+  },
+  "UT-018": {
+   "name": "UT018_updatePassword_unknownToken_returnsFalse",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.003"
+  },
+  "UT-015": {
+   "name": "UT015_forgotPassword_registeredEmail_savesNewTokenValid24hAndSendsEmail",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.007"
+  },
+  "UT-022": {
+   "name": "UT022_tokenIsExpired_boundaryAroundNow",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.006"
+  },
+  "UT-013": {
+   "name": "UT013_updateUser_withClientProfile_updatesPhoneAndAddress",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.013"
+  },
+  "UT-004": {
+   "name": "UT004_createUser_staffWithEmail_sendsWelcomeEmailWithRawPassword",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.004"
+  },
+  "UT-003": {
+   "name": "UT003_createUser_clientRoleWithEmptyFullName_usesUsernameAsClientName",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.005"
+  },
+  "UT-010": {
+   "name": "UT010_updateUser_notFound_throwsException",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.005"
+  },
+  "UT-009": {
+   "name": "UT009_login_unknownUser_returnsEmptyWithoutCheckingPassword",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.004"
+  },
+  "UT-007": {
+   "name": "UT007_login_correctPassword_returnsUser",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.008"
+  },
+  "UT-002": {
+   "name": "UT002_createUser_clientRole_createsClientProfileFromFullName",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.005"
+  },
+  "UT-005": {
+   "name": "UT005_createUser_staffWithoutEmail_doesNotSendEmail",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.004"
+  },
+  "UT-012": {
+   "name": "UT012_updateUser_newPassword_isHashed",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.004"
+  },
+  "UT-006": {
+   "name": "UT006_createUser_emailFailure_userIsStillCreated",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.005"
+  },
+  "UT-001": {
+   "name": "UT001_createUser_hashesPasswordBeforeSaving",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.005"
+  },
+  "UT-008": {
+   "name": "UT008_login_wrongPassword_returnsEmpty",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.003"
+  },
+  "UT-011": {
+   "name": "UT011_updateUser_blankPassword_keepsExistingHash",
+   "status": "PASS",
+   "msg": "",
+   "time": "0.003"
+  }
+ }
+}

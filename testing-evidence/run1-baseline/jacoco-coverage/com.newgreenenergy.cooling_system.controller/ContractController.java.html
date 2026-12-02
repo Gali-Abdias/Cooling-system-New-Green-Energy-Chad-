@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ContractController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cooling-system</a> &gt; <a href="index.source.html" class="el_package">com.newgreenenergy.cooling_system.controller</a> &gt; <span class="el_source">ContractController.java</span></div><h1>ContractController.java</h1><pre class="source lang-java linenums">package com.newgreenenergy.cooling_system.controller;
+
+import com.newgreenenergy.cooling_system.model.Contract;
+import com.newgreenenergy.cooling_system.service.ContractService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/contracts&quot;)
+@CrossOrigin(origins = &quot;*&quot;)
+<span class="fc" id="L14">public class ContractController {</span>
+
+    @Autowired
+    private ContractService contractService;
+
+    @GetMapping
+    public List&lt;Contract&gt; getAllContracts() {
+<span class="nc" id="L21">        return contractService.getAllContracts();</span>
+    }
+
+    @GetMapping(&quot;/client/{clientId}&quot;)
+    public List&lt;Contract&gt; getContractsByClientId(@PathVariable Long clientId) {
+<span class="nc" id="L26">        return contractService.getContractsByClientId(clientId);</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Contract&gt; getContractById(@PathVariable Long id) {
+<span class="nc" id="L31">        return contractService.getContractById(id)</span>
+<span class="nc" id="L32">                .map(ResponseEntity::ok)</span>
+<span class="nc" id="L33">                .orElse(ResponseEntity.notFound().build());</span>
+    }
+
+    @PostMapping
+    public Contract createContract(@RequestBody Contract contract) {
+<span class="nc" id="L38">        return contractService.createContract(contract);</span>
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Contract&gt; updateContract(@PathVariable Long id, @RequestBody Contract contract) {
+        try {
+<span class="nc" id="L44">            return ResponseEntity.ok(contractService.updateContract(id, contract));</span>
+<span class="nc" id="L45">        } catch (RuntimeException e) {</span>
+<span class="nc" id="L46">            return ResponseEntity.notFound().build();</span>
+        }
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; deleteContract(@PathVariable Long id) {
+<span class="nc" id="L52">        contractService.deleteContract(id);</span>
+<span class="nc" id="L53">        return ResponseEntity.ok().build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

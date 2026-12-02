@@ -1,0 +1,40 @@
+-------------------------------------------------------------------------------
+Test set: com.newgreenenergy.cooling_system.functional.AuthFunctionalTest
+-------------------------------------------------------------------------------
+Tests run: 19, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 21.58 s <<< FAILURE! -- in com.newgreenenergy.cooling_system.functional.AuthFunctionalTest
+com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT007_login_responseDoesNotExposePasswordHash -- Time elapsed: 1.222 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: login response leaks the password hash: {"id":1,"username":"admin","password":"$2a$10$Uw/yQlHnGsPRmQJK1xbCD.pq5cJyz7RNapeJrdylfkY5QXaGz3Sz.","fullName":"System Administrator","email":"admin@cooling.com","role":"ADMIN","active":true,"phone":null,"address":null,"client":null} ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:69)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:41)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:255)
+	at com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT007_login_responseDoesNotExposePasswordHash(AuthFunctionalTest.java:66)
+
+com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT017_resetPassword_fiveChars_belowMinimum_returns400 -- Time elapsed: 1.203 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: passwords shorter than 6 characters must be rejected by the server ==> expected: <400> but was: <200>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:590)
+	at com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT017_resetPassword_fiveChars_belowMinimum_returns400(AuthFunctionalTest.java:150)
+
+com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT011_publicSignup_withAdminRole_isRejected -- Time elapsed: 0.244 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: anonymous sign-up must not be able to create an ADMIN account, got 201 ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:41)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:228)
+	at com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT011_publicSignup_withAdminRole_isRejected(AuthFunctionalTest.java:97)
+
+com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT018_resetPassword_emptyPassword_returns400 -- Time elapsed: 0.378 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: an empty password must be rejected ==> expected: <400> but was: <200>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:590)
+	at com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT018_resetPassword_emptyPassword_returns400(AuthFunctionalTest.java:157)
+
