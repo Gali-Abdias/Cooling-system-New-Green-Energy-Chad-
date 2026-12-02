@@ -22,8 +22,8 @@ public class AuthController {
         String username = credentials.get("username");
         String password = credentials.get("password");
 
-        System.out.println(
-                "DEBUG: AuthController received login request - Username: " + username + ", Password: " + password);
+        // D-01: never write the submitted password to the log
+        System.out.println("DEBUG: AuthController received login request - Username: " + username);
 
         return userService.login(username, password)
                 .map(user -> ResponseEntity.ok().body((Object) user))
@@ -75,6 +75,10 @@ public class AuthController {
 
         if (token == null || newPassword == null) {
             return ResponseEntity.badRequest().body(Map.of("message", "Token and new password are required"));
+        }
+        // D-04: enforce the same 6-character minimum as the frontend form
+        if (newPassword.length() < 6) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Password must be at least 6 characters long"));
         }
 
         try {
