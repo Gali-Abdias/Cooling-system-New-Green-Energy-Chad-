@@ -1,5 +1,11 @@
 {
   "appId": "com.gali.coolingsystem",
   "appName": "Cooling System",
-  "webDir": "dist"
+  "webDir": "dist",
+  "server": {
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
 }
