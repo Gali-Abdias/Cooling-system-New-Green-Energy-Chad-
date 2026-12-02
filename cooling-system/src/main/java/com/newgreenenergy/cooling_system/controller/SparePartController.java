@@ -39,8 +39,14 @@ public class SparePartController {
     }
 
     @PostMapping
-    public SparePart createSparePart(@RequestBody SparePart sparePart) {
-        return sparePartService.createSparePart(sparePart);
+    public ResponseEntity<?> createSparePart(@RequestBody SparePart sparePart) {
+        try {
+            return ResponseEntity.ok(sparePartService.createSparePart(sparePart));
+        } catch (org.springframework.dao.DataIntegrityViolationException e) {
+            // D-09: duplicate SKU (unique constraint) is a conflict, not a server crash
+            return ResponseEntity.status(org.springframework.http.HttpStatus.CONFLICT)
+                    .body(java.util.Map.of("message", "A spare part with this SKU already exists"));
+        }
     }
 
     @PutMapping("/{id}")
