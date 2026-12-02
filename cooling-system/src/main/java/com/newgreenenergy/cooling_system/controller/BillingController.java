@@ -45,12 +45,23 @@ public class BillingController {
     }
 
     @PostMapping("/invoices")
-    public Invoice createInvoice(@RequestBody Invoice invoice) {
-        return billingService.createInvoice(invoice);
+    public ResponseEntity<Invoice> createInvoice(@RequestBody Invoice invoice) {
+        if (isNegative(invoice)) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.ok(billingService.createInvoice(invoice));
+    }
+
+    // D-08: invoice amounts can never be negative
+    private static boolean isNegative(Invoice invoice) {
+        return invoice.getTotalAmount() != null && invoice.getTotalAmount().signum() < 0;
     }
 
     @PutMapping("/invoices/{id}")
     public ResponseEntity<Invoice> updateInvoice(@PathVariable Long id, @RequestBody Invoice invoice) {
+        if (isNegative(invoice)) {
+            return ResponseEntity.badRequest().build();
+        }
         try {
             return ResponseEntity.ok(billingService.updateInvoice(id, invoice));
         } catch (RuntimeException e) {
