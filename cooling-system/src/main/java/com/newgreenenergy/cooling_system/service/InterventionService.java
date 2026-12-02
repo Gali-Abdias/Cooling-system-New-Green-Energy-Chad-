@@ -58,6 +58,9 @@ public class InterventionService {
         return saved;
     }
 
+    // D-10: one transaction so the cancelled invoice is not overwritten by the
+    // stale copy cascaded from the intervention when it is saved
+    @org.springframework.transaction.annotation.Transactional
     public Intervention updateIntervention(Long id, Intervention details) {
         return interventionRepository.findById(id)
                 .map(intervention -> {
