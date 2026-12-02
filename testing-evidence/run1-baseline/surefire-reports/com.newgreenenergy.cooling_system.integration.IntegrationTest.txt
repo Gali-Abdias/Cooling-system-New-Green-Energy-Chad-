@@ -1,0 +1,14 @@
+-------------------------------------------------------------------------------
+Test set: com.newgreenenergy.cooling_system.integration.IntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 17, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.690 s <<< FAILURE! -- in com.newgreenenergy.cooling_system.integration.IntegrationTest
+com.newgreenenergy.cooling_system.integration.IntegrationTest.IT007_interventionService_cancel_updatesInvoiceRowInDatabase -- Time elapsed: 0.130 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <CANCELLED> but was: <ISSUED>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:184)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:179)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1188)
+	at com.newgreenenergy.cooling_system.integration.IntegrationTest.IT007_interventionService_cancel_updatesInvoiceRowInDatabase(IntegrationTest.java:149)
+

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cooling-system</a> &gt; <a href="index.source.html" class="el_package">com.newgreenenergy.cooling_system.controller</a> &gt; <span class="el_source">AuthController.java</span></div><h1>AuthController.java</h1><pre class="source lang-java linenums">package com.newgreenenergy.cooling_system.controller;
+
+import com.newgreenenergy.cooling_system.model.User;
+import com.newgreenenergy.cooling_system.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping(&quot;/api/auth&quot;)
+@CrossOrigin(origins = &quot;*&quot;)
+<span class="fc" id="L15">public class AuthController {</span>
+
+    @Autowired
+    private UserService userService;
+
+    @PostMapping(&quot;/login&quot;)
+    public ResponseEntity&lt;?&gt; login(@RequestBody Map&lt;String, String&gt; credentials) {
+<span class="fc" id="L22">        String username = credentials.get(&quot;username&quot;);</span>
+<span class="fc" id="L23">        String password = credentials.get(&quot;password&quot;);</span>
+
+        // D-01: never write the submitted password to the log
+<span class="fc" id="L26">        System.out.println(&quot;DEBUG: AuthController received login request - Username: &quot; + username);</span>
+
+<span class="fc" id="L28">        return userService.login(username, password)</span>
+<span class="fc" id="L29">                .map(user -&gt; ResponseEntity.ok().body((Object) user))</span>
+<span class="fc" id="L30">                .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(&quot;Invalid credentials&quot;));</span>
+    }
+
+    @PostMapping(&quot;/signup&quot;)
+    public ResponseEntity&lt;?&gt; signup(@RequestBody User user) {
+        try {
+<span class="fc" id="L36">            User createdUser = userService.createUser(user);</span>
+<span class="fc" id="L37">            return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);</span>
+<span class="fc" id="L38">        } catch (Exception e) {</span>
+<span class="fc" id="L39">            return ResponseEntity.badRequest().body(&quot;Error registering user: &quot; + e.getMessage());</span>
+        }
+    }
+
+    @Autowired
+    private com.newgreenenergy.cooling_system.service.PasswordResetService passwordResetService;
+
+    @PostMapping(&quot;/forgot-password&quot;)
+    public ResponseEntity&lt;?&gt; forgotPassword(@RequestBody Map&lt;String, String&gt; request) {
+<span class="fc" id="L48">        String email = request.get(&quot;email&quot;);</span>
+<span class="pc bpc" id="L49" title="1 of 4 branches missed.">        if (email == null || email.trim().isEmpty()) {</span>
+<span class="fc" id="L50">            return ResponseEntity.badRequest().body(Map.of(&quot;message&quot;, &quot;Email is required&quot;));</span>
+        }
+
+        try {
+<span class="fc" id="L54">            passwordResetService.processForgotPassword(email);</span>
+<span class="fc" id="L55">            return ResponseEntity.ok().body(Map.of(&quot;message&quot;, &quot;A password reset link has been successfully sent to &quot; + email + &quot;.&quot;));</span>
+<span class="fc" id="L56">        } catch (RuntimeException e) {</span>
+<span class="fc" id="L57">            String message = e.getMessage();</span>
+<span class="fc" id="L58">            HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;</span>
+            
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">            if (message.contains(&quot;not registered&quot;)) {</span>
+<span class="fc" id="L61">                status = HttpStatus.NOT_FOUND;</span>
+            }
+            
+<span class="fc" id="L64">            return ResponseEntity.status(status).body(Map.of(&quot;message&quot;, message));</span>
+<span class="nc" id="L65">        } catch (Exception e) {</span>
+<span class="nc" id="L66">            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)</span>
+<span class="nc" id="L67">                    .body(Map.of(&quot;message&quot;, &quot;An unexpected error occurred. Please try again later.&quot;));</span>
+        }
+    }
+
+    @PostMapping(&quot;/reset-password&quot;)
+    public ResponseEntity&lt;?&gt; resetPassword(@RequestBody Map&lt;String, String&gt; request) {
+<span class="fc" id="L73">        String token = request.get(&quot;token&quot;);</span>
+<span class="fc" id="L74">        String newPassword = request.get(&quot;password&quot;);</span>
+
+<span class="pc bpc" id="L76" title="2 of 4 branches missed.">        if (token == null || newPassword == null) {</span>
+<span class="nc" id="L77">            return ResponseEntity.badRequest().body(Map.of(&quot;message&quot;, &quot;Token and new password are required&quot;));</span>
+        }
+        // D-04: enforce the same 6-character minimum as the frontend form
+<span class="fc bfc" id="L80" title="All 2 branches covered.">        if (newPassword.length() &lt; 6) {</span>
+<span class="fc" id="L81">            return ResponseEntity.badRequest().body(Map.of(&quot;message&quot;, &quot;Password must be at least 6 characters long&quot;));</span>
+        }
+
+        try {
+<span class="fc" id="L85">            boolean success = passwordResetService.updatePassword(token, newPassword);</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">            if (success) {</span>
+<span class="fc" id="L87">                return ResponseEntity.ok().body(Map.of(&quot;message&quot;, &quot;Password has been successfully updated.&quot;));</span>
+            } else {
+<span class="fc" id="L89">                return ResponseEntity.badRequest().body(Map.of(&quot;message&quot;, &quot;Invalid or expired password reset token.&quot;));</span>
+            }
+<span class="nc" id="L91">        } catch (Exception e) {</span>
+<span class="nc" id="L92">            System.err.println(&quot;Error processing password reset: &quot; + e.getMessage());</span>
+<span class="nc" id="L93">            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)</span>
+<span class="nc" id="L94">                    .body(Map.of(&quot;message&quot;, &quot;An error occurred while processing your request.&quot;));</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

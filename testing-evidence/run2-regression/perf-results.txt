@@ -1,0 +1,2 @@
+ST-005 GET /api/clients (>=200 rows) x100: avg=15.8 ms, p95=33 ms, max=43 ms
+ST-004 login x100: avg=242.8 ms, p95=315 ms, max=415 ms

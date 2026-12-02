@@ -1,0 +1,984 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.newgreenenergy:cooling-system >------------------
+[INFO] Building cooling-system 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ cooling-system ---
+[INFO] argLine set to -javaagent:C:\\Users\\galia\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\galia\\Downloads\\cooling-system\\cooling-system\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ cooling-system ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ cooling-system ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ cooling-system ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ cooling-system ---
+[INFO] Recompiling the module because of added or removed source files.
+[INFO] Compiling 12 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ cooling-system ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.newgreenenergy.cooling_system.CoolingSystemApplicationTests
+19:11:31.041 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.newgreenenergy.cooling_system.CoolingSystemApplicationTests]: CoolingSystemApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:11:31.790 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.newgreenenergy.cooling_system.CoolingSystemApplication for test class com.newgreenenergy.cooling_system.CoolingSystemApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.1)
+
+2026-12-01T19:11:34.642+02:00  INFO 25972 --- [cooling-system-test] [           main] c.n.c.CoolingSystemApplicationTests      : Starting CoolingSystemApplicationTests using Java 17.0.12 with PID 25972 (started by galia in C:\Users\galia\Downloads\cooling-system\cooling-system)
+2026-12-01T19:11:34.646+02:00  INFO 25972 --- [cooling-system-test] [           main] c.n.c.CoolingSystemApplicationTests      : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T19:11:38.202+02:00  INFO 25972 --- [cooling-system-test] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T19:11:38.528+02:00  INFO 25972 --- [cooling-system-test] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 285 ms. Found 10 JPA repository interfaces.
+2026-12-01T19:11:40.809+02:00  INFO 25972 --- [cooling-system-test] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-01T19:11:41.120+02:00  INFO 25972 --- [cooling-system-test] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.0.Final
+2026-12-01T19:11:43.692+02:00  INFO 25972 --- [cooling-system-test] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T19:11:43.885+02:00  INFO 25972 --- [cooling-system-test] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-01T19:11:44.995+02:00  INFO 25972 --- [cooling-system-test] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:coolingtest user=SA
+2026-12-01T19:11:45.002+02:00  INFO 25972 --- [cooling-system-test] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-01T19:11:45.325+02:00  INFO 25972 --- [cooling-system-test] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:coolingtest]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: COOLINGTEST/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T19:11:49.963+02:00  INFO 25972 --- [cooling-system-test] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T19:11:50.299+02:00  INFO 25972 --- [cooling-system-test] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T19:11:50.646+02:00  INFO 25972 --- [cooling-system-test] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-01T19:11:52.187+02:00  WARN 25972 --- [cooling-system-test] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-01T19:11:52.647+02:00  WARN 25972 --- [cooling-system-test] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 974728b6-2bf0-4011-adf1-42f371e3af18
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-01T19:11:52.677+02:00  INFO 25972 --- [cooling-system-test] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-01T19:11:55.011+02:00  INFO 25972 --- [cooling-system-test] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T19:11:55.219+02:00  INFO 25972 --- [cooling-system-test] [           main] c.n.c.CoolingSystemApplicationTests      : Started CoolingSystemApplicationTests in 21.793 seconds (process running for 30.188)
+DEBUG: Created default ADMIN user (admin/admin123)
+Dropped legacy foreign key constraint successfully!
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 28.61 s -- in com.newgreenenergy.cooling_system.CoolingSystemApplicationTests
+[INFO] Running com.newgreenenergy.cooling_system.functional.AuthFunctionalTest
+2026-12-01T19:11:58.365+02:00  INFO 25972 --- [cooling-system-test] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.newgreenenergy.cooling_system.functional.AuthFunctionalTest]: AuthFunctionalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T19:11:58.521+02:00  INFO 25972 --- [cooling-system-test] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.newgreenenergy.cooling_system.CoolingSystemApplication for test class com.newgreenenergy.cooling_system.functional.AuthFunctionalTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.1)
+
+2026-12-01T19:11:59.001+02:00  INFO 25972 --- [cooling-system-test] [           main] c.n.c.functional.AuthFunctionalTest      : Starting AuthFunctionalTest using Java 17.0.12 with PID 25972 (started by galia in C:\Users\galia\Downloads\cooling-system\cooling-system)
+2026-12-01T19:11:59.002+02:00  INFO 25972 --- [cooling-system-test] [           main] c.n.c.functional.AuthFunctionalTest      : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T19:11:59.853+02:00  INFO 25972 --- [cooling-system-test] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T19:12:00.204+02:00  INFO 25972 --- [cooling-system-test] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 345 ms. Found 10 JPA repository interfaces.
+2026-12-01T19:12:03.054+02:00  INFO 25972 --- [cooling-system-test] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-01T19:12:03.213+02:00  INFO 25972 --- [cooling-system-test] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T19:12:03.214+02:00  INFO 25972 --- [cooling-system-test] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-12-01T19:12:03.594+02:00  INFO 25972 --- [cooling-system-test] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 4587 ms
+2026-12-01T19:12:04.380+02:00  INFO 25972 --- [cooling-system-test] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-01T19:12:04.513+02:00  INFO 25972 --- [cooling-system-test] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T19:12:04.519+02:00  INFO 25972 --- [cooling-system-test] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-01T19:12:04.523+02:00  INFO 25972 --- [cooling-system-test] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:coolingtest user=SA
+2026-12-01T19:12:04.524+02:00  INFO 25972 --- [cooling-system-test] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-01T19:12:04.529+02:00  INFO 25972 --- [cooling-system-test] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:coolingtest]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: COOLINGTEST/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T19:12:05.003+02:00  INFO 25972 --- [cooling-system-test] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T19:12:05.154+02:00  INFO 25972 --- [cooling-system-test] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T19:12:06.007+02:00  WARN 25972 --- [cooling-system-test] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-01T19:12:06.195+02:00  WARN 25972 --- [cooling-system-test] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: c4eba015-0fbd-4300-ad93-63f4958a4965
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-01T19:12:06.206+02:00  INFO 25972 --- [cooling-system-test] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-01T19:12:07.559+02:00  INFO 25972 --- [cooling-system-test] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T19:12:07.789+02:00  INFO 25972 --- [cooling-system-test] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 63694 (http) with context path '/'
+2026-12-01T19:12:07.815+02:00  INFO 25972 --- [cooling-system-test] [           main] c.n.c.functional.AuthFunctionalTest      : Started AuthFunctionalTest in 8.903 seconds (process running for 42.785)
+Dropped legacy foreign key constraint successfully!
+DEBUG: Created default ADMIN user (admin/admin123)
+2026-12-01T19:12:09.304+02:00  INFO 25972 --- [cooling-system-test] [o-auto-1-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T19:12:09.306+02:00  INFO 25972 --- [cooling-system-test] [o-auto-1-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T19:12:09.312+02:00  INFO 25972 --- [cooling-system-test] [o-auto-1-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 6 ms
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: wrongPass
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password MISMATCH for user: admin
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: client_5e3e10c2, Password: secret1
+DEBUG: Attempting login for: client_5e3e10c2
+DEBUG: User found: client_5e3e10c2
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: , Password: 
+DEBUG: Attempting login for: 
+DEBUG: User NOT found
+DEBUG: AuthController received login request - Username: rp_40832521, Password: abc123
+DEBUG: Attempting login for: rp_40832521
+DEBUG: User found: rp_40832521
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: rp_40832521, Password: oldPass1
+DEBUG: Attempting login for: rp_40832521
+DEBUG: User found: rp_40832521
+DEBUG: Password MISMATCH for user: rp_40832521
+DEBUG: AuthController received login request - Username: admin@cooling.com, Password: admin123
+DEBUG: Attempting login for: admin@cooling.com
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: null
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password MISMATCH for user: admin
+2026-12-01T19:12:19.043+02:00  WARN 25972 --- [cooling-system-test] [-auto-1-exec-10] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 23505, SQLState: 23505
+2026-12-01T19:12:19.044+02:00  WARN 25972 --- [cooling-system-test] [-auto-1-exec-10] org.hibernate.orm.jdbc.error             : Unique index or primary key violation: "PUBLIC.CONSTRAINT_4D INDEX PUBLIC.CONSTRAINT_INDEX_4 ON PUBLIC.USERS(USERNAME NULLS FIRST) VALUES ( /* 7 */ 'dup_e5d87a1e' )"; SQL statement:
+insert into users (active,email,full_name,password,role,username,id) values (?,?,?,?,?,?,default) [23505-240]
+DEBUG: AuthController received login request - Username: nobody_ea3cf636, Password: admin123
+DEBUG: Attempting login for: nobody_ea3cf636
+DEBUG: User NOT found
+[ERROR] Tests run: 19, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 21.58 s <<< FAILURE! -- in com.newgreenenergy.cooling_system.functional.AuthFunctionalTest
+[ERROR] com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT007_login_responseDoesNotExposePasswordHash -- Time elapsed: 1.222 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: login response leaks the password hash: {"id":1,"username":"admin","password":"$2a$10$Uw/yQlHnGsPRmQJK1xbCD.pq5cJyz7RNapeJrdylfkY5QXaGz3Sz.","fullName":"System Administrator","email":"admin@cooling.com","role":"ADMIN","active":true,"phone":null,"address":null,"client":null} ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:69)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:41)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:255)
+	at com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT007_login_responseDoesNotExposePasswordHash(AuthFunctionalTest.java:66)
+
+[ERROR] com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT017_resetPassword_fiveChars_belowMinimum_returns400 -- Time elapsed: 1.203 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: passwords shorter than 6 characters must be rejected by the server ==> expected: <400> but was: <200>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:590)
+	at com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT017_resetPassword_fiveChars_belowMinimum_returns400(AuthFunctionalTest.java:150)
+
+[ERROR] com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT011_publicSignup_withAdminRole_isRejected -- Time elapsed: 0.244 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: anonymous sign-up must not be able to create an ADMIN account, got 201 ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:41)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:228)
+	at com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT011_publicSignup_withAdminRole_isRejected(AuthFunctionalTest.java:97)
+
+[ERROR] com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT018_resetPassword_emptyPassword_returns400 -- Time elapsed: 0.378 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: an empty password must be rejected ==> expected: <400> but was: <200>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:590)
+	at com.newgreenenergy.cooling_system.functional.AuthFunctionalTest.FT018_resetPassword_emptyPassword_returns400(AuthFunctionalTest.java:157)
+
+[INFO] Running com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest
+2026-12-01T19:12:19.947+02:00  INFO 25972 --- [cooling-system-test] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest]: BusinessFunctionalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T19:12:19.953+02:00  INFO 25972 --- [cooling-system-test] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.newgreenenergy.cooling_system.CoolingSystemApplication for test class com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest
+2026-12-01T19:12:20.768+02:00  WARN 25972 --- [cooling-system-test] [o-auto-1-exec-8] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 23505, SQLState: 23505
+2026-12-01T19:12:20.768+02:00  WARN 25972 --- [cooling-system-test] [o-auto-1-exec-8] org.hibernate.orm.jdbc.error             : Unique index or primary key violation: "PUBLIC.CONSTRAINT_7 INDEX PUBLIC.CONSTRAINT_INDEX_7 ON PUBLIC.SPARE_PARTS(SKU NULLS FIRST) VALUES ( /* 1 */ 'DUP-8d6412ec' )"; SQL statement:
+insert into spare_parts (category,description,image_url,min_stock_level,name,price,quantity_in_stock,sku,supplier,id) values (?,?,?,?,?,?,?,?,?,default) [23505-240]
+Backend Exception caught during PUT /interventions/999999: Intervention not found with id 999999
+java.lang.RuntimeException: Intervention not found with id 999999
+	at com.newgreenenergy.cooling_system.service.InterventionService.lambda$2(InterventionService.java:83)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at com.newgreenenergy.cooling_system.service.InterventionService.updateIntervention(InterventionService.java:83)
+	at com.newgreenenergy.cooling_system.controller.InterventionController.updateIntervention(InterventionController.java:45)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:190)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1003)
+	at org.springframework.web.servlet.FrameworkServlet.doPut(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:650)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:128)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:235)
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:493)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:354)
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:86)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:132)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:244)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:141)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:244)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:141)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:244)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:141)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:244)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:141)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:244)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:141)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:244)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:141)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:244)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:141)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:244)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:141)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:244)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:141)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:244)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:141)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:244)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:337)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:141)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1778)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:946)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:480)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:57)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+[ERROR] Tests run: 21, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 1.559 s <<< FAILURE! -- in com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest
+[ERROR] com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT021_createClient_missingName_returns400 -- Time elapsed: 0.074 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: missing mandatory name must give a validation error, got 500 ==> expected: <400> but was: <500>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:590)
+	at com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT021_createClient_missingName_returns400(BusinessFunctionalTest.java:32)
+
+[ERROR] com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT038_createSparePart_duplicateSku_returns409or400 -- Time elapsed: 0.057 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: duplicate SKU must give a client error, got 500 ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:41)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:228)
+	at com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT038_createSparePart_duplicateSku_returns409or400(BusinessFunctionalTest.java:202)
+
+[ERROR] com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT029_updateIntervention_nonExistentId_returns404 -- Time elapsed: 0.045 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: unknown intervention should give 404, got 400 ==> expected: <404> but was: <400>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:590)
+	at com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT029_updateIntervention_nonExistentId_returns404(BusinessFunctionalTest.java:105)
+
+[ERROR] com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT027_createIntervention_endBeforeStart_returns400 -- Time elapsed: 0.060 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: an intervention ending before it starts must be rejected, got 200 ==> expected: <400> but was: <200>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:590)
+	at com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT027_createIntervention_endBeforeStart_returns400(BusinessFunctionalTest.java:86)
+
+[ERROR] com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT039_listUsers_doesNotExposePasswordHashes -- Time elapsed: 0.049 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: GET /api/users exposes password hashes ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:69)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:41)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:255)
+	at com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT039_listUsers_doesNotExposePasswordHashes(BusinessFunctionalTest.java:213)
+
+[ERROR] com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT032_updateInvoice_negativeAmount_returns400 -- Time elapsed: 0.113 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: a negative invoice amount must be rejected, got 200 ==> expected: <400> but was: <200>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:590)
+	at com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT032_updateInvoice_negativeAmount_returns400(BusinessFunctionalTest.java:144)
+
+[INFO] Running com.newgreenenergy.cooling_system.integration.IntegrationTest
+2026-12-01T19:12:21.518+02:00  INFO 25972 --- [cooling-system-test] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.newgreenenergy.cooling_system.integration.IntegrationTest]: IntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T19:12:21.826+02:00  INFO 25972 --- [cooling-system-test] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.newgreenenergy.cooling_system.CoolingSystemApplication for test class com.newgreenenergy.cooling_system.integration.IntegrationTest
+[ERROR] Tests run: 17, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.690 s <<< FAILURE! -- in com.newgreenenergy.cooling_system.integration.IntegrationTest
+[ERROR] com.newgreenenergy.cooling_system.integration.IntegrationTest.IT007_interventionService_cancel_updatesInvoiceRowInDatabase -- Time elapsed: 0.130 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <CANCELLED> but was: <ISSUED>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:184)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:179)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1188)
+	at com.newgreenenergy.cooling_system.integration.IntegrationTest.IT007_interventionService_cancel_updatesInvoiceRowInDatabase(IntegrationTest.java:149)
+
+[INFO] Running com.newgreenenergy.cooling_system.system.SystemApiTest
+2026-12-01T19:12:24.210+02:00  INFO 25972 --- [cooling-system-test] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.newgreenenergy.cooling_system.system.SystemApiTest]: SystemApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-01T19:12:24.273+02:00  INFO 25972 --- [cooling-system-test] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.newgreenenergy.cooling_system.CoolingSystemApplication for test class com.newgreenenergy.cooling_system.system.SystemApiTest
+DEBUG: AuthController received login request - Username: e2e_17f06101, Password: secret1
+DEBUG: Attempting login for: e2e_17f06101
+DEBUG: User found: e2e_17f06101
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+[PERF] ST-005 GET /api/clients (>=200 rows) x100: avg=17.9 ms, p95=30 ms, max=56 ms
+2026-12-01T19:12:29.451+02:00  WARN 25972 --- [cooling-system-test] [o-auto-1-exec-5] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Unexpected end-of-input: expected close marker for Object (start marker at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN])]
+DEBUG: AuthController received login request - Username: e2epw_e441adaf, Password: newPass9
+DEBUG: Attempting login for: e2epw_e441adaf
+DEBUG: User found: e2epw_e441adaf
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+DEBUG: AuthController received login request - Username: admin, Password: admin123
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+[PERF] ST-004 login x100: avg=272.9 ms, p95=304 ms, max=345 ms
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 33.61 s -- in com.newgreenenergy.cooling_system.system.SystemApiTest
+[INFO] Running com.newgreenenergy.cooling_system.unit.BillingServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.982 s -- in com.newgreenenergy.cooling_system.unit.BillingServiceTest
+[INFO] Running com.newgreenenergy.cooling_system.unit.ClientServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.202 s -- in com.newgreenenergy.cooling_system.unit.ClientServiceTest
+[INFO] Running com.newgreenenergy.cooling_system.unit.EmailServiceTest
+Email successfully sent to: a@test.td
+ERROR: Failed to send HTML email to a@test.td
+Error details: SMTP unreachable
+org.springframework.mail.MailSendException: SMTP unreachable
+	at org.springframework.mail.javamail.JavaMailSender.send(JavaMailSender.java:101)
+	at com.newgreenenergy.cooling_system.service.EmailService.sendHtmlEmail(EmailService.java:57)
+	at com.newgreenenergy.cooling_system.unit.EmailServiceTest.UT036_sendHtmlEmail_smtpFailure_returnsFalse(EmailServiceTest.java:37)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502)
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+CRITICAL: JavaMailSender is null! Ensure spring-boot-starter-mail is in pom.xml and the server has been RESTARTED.
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.474 s -- in com.newgreenenergy.cooling_system.unit.EmailServiceTest
+[INFO] Running com.newgreenenergy.cooling_system.unit.InterventionServiceTest
+Warning: Could not auto-generate invoice for intervention 1: DB error
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in com.newgreenenergy.cooling_system.unit.InterventionServiceTest
+[INFO] Running com.newgreenenergy.cooling_system.unit.PasswordResetServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.678 s -- in com.newgreenenergy.cooling_system.unit.PasswordResetServiceTest
+[INFO] Running com.newgreenenergy.cooling_system.unit.UserServiceTest
+DEBUG: Attempting login for: ghost
+DEBUG: User NOT found
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password match!
+Failed to send welcome email to mgr@test.td: SMTP down
+DEBUG: Attempting login for: admin
+DEBUG: User found: admin
+DEBUG: Password MISMATCH for user: admin
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.116 s -- in com.newgreenenergy.cooling_system.unit.UserServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   AuthFunctionalTest.FT007_login_responseDoesNotExposePasswordHash:66 login response leaks the password hash: {"id":1,"username":"admin","password":"$2a$10$Uw/yQlHnGsPRmQJK1xbCD.pq5cJyz7RNapeJrdylfkY5QXaGz3Sz.","fullName":"System Administrator","email":"admin@cooling.com","role":"ADMIN","active":true,"phone":null,"address":null,"client":null} ==> expected: <false> but was: <true>
+[ERROR]   AuthFunctionalTest.FT011_publicSignup_withAdminRole_isRejected:97 anonymous sign-up must not be able to create an ADMIN account, got 201 ==> expected: <true> but was: <false>
+[ERROR]   AuthFunctionalTest.FT017_resetPassword_fiveChars_belowMinimum_returns400:150 passwords shorter than 6 characters must be rejected by the server ==> expected: <400> but was: <200>
+[ERROR]   AuthFunctionalTest.FT018_resetPassword_emptyPassword_returns400:157 an empty password must be rejected ==> expected: <400> but was: <200>
+[ERROR]   BusinessFunctionalTest.FT021_createClient_missingName_returns400:32 missing mandatory name must give a validation error, got 500 ==> expected: <400> but was: <500>
+[ERROR]   BusinessFunctionalTest.FT027_createIntervention_endBeforeStart_returns400:86 an intervention ending before it starts must be rejected, got 200 ==> expected: <400> but was: <200>
+[ERROR]   BusinessFunctionalTest.FT029_updateIntervention_nonExistentId_returns404:105 unknown intervention should give 404, got 400 ==> expected: <404> but was: <400>
+[ERROR]   BusinessFunctionalTest.FT032_updateInvoice_negativeAmount_returns400:144 a negative invoice amount must be rejected, got 200 ==> expected: <400> but was: <200>
+[ERROR]   BusinessFunctionalTest.FT038_createSparePart_duplicateSku_returns409or400:202 duplicate SKU must give a client error, got 500 ==> expected: <true> but was: <false>
+[ERROR]   BusinessFunctionalTest.FT039_listUsers_doesNotExposePasswordHashes:213 GET /api/users exposes password hashes ==> expected: <false> but was: <true>
+[ERROR]   IntegrationTest.IT007_interventionService_cancel_updatesInvoiceRowInDatabase:149 expected: <CANCELLED> but was: <ISSUED>
+[INFO] 
+[ERROR] Tests run: 101, Failures: 11, Errors: 0, Skipped: 0
+[INFO] 
+[ERROR] There are test failures.
+
+See C:\Users\galia\Downloads\cooling-system\cooling-system\target\surefire-reports for the individual test results.
+See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ cooling-system ---
+[INFO] Loading execution data file C:\Users\galia\Downloads\cooling-system\cooling-system\target\jacoco.exec
+[INFO] Analyzed bundle 'cooling-system' with 30 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:50 min
+[INFO] Finished at: 2026-12-01T19:13:02+02:00
+[INFO] ------------------------------------------------------------------------

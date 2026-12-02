@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ContractService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cooling-system</a> &gt; <a href="index.source.html" class="el_package">com.newgreenenergy.cooling_system.service</a> &gt; <span class="el_source">ContractService.java</span></div><h1>ContractService.java</h1><pre class="source lang-java linenums">package com.newgreenenergy.cooling_system.service;
+
+import com.newgreenenergy.cooling_system.model.Contract;
+import com.newgreenenergy.cooling_system.repository.ContractRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+<span class="fc" id="L12">public class ContractService {</span>
+
+    @Autowired
+    private ContractRepository contractRepository;
+
+    public List&lt;Contract&gt; getAllContracts() {
+<span class="nc" id="L18">        return contractRepository.findAll();</span>
+    }
+
+    public List&lt;Contract&gt; getContractsByClientId(Long clientId) {
+<span class="nc" id="L22">        return contractRepository.findByClientId(clientId);</span>
+    }
+
+    public Optional&lt;Contract&gt; getContractById(Long id) {
+<span class="nc" id="L26">        return contractRepository.findById(id);</span>
+    }
+
+    public Contract createContract(Contract contract) {
+<span class="nc" id="L30">        return contractRepository.save(contract);</span>
+    }
+
+    public Contract updateContract(Long id, Contract details) {
+<span class="nc" id="L34">        return contractRepository.findById(id)</span>
+<span class="nc" id="L35">                .map(contract -&gt; {</span>
+<span class="nc" id="L36">                    contract.setStartDate(details.getStartDate());</span>
+<span class="nc" id="L37">                    contract.setEndDate(details.getEndDate());</span>
+<span class="nc" id="L38">                    contract.setStatus(details.getStatus());</span>
+<span class="nc" id="L39">                    contract.setType(details.getType());</span>
+<span class="nc" id="L40">                    contract.setPrice(details.getPrice());</span>
+<span class="nc" id="L41">                    contract.setDescription(details.getDescription());</span>
+<span class="nc" id="L42">                    contract.setAutoRenewal(details.getAutoRenewal());</span>
+                    // Client usually doesn't change, but if needed logic can be added
+<span class="nc" id="L44">                    return contractRepository.save(contract);</span>
+                })
+<span class="nc" id="L46">                .orElseThrow(() -&gt; new RuntimeException(&quot;Contract not found with id &quot; + id));</span>
+    }
+
+    public void deleteContract(Long id) {
+<span class="nc" id="L50">        contractRepository.deleteById(id);</span>
+<span class="nc" id="L51">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

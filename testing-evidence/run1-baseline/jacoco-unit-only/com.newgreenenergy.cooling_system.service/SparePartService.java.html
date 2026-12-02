@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SparePartService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cooling-system</a> &gt; <a href="index.source.html" class="el_package">com.newgreenenergy.cooling_system.service</a> &gt; <span class="el_source">SparePartService.java</span></div><h1>SparePartService.java</h1><pre class="source lang-java linenums">package com.newgreenenergy.cooling_system.service;
+
+import com.newgreenenergy.cooling_system.model.SparePart;
+import com.newgreenenergy.cooling_system.repository.SparePartRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+<span class="nc" id="L12">public class SparePartService {</span>
+
+    @Autowired
+    private SparePartRepository sparePartRepository;
+
+    public List&lt;SparePart&gt; getAllSpareParts() {
+<span class="nc" id="L18">        return sparePartRepository.findAll();</span>
+    }
+
+    public Optional&lt;SparePart&gt; getSparePartById(Long id) {
+<span class="nc" id="L22">        return sparePartRepository.findById(id);</span>
+    }
+
+    public SparePart createSparePart(SparePart sparePart) {
+<span class="nc" id="L26">        return sparePartRepository.save(sparePart);</span>
+    }
+
+    public SparePart updateSparePart(Long id, SparePart details) {
+<span class="nc" id="L30">        return sparePartRepository.findById(id)</span>
+<span class="nc" id="L31">                .map(part -&gt; {</span>
+<span class="nc" id="L32">                    part.setName(details.getName());</span>
+<span class="nc" id="L33">                    part.setDescription(details.getDescription());</span>
+<span class="nc" id="L34">                    part.setSku(details.getSku());</span>
+<span class="nc" id="L35">                    part.setQuantityInStock(details.getQuantityInStock());</span>
+<span class="nc" id="L36">                    part.setMinStockLevel(details.getMinStockLevel());</span>
+<span class="nc" id="L37">                    part.setPrice(details.getPrice());</span>
+<span class="nc" id="L38">                    part.setSupplier(details.getSupplier());</span>
+<span class="nc" id="L39">                    part.setImageUrl(details.getImageUrl());</span>
+<span class="nc" id="L40">                    part.setCategory(details.getCategory());</span>
+<span class="nc" id="L41">                    return sparePartRepository.save(part);</span>
+                })
+<span class="nc" id="L43">                .orElseThrow(() -&gt; new RuntimeException(&quot;Spare part not found with id &quot; + id));</span>
+    }
+
+    public void deleteSparePart(Long id) {
+<span class="nc" id="L47">        sparePartRepository.deleteById(id);</span>
+<span class="nc" id="L48">    }</span>
+
+    public List&lt;SparePart&gt; getLowStockParts(Integer threshold) {
+<span class="nc" id="L51">        return sparePartRepository.findByQuantityInStockLessThan(threshold);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

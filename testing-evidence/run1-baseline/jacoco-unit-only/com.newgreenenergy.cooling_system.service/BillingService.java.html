@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BillingService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cooling-system</a> &gt; <a href="index.source.html" class="el_package">com.newgreenenergy.cooling_system.service</a> &gt; <span class="el_source">BillingService.java</span></div><h1>BillingService.java</h1><pre class="source lang-java linenums">package com.newgreenenergy.cooling_system.service;
+
+import com.newgreenenergy.cooling_system.model.Invoice;
+import com.newgreenenergy.cooling_system.model.InvoiceStatus;
+import com.newgreenenergy.cooling_system.model.Intervention;
+import com.newgreenenergy.cooling_system.model.Expense;
+import com.newgreenenergy.cooling_system.repository.InvoiceRepository;
+import com.newgreenenergy.cooling_system.repository.InterventionRepository;
+import com.newgreenenergy.cooling_system.repository.ExpenseRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+<span class="fc" id="L19">public class BillingService {</span>
+
+    @Autowired
+    private InvoiceRepository invoiceRepository;
+
+    @Autowired
+    private InterventionRepository interventionRepository;
+
+    @Autowired
+    private ExpenseRepository expenseRepository;
+
+    // Invoice Methods
+    public List&lt;Invoice&gt; getAllInvoices() {
+<span class="nc" id="L32">        return invoiceRepository.findAll();</span>
+    }
+
+    public List&lt;Invoice&gt; getInvoicesByClientId(Long clientId) {
+<span class="nc" id="L36">        return invoiceRepository.findByClientId(clientId);</span>
+    }
+
+    public Optional&lt;Invoice&gt; getInvoiceById(Long id) {
+<span class="nc" id="L40">        return invoiceRepository.findById(id);</span>
+    }
+
+    public Invoice createInvoice(Invoice invoice) {
+<span class="nc" id="L44">        return invoiceRepository.save(invoice);</span>
+    }
+
+    public Invoice updateInvoice(Long id, Invoice details) {
+<span class="fc" id="L48">        return invoiceRepository.findById(id)</span>
+<span class="fc" id="L49">                .map(inv -&gt; {</span>
+<span class="fc" id="L50">                    inv.setIssuedDate(details.getIssuedDate());</span>
+<span class="fc" id="L51">                    inv.setDueDate(details.getDueDate());</span>
+<span class="fc" id="L52">                    inv.setTotalAmount(details.getTotalAmount());</span>
+<span class="fc" id="L53">                    inv.setStatus(details.getStatus());</span>
+<span class="fc" id="L54">                    inv.setNotes(details.getNotes());</span>
+<span class="fc" id="L55">                    return invoiceRepository.save(inv);</span>
+                })
+<span class="fc" id="L57">                .orElseThrow(() -&gt; new RuntimeException(&quot;Invoice not found with id &quot; + id));</span>
+    }
+
+    public void deleteInvoice(Long id) {
+<span class="nc" id="L61">        invoiceRepository.deleteById(id);</span>
+<span class="nc" id="L62">    }</span>
+
+    // Generate invoices for interventions that don't have one yet
+    public int generateMissingInvoices() {
+<span class="fc" id="L66">        List&lt;Intervention&gt; allInterventions = interventionRepository.findAll();</span>
+<span class="fc" id="L67">        int count = 0;</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        for (Intervention intervention : allInterventions) {</span>
+<span class="fc" id="L69">            Optional&lt;Invoice&gt; existing = invoiceRepository.findByInterventionId(intervention.getId());</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">            if (existing.isEmpty()) {</span>
+<span class="fc" id="L71">                Invoice invoice = new Invoice();</span>
+<span class="fc" id="L72">                invoice.setClient(intervention.getClient());</span>
+<span class="fc" id="L73">                invoice.setIntervention(intervention);</span>
+<span class="fc" id="L74">                invoice.setIssuedDate(LocalDateTime.now());</span>
+<span class="fc" id="L75">                invoice.setDueDate(LocalDateTime.now().plusDays(30));</span>
+<span class="fc" id="L76">                invoice.setTotalAmount(new BigDecimal(&quot;0.00&quot;));</span>
+<span class="fc" id="L77">                invoice.setStatus(InvoiceStatus.ISSUED);</span>
+<span class="fc" id="L78">                invoice.setNotes(&quot;Invoice for: &quot; + intervention.getTitle());</span>
+<span class="fc" id="L79">                invoiceRepository.save(invoice);</span>
+<span class="fc" id="L80">                count++;</span>
+            }
+        }
+<span class="fc" id="L83">        return count;</span>
+    }
+
+    // Expense Methods
+    public List&lt;Expense&gt; getAllExpenses() {
+<span class="nc" id="L88">        return expenseRepository.findAll();</span>
+    }
+
+    public Expense createExpense(Expense expense) {
+<span class="nc" id="L92">        return expenseRepository.save(expense);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

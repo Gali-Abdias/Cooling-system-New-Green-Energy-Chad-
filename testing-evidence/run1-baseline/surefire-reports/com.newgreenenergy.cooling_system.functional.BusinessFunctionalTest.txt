@@ -1,0 +1,58 @@
+-------------------------------------------------------------------------------
+Test set: com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest
+-------------------------------------------------------------------------------
+Tests run: 21, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 1.559 s <<< FAILURE! -- in com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest
+com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT021_createClient_missingName_returns400 -- Time elapsed: 0.074 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: missing mandatory name must give a validation error, got 500 ==> expected: <400> but was: <500>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:590)
+	at com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT021_createClient_missingName_returns400(BusinessFunctionalTest.java:32)
+
+com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT038_createSparePart_duplicateSku_returns409or400 -- Time elapsed: 0.057 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: duplicate SKU must give a client error, got 500 ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:41)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:228)
+	at com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT038_createSparePart_duplicateSku_returns409or400(BusinessFunctionalTest.java:202)
+
+com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT029_updateIntervention_nonExistentId_returns404 -- Time elapsed: 0.045 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: unknown intervention should give 404, got 400 ==> expected: <404> but was: <400>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:590)
+	at com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT029_updateIntervention_nonExistentId_returns404(BusinessFunctionalTest.java:105)
+
+com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT027_createIntervention_endBeforeStart_returns400 -- Time elapsed: 0.060 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: an intervention ending before it starts must be rejected, got 200 ==> expected: <400> but was: <200>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:590)
+	at com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT027_createIntervention_endBeforeStart_returns400(BusinessFunctionalTest.java:86)
+
+com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT039_listUsers_doesNotExposePasswordHashes -- Time elapsed: 0.049 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: GET /api/users exposes password hashes ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:69)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:41)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:255)
+	at com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT039_listUsers_doesNotExposePasswordHashes(BusinessFunctionalTest.java:213)
+
+com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT032_updateInvoice_negativeAmount_returns400 -- Time elapsed: 0.113 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: a negative invoice amount must be rejected, got 200 ==> expected: <400> but was: <200>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:590)
+	at com.newgreenenergy.cooling_system.functional.BusinessFunctionalTest.FT032_updateInvoice_negativeAmount_returns400(BusinessFunctionalTest.java:144)
+
