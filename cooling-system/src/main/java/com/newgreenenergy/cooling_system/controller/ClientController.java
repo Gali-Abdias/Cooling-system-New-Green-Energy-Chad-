@@ -29,8 +29,12 @@ public class ClientController {
     }
 
     @PostMapping
-    public Client createClient(@RequestBody Client client) {
-        return clientService.createClient(client);
+    public ResponseEntity<?> createClient(@RequestBody Client client) {
+        // D-05: missing mandatory name is a client error (400), not a server error (500)
+        if (client.getName() == null || client.getName().isBlank()) {
+            return ResponseEntity.badRequest().body(java.util.Map.of("message", "Client name is required"));
+        }
+        return ResponseEntity.ok(clientService.createClient(client));
     }
 
     @PutMapping("/{id}")
