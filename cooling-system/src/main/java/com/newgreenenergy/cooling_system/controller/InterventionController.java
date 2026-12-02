@@ -34,17 +34,33 @@ public class InterventionController {
     }
 
     @PostMapping
-    public Intervention createIntervention(@RequestBody Intervention intervention) {
-        return interventionService.createIntervention(intervention);
+    public ResponseEntity<Intervention> createIntervention(@RequestBody Intervention intervention) {
+        if (endsBeforeStart(intervention)) {
+            return ResponseEntity.badRequest().header("X-Error-Reason", "Scheduled end is before scheduled start").build();
+        }
+        return ResponseEntity.ok(interventionService.createIntervention(intervention));
+    }
+
+    // D-06: an intervention cannot end before it starts
+    private static boolean endsBeforeStart(Intervention i) {
+        return i.getScheduledStart() != null && i.getScheduledEnd() != null
+                && i.getScheduledEnd().isBefore(i.getScheduledStart());
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Intervention> updateIntervention(@PathVariable Long id,
             @RequestBody Intervention intervention) {
+        if (endsBeforeStart(intervention)) {
+            return ResponseEntity.badRequest().header("X-Error-Reason", "Scheduled end is before scheduled start").build();
+        }
         try {
             return ResponseEntity.ok(interventionService.updateIntervention(id, intervention));
         } catch (RuntimeException e) {
             System.err.println("Backend Exception caught during PUT /interventions/" + id + ": " + e.getMessage());
+            // D-07: unknown id is "not found", not "bad request"
+            if (e.getMessage() != null && e.getMessage().startsWith("Intervention not found")) {
+                return ResponseEntity.notFound().build();
+            }
             e.printStackTrace();
             return ResponseEntity.badRequest().header("X-Error-Reason", e.getMessage() != null ? e.getMessage().replace('\n', ' ') : "Unknown Error").build();
         }
