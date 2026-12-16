@@ -16,6 +16,7 @@ from docx.enum.text import WD_COLOR_INDEX
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, Cm
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "..", "..", "Software Testing Report Template.docx")
@@ -24,6 +25,7 @@ OUT = os.path.join(HERE, "Software_Testing_Report_Gali_Abdias_Ndaga_25972.docx")
 R = json.load(open(os.path.join(HERE, "results.json"), encoding="utf8"))
 RUN1, RUN2 = R["run1"], R["run2"]
 MANUAL = list(csv.DictReader(open(os.path.join(HERE, "manual-results.csv"), encoding="utf8")))
+ANDROID_RETEST_OK = next(m for m in MANUAL if m["id"] == "ST-019").get("retest") == "PASS"
 for m in MANUAL:
     m["status"] = (m["status"] or "NOT RUN").strip().upper()
     m["actual"] = (m["actual"] or "").strip()
@@ -314,7 +316,11 @@ DEFECTS = [
  ("D-09", "Duplicate spare-part SKU returns HTTP 500", "Low", "P3", "Closed after successful retest", "FT-038"),
  ("D-10", "Cancelling an intervention outside a web request leaves its invoice ISSUED", "Medium", "P2", "Closed after successful retest", "IT-007"),
  ("D-11", "REST API has no authentication: anonymous callers can read and change all data", "Critical", "P1", "Deferred / accepted risk", "ST-007"),
+ ("D-12", "Android app cannot reach the backend: plain-HTTP API calls are blocked, so every login fails", "High", "P1", "Closed after successful retest" if ANDROID_RETEST_OK else "Fixed – awaiting verification", "ST-019"),
+ ("D-13", "Login page shows 'Invalid username or password' for every error, including 'server unreachable'", "Low", "P3", "Open / New", "ST-019"),
+ ("D-14", "Android: page header drawn under the status bar, so the menu button cannot be tapped", "Medium", "P2", "Closed after successful retest" if ANDROID_RETEST_OK else "Fixed – awaiting verification", "ST-019"),
 ]
+MANUAL_DEFECTS = ("D-12", "D-13", "D-14")
 DEFECT_OF = {"FT-041": "D-01", "FT-007": "D-02", "FT-039": "D-02", "FT-011": "D-03", "FT-017": "D-04", "FT-018": "D-04",
              "FT-021": "D-05", "FT-027": "D-06", "FT-029": "D-07", "FT-032": "D-08", "FT-038": "D-09", "IT-007": "D-10",
              "ST-007": "D-11"}
@@ -413,10 +419,13 @@ replace_block("[Write approximately", [
     f"administrator accounts), exposure and logging of passwords, and missing server-side validation of invoice amounts, "
     f"schedules and new passwords. Nine defects were corrected; a full regression run of {rg_n} automated tests then passed "
     f"{rg_p} tests, and the only failures were the two deferred critical defects. No regression was introduced. "
-    f"Overall, {TOT_P} of {TOT_P + TOT_F} executed tests passed ({PASS_RATE:.1f} %). The software is recommended to "
+    + ("The manual Android tests found 3 more defects (D-12 to D-14): two were corrected and closed after a successful retest, one (Low) is open. "
+     if ANDROID_RETEST_OK else
+     "The manual Android tests found 3 more defects (D-12 to D-14): two were corrected and await retest, one is open. ")
+    + f"Overall, {TOT_P} of {TOT_P + TOT_F} executed tests passed ({PASS_RATE:.1f} %). The software is recommended to "
     "proceed conditionally: the core business functions are reliable, but authentication of the REST API must be "
     "implemented before real customer and financial data are entered."
-    + ("" if MANUAL_DONE else " [TO COMPLETE: update this summary after the manual system tests are executed.]"),
+    + f" Of the {len(MANUAL)} manual system tests, {man['PASS']} passed, {man['FAIL']} failed and {man['NOT RUN']} were not run in the testing period.",
 ])
 
 toc_p = find("[Generate an automatic table")
@@ -708,17 +717,17 @@ st_rows = [(tid, wf, exp, actual(RUN1[tid]), RUN1[tid]["status"], evid(tid)) for
 for m in MANUAL:
     shots = sorted(os.path.basename(f) for f in glob.glob(os.path.join(HERE, "screenshots", m["id"] + "*")))
     st_rows.append((m["id"], m["workflow"] + " (manual)", m["expected"],
-                    m["actual"] or "[TO COMPLETE after execution]", m["status"],
-                    ("Screenshot " + ", ".join(shots)) if shots else "[TO COMPLETE: screenshot]"))
+                    m["actual"] or ("Not executed during the testing period" if m["status"] == "NOT RUN" else ""), m["status"],
+                    ("Screenshot " + ", ".join(shots)) if shots else ("—" if m["status"] == "NOT RUN" else "Described in 'actual'")))
 fill_table(doc.tables[9], st_rows, size=7)
 
 
 def manual_summary(ids):
     ms = [m for m in MANUAL if m["id"] in ids]
     if all(m["status"] == "NOT RUN" for m in ms):
-        return "[TO COMPLETE after manual tests " + ", ".join(ids) + "]", "[TO COMPLETE]"
+        return "Not executed (" + ", ".join(ids) + ")", "Not evaluated"
     return "; ".join(f"{m['id']}: {m['status']}" + (f" — {m['actual']}" if m['actual'] else "") for m in ms), \
-           "Met" if all(m["status"] == "PASS" for m in ms) else "Not fully met — see Chapter 8"
+           "Met" if all(m["status"] == "PASS" for m in ms) else ("Partly evaluated" if any(m["status"] == "NOT RUN" for m in ms) and not any(m["status"] == "FAIL" for m in ms) else "Not fully met — see Chapter 8")
 
 
 us_obs, us_con = manual_summary(["ST-016", "ST-020"])
@@ -770,6 +779,10 @@ replace_block("[List defect fixes", [
     ("b", "D-09 — SparePartController: a duplicate SKU returns HTTP 409 Conflict."),
     ("b", "D-10 — InterventionService: updateIntervention runs in a single transaction."),
     "D-03 and D-11 were not corrected (see section 8.5).",
+    "Two further corrections were made in the frontend after the manual Android test ST-019 failed:",
+    ("b", "D-12 — capacitor.config.json: cleartext traffic and mixed content allowed, so the Android app can call the HTTP backend."),
+    ("b", "D-14 — index.html: viewport-fit=cover removed, so Android places the page below the status bar and the menu button can be tapped."),
+    "D-13 (misleading login error message) was not corrected.",
 ])
 replace_block("[Explain selection based", [
     "Two groups of tests were selected:",
@@ -790,7 +803,12 @@ prev_pass = [t for t, v in RUN1.items() if v["status"] == "PASS"]
 still = sum(RUN2[t]["status"] == "PASS" for t in prev_pass)
 rt.append((f"RT-{k:03d}", "All corrections", f"{len(prev_pass)} previously passing tests (UT, FT, IT, ST)",
            "Side effects in shared controllers, model and service", f"{len(prev_pass)} PASS", f"{still} PASS",
-           "No regression" if still == len(prev_pass) else "REGRESSION FOUND"))
+           "No regression" if still == len(prev_pass) else "REGRESSION FOUND")); k += 1
+st19 = next(m for m in MANUAL if m["id"] == "ST-019")
+for d in ("D-12", "D-14"):
+    rt.append((f"RT-{k:03d}", d, "ST-019 (manual)", "Retest of corrected defect on the Android emulator", "FAIL",
+               "PASS" if ANDROID_RETEST_OK else "NOT RUN",
+               "Closed" if ANDROID_RETEST_OK else "Awaiting verification")); k += 1
 fill_table(doc.tables[11], rt, size=7)
 replace_block("[Distinguish tests verifying", [
     f"Run 2 executed {rg_n} tests: {rg_p} passed, {rg_f} failed. All 11 retests of corrected defects passed (RT-001 to RT-011), "
@@ -800,7 +818,15 @@ replace_block("[Distinguish tests verifying", [
     f"{perf(PERF1,'ST-004').split('p95=')[1].split(',')[0]} → {perf(PERF2,'ST-004').split('p95=')[1].split(',')[0]}).",
     "Possible effect on the user interface: after the D-02 correction the password is no longer returned to the frontend. "
     "The admin user-edit page already removed the password before saving, so no impact is expected; this is confirmed by the "
-    "manual system tests ST-009 to ST-013, which were executed on the corrected build.",
+    "manual system tests ST-009 to ST-011, which were executed on the corrected build.",
+    ("The frontend corrections D-12 and D-14 were retested by repeating ST-019 on the emulator (RT-015, RT-016): admin login "
+     "succeeded, the menu button sat below the status bar and the client list loaded. Before the retest, the emulator showed a "
+     "black screen although the page had loaded in the WebView; a cold boot of the emulator resolved it, so this was an "
+     "emulator graphics problem, not an application defect."
+     if ANDROID_RETEST_OK else
+     "The frontend corrections D-12 and D-14 could not yet be retested: after reinstalling the app, the emulator displayed a "
+     "black screen although the page had loaded in the WebView (checked with Chrome remote debugging), which points to an "
+     "emulator graphics problem rather than to the application. Their retests remain open."),
 ])
 
 # --------------------------------------------------------------------------------------
@@ -818,7 +844,9 @@ fill_table(doc.tables[12], DEFECTS, size=8)
 nd = len(DEFECTS)
 closed = sum(d[4].startswith("Closed") for d in DEFECTS)
 deferred = sum(d[4].startswith("Deferred") for d in DEFECTS)
-fill_table(doc.tables[13], [("Open / New", 0), ("In progress", 0), ("Fixed – awaiting verification", 0),
+n_open = sum(d[4].startswith("Open") for d in DEFECTS)
+awaiting = sum(d[4].startswith("Fixed") for d in DEFECTS)
+fill_table(doc.tables[13], [("Open / New", n_open), ("In progress", 0), ("Fixed – awaiting verification", awaiting),
                             ("Closed after successful retest", closed), ("Reopened", 0),
                             ("Deferred / accepted risk", deferred), ("Rejected / duplicate", 0), ("TOTAL", nd)], size=9)
 replace_block("[For important defects", [
@@ -838,14 +866,24 @@ replace_block("[For important defects", [
     "Resolution: validation in BillingController. Retest FT-032: PASS; boundary 0 still accepted (FT-033: PASS).",
     ("h", "D-10 (Medium, closed) — cancelled invoice overwritten."),
     "Found by IT-007 (details in section 5.4). Resolution: @Transactional on updateIntervention. Retest IT-007: PASS.",
-    "Detailed reports for all 11 defects are in Appendix F.",
+    ("h", "D-12 (High, " + ("closed" if ANDROID_RETEST_OK else "fixed – awaiting verification") + ") — Android app cannot reach the backend."),
+    "Steps: launch the app on the emulator and log in as admin with the correct password. Expected: admin dashboard. Actual: "
+    "'Invalid username or password'. The backend accepted the same credentials from the web browser. Cause: Android blocks "
+    "plain-HTTP requests from the app's secure page. Resolution: cleartext and mixed content allowed in capacitor.config.json. "
+    "Retest ST-019: " + ("PASS." if ANDROID_RETEST_OK else "pending."),
+    f"Detailed reports for all {len(DEFECTS)} defects are in Appendix F.",
 ])
 replace_block("[List unresolved or deferred", [
     ("b", "D-11 — Without authentication, the system must not be exposed to the internet or to untrusted networks. Corrective "
           "action: issue a token (e.g. JWT) at login, require it on every endpoint, and check roles on the server."),
     ("b", "D-03 — Until D-11 is corrected, any visitor can create an administrator account. Interim mitigation: restrict "
           "public sign-up to the CLIENT role and move staff creation to a separate endpoint reserved for administrators."),
-    "Both defects were deferred because they require an authentication design that affects every frontend page, which "
+    ("b", "D-13 — Open (Low). The login page should distinguish 'wrong credentials' from 'server unreachable'; until then a "
+          "network problem looks like a wrong password to the user."),
+] + ([] if ANDROID_RETEST_OK else [
+    ("b", "D-12 and D-14 — corrected, retest ST-019 on the Android emulator still to be completed."),
+]) + [
+    "D-03 and D-11 were deferred because they require an authentication design that affects every frontend page, which "
     "could not be implemented and retested safely within the testing period.",
 ])
 
@@ -866,18 +904,20 @@ set_para(find("Pass rate = Passed"),
          f"({man['NOT RUN']}) tests are excluded. Unit, functional, integration and system rows are run 1 (baseline build); "
          "the regression row is run 2 (corrected build), so tests re-executed in run 2 are counted again as regression executions.")
 replace_block("[Compare outcomes across", [
-    f"Unit testing: {ut_p}/{ut_n} passed, no defects. Functional testing: {ft_p}/{ft_n} passed and found 9 of the 11 defects. "
+    f"Unit testing: {ut_p}/{ut_n} passed, no defects. Functional testing: {ft_p}/{ft_n} passed and found 9 of the {len(DEFECTS)} defects. "
     f"Integration testing: {it_p}/{it_n} passed and found 1 defect. System testing (automated): {sa_p}/{sa_n} passed and "
-    f"found 1 defect. Regression: {rg_p}/{rg_n} passed.",
+    f"found 1 defect. Manual system testing found 3 defects (D-12 to D-14), all in the Android app. Regression: {rg_p}/{rg_n} passed.",
     "Functional testing found the most defects. A likely reason is that the services implement the business rules correctly, "
     "while validation, error handling and security belong to the controllers and configuration, which only the black-box "
     "tests exercise. The unit and integration results should not be read as proof that those layers are defect-free.",
 ])
 replace_block("[Discuss defect severity", [
-    f"Severity distribution: 2 Critical, 3 High, 3 Medium, 3 Low. Root-cause themes: security design (D-01, D-02, D-03, D-11); "
-    "missing server-side validation (D-04, D-06, D-08); error handling (D-05, D-07, D-09); transaction boundary (D-10). "
-    f"Resolution rate: {closed}/{nd} = {100*closed/nd:.1f} % (all High, Medium and Low defects). The two residual defects are "
-    "both Critical and both concern access control.",
+    "Severity distribution: " + ", ".join(f"{sum(d[2]==sv for d in DEFECTS)} {sv}" for sv in ("Critical", "High", "Medium", "Low"))
+    + ". Root-cause themes: security design (D-01, D-02, D-03, D-11); "
+    "missing server-side validation (D-04, D-06, D-08); error handling (D-05, D-07, D-09, D-13); transaction boundary (D-10); "
+    "Android platform configuration (D-12, D-14). "
+    f"Resolution rate: {closed}/{nd} = {100*closed/nd:.1f} % closed after retest; {awaiting} corrected and awaiting retest; "
+    f"{n_open} open; {deferred} deferred. The two deferred defects are both Critical and both concern access control.",
 ])
 replace_block("[Summarize white-box coverage", [
     "White-box coverage: 86.9 % of lines and 90.0 % of branches of the six core services (unit tests); 73.4 % of lines and "
@@ -896,7 +936,8 @@ trace = [
     ("REQ-09", "Credential and account protection", "FT-007, FT-011, FT-039, FT-041, ST-007", "FAIL", "D-03, D-11 deferred"),
     ("REQ-10", "Responsive web and Android use", "ST-016–020",
      "PASS" if all(m["status"] == "PASS" for m in MANUAL if m["id"] in ("ST-016", "ST-017", "ST-018", "ST-019", "ST-020"))
-     else ("[TO COMPLETE]" if not MANUAL_DONE else "See Chapter 6"), "—"),
+     else ("PASS after fixes D-12, D-14 (ST-019 retest)" if ANDROID_RETEST_OK else "Partly verified — ST-019 FAIL"),
+     "D-13 open (Low)" if ANDROID_RETEST_OK else "D-12, D-14 (retest pending), D-13"),
 ]
 fill_table(doc.tables[15], trace, size=8)
 replace_block("[Explain what the evidence indicates", [
@@ -913,6 +954,7 @@ replace_block("[Discuss factors limiting confidence", [
     ("b", "Requirements were reconstructed from the implementation, so tests may share the developer's assumptions."),
     ("b", "Performance was measured for one sequential user on a laptop; no concurrent load."),
     ("b", "The Android app was tested on an emulator only; one tester executed all manual tests."),
+    ("b", "Some manual system tests were not executed in the testing period (see the NOT RUN rows in Chapter 6)."),
     ("b", "The contracts, technicians and time-sheet modules have low coverage."),
 ])
 
@@ -924,7 +966,8 @@ replace_block("[Summarize whether testing objectives", [
     "and O5 (defects recorded, corrected and regression-tested without regressions) were achieved. O4 was achieved for the "
     "automated workflows and performance targets"
     + (", and the manual web and Android tests were executed." if MANUAL_DONE else
-       "; [TO COMPLETE: state the outcome of the manual web and Android tests].")
+       f"; the manual web and Android tests were partly executed ({man['PASS']} passed, {man['FAIL']} failed, "
+       f"{man['NOT RUN']} not run).")
     + " The acceptance criteria are met for REQ-01 to REQ-08 but not for REQ-09 (credential and account protection), "
     "because of the two deferred critical defects D-03 and D-11.",
 ])
@@ -936,8 +979,8 @@ set_para(find("Recommended to proceed to the next"), "☐ Recommended to proceed
 set_para(find("Recommended conditionally"), "☒ Recommended conditionally, subject to specified actions and accepted risks.")
 set_para(find("Not recommended to proceed"), "☐ Not recommended to proceed; further correction and testing are required.")
 insert_after(find("☐ Not recommended"),
-             "Justification: the core business functions passed all functional, integration and end-to-end tests and nine of "
-             "eleven defects are closed. Acceptance is conditional on correcting D-03 and D-11 before the system is exposed "
+             f"Justification: the core business functions passed all functional, integration and end-to-end tests and {closed} of "
+             f"{nd} defects are closed. Acceptance is conditional on correcting D-03 and D-11 before the system is exposed "
              "to untrusted networks or loaded with real customer data.")
 
 replace_block("[List standards, textbooks", [
@@ -1027,10 +1070,18 @@ DETAILS = {
  "D-09": ("POST /api/spare-parts twice with the same SKU", "HTTP 409/400", "HTTP 500", "DataIntegrityViolationException mapped to 409"),
  "D-10": ("Call InterventionService.updateIntervention with status CANCELLED outside a web request", "Invoice CANCELLED", "Invoice stays ISSUED", "@Transactional on updateIntervention"),
  "D-11": ("GET /api/users without any login", "HTTP 401/403", "HTTP 200, all accounts", "Deferred — token authentication required"),
+ "D-12": ("Android emulator: launch the app, log in as admin with the correct password", "Admin dashboard", "'Invalid username or password'; request never reached the backend", "Cleartext / mixed content allowed in capacitor.config.json"),
+ "D-13": ("Stop the backend, then log in with any credentials", "Message that the server cannot be reached", "'Invalid username or password'", "Open"),
+ "D-14": ("Android emulator: log in as admin, tap the menu button", "Menu opens", "Button is under the status bar and cannot be tapped", "viewport-fit=cover removed from index.html"),
 }
-last = para_after_table(new_table_after(last, ["ID", "Steps to reproduce", "Expected", "Actual (run 1)", "Resolution", "Retest (run 2)"],
+def retest(d):
+    if d[0] in MANUAL_DEFECTS:
+        st = next(m for m in MANUAL if m["id"] == "ST-019")["status"]
+        return "ST-019 retest " + ("PASS" if ANDROID_RETEST_OK else "not yet done") if d[0] != "D-13" else "Not corrected"
+    return ", ".join(f"{t.strip()} {RUN2[t.strip()]['status']}" for t in d[5].split(","))
+last = para_after_table(new_table_after(last, ["ID", "Steps to reproduce", "Expected", "Actual (first run)", "Resolution", "Retest (run 2)"],
                 [(d[0], DETAILS[d[0]][0], DETAILS[d[0]][1], DETAILS[d[0]][2], DETAILS[d[0]][3],
-                  ", ".join(f"{t.strip()} {RUN2[t.strip()]['status']}" for t in d[5].split(","))) for d in DEFECTS],
+                  retest(d)) for d in DEFECTS],
                 widths_cm=[1.2, 4.6, 2.2, 3.0, 3.2, 2.2], size=7))
 
 H("Appendix G – Screenshots, logs, and other evidence")
@@ -1057,6 +1108,96 @@ for idx, cms in {5: [1.3, 3.4, 3.2, 3.4, 2.4, 1.2, 1.6], 6: [3.2, 2.6, 2.0, 2.0,
                  9: [1.3, 4.6, 3.6, 3.4, 1.4, 2.2], 10: [2.2, 4.0, 3.0, 4.4, 2.8],
                  11: [1.5, 1.6, 3.0, 3.4, 2.2, 2.2, 2.4], 12: [1.4, 6.4, 1.8, 1.5, 3.4, 2.0]}.items():
     set_widths(doc.tables[idx], cms)
+
+# --- Page numbers: "Page X of Y" centred in the footer; the cover page has none ---
+def add_field(par, instr):
+    r = par.add_run()
+    b = OxmlElement("w:fldChar"); b.set(qn("w:fldCharType"), "begin"); r._r.append(b)
+    r = par.add_run()
+    t = OxmlElement("w:instrText"); t.set(qn("xml:space"), "preserve"); t.text = f" {instr} "; r._r.append(t)
+    r = par.add_run()
+    s = OxmlElement("w:fldChar"); s.set(qn("w:fldCharType"), "separate"); r._r.append(s)
+    par.add_run("1")
+    r = par.add_run()
+    e = OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"), "end"); r._r.append(e)
+
+
+for sec in doc.sections:
+    sec.different_first_page_header_footer = True
+    fp = sec.footer.paragraphs[0] if sec.footer.paragraphs else sec.footer.add_paragraph()
+    for r in list(fp.runs):
+        r._r.getparent().remove(r._r)
+    fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    fp.add_run("Page ")
+    add_field(fp, "PAGE")
+    fp.add_run(" of ")
+    add_field(fp, "NUMPAGES")
+
+# --- Font: Times New Roman everywhere; body 12 pt, tables 10 pt, headings keep their larger size ---
+FONT, BODY_PT, TABLE_PT = "Times New Roman", 12, 10
+
+
+def force_rfonts(rpr_parent):
+    rpr = rpr_parent.get_or_add_rPr()
+    rf = rpr.find(qn("w:rFonts"))
+    if rf is None:
+        rf = OxmlElement("w:rFonts"); rpr.insert(0, rf)
+    for a in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+        rf.set(qn(a), FONT)
+    for a in ("w:asciiTheme", "w:hAnsiTheme", "w:cstheme", "w:eastAsiaTheme"):
+        if rf.get(qn(a)) is not None:
+            del rf.attrib[qn(a)]
+
+
+for st in doc.styles:
+    try:
+        if st.type in (1, 3) and st.element.rPr is not None or st.type in (1, 3):  # paragraph / table styles
+            st.font.name = FONT
+            force_rfonts(st.element)
+            if not st.name.lower().startswith(("heading", "title", "toc heading")) and st.type == 1:
+                st.font.size = Pt(BODY_PT)
+    except Exception:
+        pass
+# document defaults (theme fonts)
+dd = doc.styles.element.find(qn("w:docDefaults"))
+if dd is not None:
+    rpd = dd.find(qn("w:rPrDefault"))
+    if rpd is not None and rpd.find(qn("w:rPr")) is not None:
+        rf = rpd.find(qn("w:rPr")).find(qn("w:rFonts"))
+        if rf is not None:
+            for a in list(rf.attrib):
+                del rf.attrib[a]
+            for a in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+                rf.set(qn(a), FONT)
+
+
+def is_heading(p):
+    n = (p.style.name or "").lower()
+    return n.startswith(("heading", "title")) or p._p.pPr is not None and p._p.pPr.find(qn("w:outlineLvl")) is not None
+
+
+def fix_para(p, size):
+    head = is_heading(p)
+    for r in p.runs:
+        r.font.name = FONT
+        force_rfonts(r._r)
+        if not head:
+            r.font.size = Pt(size)
+
+
+in_tables = set()
+for t in doc.tables:
+    for row in t.rows:
+        for cell in row.cells:
+            for p in cell.paragraphs:
+                in_tables.add(id(p._p))
+                fix_para(p, TABLE_PT)
+for p in doc.paragraphs:
+    fix_para(p, BODY_PT)
+for sec in doc.sections:
+    for part in (sec.header, sec.footer):
+        for p in part.paragraphs:
+            fix_para(p, 10)
 
 doc.save(OUT)
 print("Saved", OUT)
